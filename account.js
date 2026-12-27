@@ -1,4 +1,5 @@
 import { API, ask, h, show } from './page.js'
+import * as passkey from './passkey.js'
 
 const q = new URLSearchParams(location.search), main = document.getElementById('main')
 const ru = (localStorage.lang ?? navigator.language).startsWith('ru')
@@ -15,6 +16,10 @@ const WRONG = {
   joined: ['За 30 дней к аккаунту подключили слишком много компьютеров. Один аккаунт рассчитан на одного человека. Если это всё ваши, напишите на support@duettocode.com.', 'Too many computers were connected to this account in 30 days. One account is for one person. If they are all yours, write to support@duettocode.com.'],
   slow: ['Слишком много попыток. Подождите час и попробуйте снова.', 'Too many tries. Wait an hour and try again.'],
   code: ['Код не подошёл или устарел. Он действует 10 минут.', 'The code is wrong or too old. It works for 10 minutes.'],
+  letters: ['Сегодня писем больше не отправить. Войдите через GitHub или попробуйте завтра.', 'No more emails can be sent today. Sign in with GitHub or try tomorrow.'],
+  passkey: ['Этот ключ не подошёл. Войдите другим способом и добавьте его заново.', 'This key did not work. Sign in another way and add it again.'],
+  'no passkey': ['Вход не подтверждён. Если вы ещё не включали вход по отпечатку, войдите через GitHub или почту.', 'Not confirmed. If you have not turned on the fingerprint sign-in yet, use GitHub or email.'],
+  'have passkey': ['На этом устройстве вход по отпечатку уже включён.', 'The fingerprint sign-in is already on for this device.'],
   promo: ['Такого промокода нет, или он закончился.', 'There is no such promo code, or it has ended.'],
   used: ['Этот промокод уже использован.', 'This promo code has been used already.'],
   subscribed: ['Подписка уже есть.', 'You already have a subscription.'],
@@ -67,14 +72,16 @@ function signIn(plans) {
     h('p', {}, q.has('code') ? t('Войдите, чтобы подключить компьютер.', 'Sign in to connect the computer.') : t('Если аккаунта ещё нет, он создастся сам.', 'If you have no account yet, it is made for you.')),
     q.has('wrong') ? h('p', { className: 'answer', role: 'alert' }, words({ message: q.get('wrong') })) : null,
     others.map(p => h('a', { className: 'button', href: `${API}/v1/auth/${p}?back=${encodeURIComponent(back)}` }, p === 'github' ? h('img', { src: 'img/github.svg', alt: '' }) : null, t(`Войти через ${names[p]}`, `Continue with ${names[p]}`))),
-    others.length ? h('p', { className: 'dim small' }, t('Duetto узнает ваше имя и почту. К репозиториям доступа не будет.', 'Duetto learns your name and email. It gets no access to repositories.')) : null,
+    passkey.can ? act(t('Войти по отпечатку или лицу', 'Use a fingerprint or face'), async () => { await passkey.enter(); await start() }) : null,
     !plans.signIn.includes('email') ? null : form([field(t('Почта', 'Email'), { type: 'email', name: 'email', autocomplete: 'email', maxLength: 200 })], t('Получить код', 'Get a code'), async f => {
-      const email = f.email.value.trim(), { id } = await ask('/v1/auth/email', { email })
+      const email = f.email.value.trim(), { id } = await ask('/v1/auth/email', { email, ru })
       const next = form([field(t('Код из письма', 'Code from the email'), { name: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 12 })], t('Войти', 'Sign in'), async g => {
         await ask('/v1/auth/code', { id, code: g.code.value })
         await start()
       })
-      show(main, h('h1', {}, t('Код отправлен', 'Code sent')), h('p', {}, t(`Письмо ушло на ${email}. Если его нет, посмотрите в спаме.`, `The email went to ${email}. If it is not there, look in spam.`)), next, h('p', {}, act(t('Другой адрес', 'Another address'), () => signIn(plans))))
+      const go = next.querySelector('button')
+      next.code.oninput = () => { if (next.code.value.replace(/\D/g, '').length === 6 && !go.disabled) next.requestSubmit() } // the last digit is enough
+      show(main, h('div', { className: 'enter' }, h('h1', {}, t('Код отправлен', 'Code sent')), h('p', {}, t(`Письмо ушло на ${email}. Если его нет, посмотрите в спаме.`, `The email went to ${email}. If it is not there, look in spam.`)), next, act(t('Другой адрес', 'Another address'), () => signIn(plans))))
       next.code.focus()
     }, others.length > 0),
     h('p', { className: 'dim small' }, t('Входя, вы принимаете ', 'By signing in you accept the '), h('a', { href: 'terms.html' }, t('условия', 'terms')), t(' и ', ' and the '), h('a', { href: 'privacy.html' }, t('правила приватности', 'privacy policy')), '.')))
@@ -84,13 +91,13 @@ async function connect(code) {
   const done = () => { q.delete('code'); history.replaceState(null, '', location.pathname); return start() }
   let c
   try { c = await ask(`/v1/pairing?code=${encodeURIComponent(code)}`) } catch (e) {
-    return show(main, h('h1', {}, t('Компьютер не подключён', 'The computer is not connected')), h('p', {}, words(e)), h('p', {}, t('Выполните на компьютере ', 'Run '), h('code', {}, 'team account in'), t(' ещё раз.', ' on the computer again.')), h('p', {}, act(t('Открыть аккаунт', 'Open the account'), done)))
+    return show(main, h('h1', {}, t('Компьютер не подключён', 'The computer is not connected')), h('p', {}, words(e)), h('p', {}, t('Выполните на компьютере ', 'Run '), h('code', {}, 'team account'), t(' ещё раз.', ' on the computer again.')), h('p', {}, act(t('Открыть аккаунт', 'Open the account'), done)))
   }
   const shown = code.toUpperCase().replace(/[^A-Z]/g, '')
   show(main, 
     h('h1', {}, t('Подключить этот компьютер?', 'Connect this computer?')),
     h('p', {}, h('b', {}, c.name), t(', код ', ', code '), h('code', {}, `${shown.slice(0, 4)}-${shown.slice(4)}`)),
-    h('p', {}, t('Подключайте, только если вы сами сейчас выполнили на нём ', 'Connect it only if you have just run '), h('code', {}, 'team account in'), t(' и код совпадает.', ' there yourself and the code is the same.')),
+    h('p', {}, t('Подключайте, только если вы сами сейчас начали это на своём компьютере и код в терминале такой же.', 'Connect it only if you have just started this on your own computer and the terminal shows the same code.')),
     h('div', { className: 'buttons' }, act(t('Подключить', 'Connect'), async () => {
       await ask('/v1/pairing', { code })
       show(main, h('h1', {}, t('Готово', 'Done')), h('p', {}, t('Компьютер подключится за пару секунд. Можно вернуться в терминал.', 'The computer connects in a few seconds. You can go back to the terminal.')), h('p', {}, act(t('Открыть аккаунт', 'Open the account'), done)))
@@ -118,14 +125,17 @@ const photo = me => me.identities.find(i => i.picture)?.picture
 const face = (me, look = me.look) => !look && photo(me) ? h('img', { className: 'face', src: photo(me), alt: '' }) : h('span', { className: `face ${look ?? 'coral'}`, ariaHidden: 'true' }, [...me.name || me.email][0].toUpperCase())
 const command = text => h('div', { className: 'command' }, h('code', {}, text), h('button', { type: 'button', className: 'button', onclick: async () => { try { await navigator.clipboard.writeText(text); tell(t('Команда скопирована', 'Command copied')) } catch { tell(t('Не скопировалось, выделите команду', 'Not copied, select the command')) } } }, t('Копировать', 'Copy')))
 
+const withFinger = me => act(t('Включить', 'Turn on'), async () => { await passkey.add(me); await start(); tell(t('Вход по отпечатку включён', 'The fingerprint sign-in is on')) }, false)
+
 const PARTS = {
   home: { name: () => t('Обзор', 'Overview'), show: (me, plans) => {
     const n = me.devices.length, r = me.rights, s = me.sessions.length
     return h('div', { className: 'tiles' },
       n ? h('a', { className: 'tile ink', href: '#devices' }, h('h3', {}, t('Компьютеры', 'Computers')), h('ul', {}, me.devices.slice(0, 3).map(d => h('li', {}, h('b', {}, d.name), h('span', {}, t(`в сети ${day(d.seen)}`, `seen ${day(d.seen)}`))))), h('p', {}, t(`Подключено ${n} из ${r.limits.computers}`, `${n} of ${r.limits.computers} connected`)))
-        : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду и подтвердите код в браузере. Если Duetto ещё не установлен, начните с ', 'Run this command on it and confirm the code in the browser. If Duetto is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account in')),
+        : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Команда появится в следующей версии Duetto. Если он ещё не установлен, начните с ', 'Run this command on it. The browser opens by itself, and you press Connect. The command comes with the next version of Duetto. If it is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account')),
       h('a', { className: 'tile coral', href: '#plan' }, h('h3', {}, t('Тариф', 'Plan')), h('strong', {}, planName(r.plan)), h('p', {}, plans.sale ? r.until ? t(`до ${date(r.until)}`, `until ${date(r.until)}`) : t('без срока', 'no end date') : t('Сейчас всё открыто бесплатно', 'Everything is open for free now'))),
-      h('a', { className: 'tile blue', href: '#security' }, h('h3', {}, t('Вход', 'Sign-ins')), h('strong', {}, String(s)), h('p', {}, t(`${plural(s, 'браузер', 'браузера', 'браузеров')} с доступом к аккаунту`, `${s === 1 ? 'browser' : 'browsers'} with access to the account`))))
+      h('a', { className: 'tile blue', href: '#security' }, h('h3', {}, t('Вход', 'Sign-ins')), h('strong', {}, String(s)), h('p', {}, t(`${plural(s, 'браузер', 'браузера', 'браузеров')} с доступом к аккаунту`, `${s === 1 ? 'browser' : 'browsers'} with access to the account`))),
+      passkey.can && !me.passkeys.length ? h('div', { className: 'tile quick' }, h('div', {}, h('h3', {}, t('Вход по отпечатку или лицу', 'Sign in by fingerprint or face')), h('p', {}, t('В следующий раз не понадобится ни GitHub, ни код из письма.', 'Next time you need neither GitHub nor a code.'))), withFinger(me)) : null)
   } },
   profile: { name: () => t('Профиль', 'Profile'), show: me => {
     const looks = { ...photo(me) && { '': t('Фото из GitHub', 'Photo from GitHub') }, coral: t('Коралловый', 'Coral'), blue: t('Синий', 'Blue'), ink: t('Чёрный', 'Black') }, now = me.look ?? Object.keys(looks)[0]
@@ -179,18 +189,21 @@ const PARTS = {
         }),
         act(t('Отключить', 'Remove'), async () => { if (await sure(t(`Отключить ${d.name}?`, `Remove ${d.name}?`), t('Duetto на нём выйдет из аккаунта. Проекты останутся на месте.', 'Duetto there is signed out of the account. Its projects stay where they are.'), t('Отключить', 'Remove'))) { await ask('/v1/devices/remove', { id: d.id }); await start(); tell(t('Компьютер отключён', 'Computer removed')) } })))) : null,
       h('h3', {}, t('Подключить компьютер', 'Connect a computer')),
-      h('p', {}, t('Выполните на нём команду и подтвердите код в браузере.', 'Run this command on it and confirm the code in the browser.')),
-command('team account in'),
+      h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Команда появится в следующей версии Duetto.', 'Run this command on it. The browser opens by itself, and you press Connect. The command comes with the next version of Duetto.')),
+command('team account'),
       h('h3', {}, t('Подключить телефон', 'Connect a phone')),
       h('p', {}, t('Выполните команду на компьютере и отсканируйте код. Телефон связывается с компьютером напрямую, в аккаунте его не видно.', 'Run this command on the computer and scan the code. The phone talks to the computer directly and is not seen in the account.')),
       command('team phone'),
     ]
   } },
-  security: { name: () => t('Безопасность', 'Security'), show: me => {
+  security: { name: () => t('Безопасность', 'Security'), show: (me, plans) => {
     const names = { github: 'GitHub', google: 'Google' }, others = me.sessions.filter(s => !s.here).length
     return [
       h('h3', {}, t('Способы входа', 'Ways to sign in')),
-      rows(me.identities.length ? me.identities.map(i => row(names[i.provider], i.name)) : row(t('Код из письма', 'A code by email'), me.email)),
+      rows(me.identities.map(i => row(names[i.provider], i.name)), plans.signIn.includes('email') ? row(t('Код из письма', 'A code by email'), me.email) : [],
+        me.passkeys.map(k => row(t('Отпечаток или лицо', 'Fingerprint or face'), `${k.name ?? t('Браузер', 'A browser')}, ${t('последний раз', 'last used')} ${day(k.seen)}`, act(t('Убрать', 'Remove'), async () => {
+          if (await sure(t('Убрать этот способ входа?', 'Remove this way to sign in?'), t('Войти можно будет через GitHub или код из письма.', 'You can still sign in with GitHub or a code by email.'), t('Убрать', 'Remove'))) { await ask('/v1/passkey/remove', { id: k.id }); await start(); tell(t('Способ входа убран', 'Removed')) } }))),
+        passkey.can ? row(t('Добавить отпечаток или лицо', 'Add a fingerprint or face'), t('Для этого устройства', 'For this device'), withFinger(me)) : []),
       h('h3', {}, t('Где выполнен вход', 'Where you are signed in')),
       rows(me.sessions.map(s => row(s.agent ?? t('Браузер', 'A browser'), s.here ? t('Этот браузер', 'This browser') : t(`Последний раз ${day(s.seen)}`, `Last used ${day(s.seen)}`),
         s.here ? act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); await start() }) : act(t('Завершить', 'End'), async () => { await ask('/v1/sessions/end', { id: s.id }); await start(); tell(t('Вход завершён', 'Signed out there')) })))),
