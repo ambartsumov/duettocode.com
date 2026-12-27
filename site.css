@@ -258,23 +258,66 @@ body:has(> .account) footer {padding-inline:max(var(--side),calc(50% - 560px))}
 /* One column of names and one of the part that is open; every row holds its words on the left and its buttons on the right. */
 .text.account {max-width:calc(1120px + 2*var(--side)); margin-top:clamp(32px,5vw,72px)}
 .cabinet {display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(32px,4vw,56px) clamp(32px,5vw,80px); align-items:start}
-.who {grid-column:1/-1; display:flex; align-items:center; gap:20px}
-.who > div {min-width:0}
-.who img,.who > span {flex:none; width:72px; height:72px; border-radius:50%}
-.who > span {display:grid; place-items:center; background:var(--coral); font-size:32px; font-weight:800}
-.who h1 {font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1}
+.who {grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:end; gap:0 24px}
+.who::before {content:''; flex:0 0 100%; height:clamp(112px,15vw,184px); border-radius:var(--r); background:url(img/bow.webp) 36% 42%/auto 190% no-repeat,url(img/bar.webp) 82% 42%/auto 190% no-repeat,linear-gradient(90deg,var(--coral) 50%,var(--blue) 50%)}
+.who > div {min-width:0; flex:1; padding-top:16px}
+.face {flex:none; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--coral); color:var(--ink); font-size:24px; font-weight:800}
+.face.blue {background:var(--blue)}
+.face.ink {background:var(--ink); color:#fff}
+.who .face {width:112px; height:112px; margin:-56px 0 0 28px; font-size:46px; box-shadow:0 0 0 6px var(--bg)}
+.who h1 {font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1; overflow-wrap:anywhere}
 .cabinet .who h1 + p:not(.soon) {margin-top:4px; font-size:1rem; overflow-wrap:anywhere}
+.tiles {display:grid; grid-template-columns:1.5fr 1fr; gap:14px; margin-top:20px}
+.tile {display:flex; flex-direction:column; gap:10px; min-height:176px; padding:24px; border-radius:var(--r); text-decoration:none; transition:scale .3s var(--out)}
+a.tile:hover {scale:1.015}
+a.tile:active {scale:.98}
+.tile.ink {grid-row:span 2; background:var(--ink); color:#fff}
+.tile.coral {background:var(--coral)}
+.tile.blue {background:var(--blue)}
+.cabinet .tile h3 {margin:0; font-size:1.1rem}
+.cabinet .tile.ink h3 {font-size:1.5rem}
+.tile strong {margin-top:auto; font-size:2.6rem; line-height:1; font-weight:800; letter-spacing:-.035em}
+.cabinet .tile p {margin:0; font-size:1rem}
+.cabinet .tile ul {padding:0; list-style:none; display:grid; gap:14px; margin-block:10px auto}
+.tile li {display:grid; margin:0}
+.tile li span {opacity:.75; font-size:15px}
+.tile .command {margin-top:auto; background:#fff; color:var(--ink)}
+.tile .command .button {background:var(--ink); color:#fff}
+.used {display:grid; gap:10px; margin-top:16px}
+.cabinet .used p {margin:0}
+.used meter {appearance:none; width:100%; height:10px; border:0; border-radius:99px; overflow:hidden; background:var(--raised)}
+.used meter::-webkit-meter-bar {height:10px; border:0; border-radius:99px; background:var(--raised)}
+.used meter::-webkit-meter-optimum-value {border-radius:99px; background:var(--blue)}
+.used meter::-moz-meter-bar {border-radius:99px; background:var(--blue)}
+.cabinet section > form,.danger {margin-top:20px; padding:24px; border-radius:var(--r); background:var(--paper)}
+.cabinet section form {max-width:none}
+.cabinet section input:not([type=radio]) {max-width:440px; background:#fff}
+.cabinet button:disabled {opacity:.4; cursor:default; scale:1}
+.cabinet fieldset {display:flex; flex-wrap:wrap; gap:12px; margin:0; padding:0; border:0}
+.cabinet legend {margin-bottom:10px; padding:0; font-weight:700}
+.look {position:relative; cursor:pointer}
+.look input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.look .face {transition:box-shadow .2s}
+.look input:checked + .face {box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.look input:focus-visible + .face {outline:3px solid var(--blue); outline-offset:8px}
+.cabinet .danger {margin-top:20px}
+.danger summary {min-height:44px; display:flex; align-items:center; color:#b3180c; font-weight:600; cursor:pointer}
+.danger form .button {background:#b3180c; color:#fff}
 .cabinet nav {position:sticky; top:92px; display:grid; gap:4px; margin-left:-16px}
 .cabinet nav a {min-height:44px; display:flex; align-items:center; padding-inline:16px; border-radius:14px; text-decoration:none; white-space:nowrap; transition:background .2s}
-.cabinet nav a:hover {background:var(--paper)}
+.cabinet nav a:not([aria-current]):hover {background:var(--paper)}
 .cabinet nav [aria-current] {background:var(--ink); color:#fff}
 .cabinet section {min-width:0; scroll-margin-top:92px}
+.cabinet section.fresh {animation:part .4s var(--out)}
+@keyframes part {from {opacity:.2; translate:0 14px}}
 .cabinet h2 {margin:0; font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.1}
 .cabinet h3 {margin-top:44px; font-size:1.2rem}
 .cabinet .now {margin-top:24px; padding:24px 28px; border-radius:var(--r); background:var(--paper)}
 .cabinet .now h3 {margin:0}
 .cabinet .now p {margin-top:8px}
-.cabinet .rows {margin-top:20px; border-top:1px solid var(--line)}
+.cabinet .rows {margin-top:20px; padding-inline:24px; border:0; border-radius:var(--r); background:var(--paper)}
+.cabinet .rows li:last-child {border-bottom:0}
+.cabinet .rows .button.plain,.cabinet .now .button.plain {background:#fff}
 .cabinet .rows li {margin:0; flex-wrap:nowrap; min-height:76px}
 .cabinet .rows li > div:first-child {min-width:0; flex:1}
 .cabinet .rows b {overflow-wrap:anywhere}
@@ -305,12 +348,16 @@ body:has(> .account) footer {padding-inline:max(var(--side),calc(50% - 560px))}
 @media(max-width:600px){
   .cabinet .rows li:has(.button + .button),.cabinet .rows:has(a.button) li {flex-direction:column; align-items:stretch}
   .cabinet .rows li:has(.button + .button) .do .button,.cabinet .rows:has(a.button) .do .button {flex:1}
-  .cabinet .command {flex-wrap:nowrap}
-  .cabinet .command .button {width:auto}
   .cabinet .now {padding:20px}
-  .who > span,.who img {width:56px; height:56px; font-size:26px}
+  .who .face {width:84px; height:84px; margin:-42px 0 0 16px; font-size:34px}
+  .who > div {flex:0 0 100%; padding-top:14px}
+  .tiles {grid-template-columns:1fr 1fr; gap:10px}
+  .tile {min-height:148px; padding:18px}
+  .tile.ink {grid-column:1/-1; grid-row:auto; padding:22px}
+  .tile strong {font-size:2.1rem}
+  .cabinet .rows,.cabinet section > form,.danger {padding-inline:18px}
 }
-@media(prefers-reduced-motion:reduce){.toast {transition:none}}
+@media(prefers-reduced-motion:reduce){.toast {transition:none} .cabinet section.fresh {animation:none}}
 .account details {margin-top:52px}
 .account summary {min-height:44px; display:list-item; align-content:center; cursor:pointer}
 
@@ -444,4 +491,8 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
   body > header .lang {padding-inline:8px!important}
   body > header {gap:0; font-size:14.5px}
   body > header .button {padding-inline:12px; font-size:14.5px}
+}
+@media(max-width:600px){
+  .cabinet .command {flex-wrap:nowrap}
+  .cabinet .command .button {width:auto}
 }

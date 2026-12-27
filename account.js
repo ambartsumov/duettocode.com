@@ -4,6 +4,8 @@ const q = new URLSearchParams(location.search), main = document.getElementById('
 const ru = (localStorage.lang ?? navigator.language).startsWith('ru')
 const t = (r, e) => ru ? r : e
 const date = ms => new Date(ms).toLocaleDateString(ru ? 'ru' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '')
+/** The day in words while it is near. */
+const day = ms => { const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 864e5); return n < 1 ? t('сегодня', 'today') : n < 2 ? t('вчера', 'yesterday') : date(ms) }
 const money = cents => '$' + (cents / 100).toFixed(2).replace('.00', '')
 
 const WRONG = {
@@ -112,11 +114,30 @@ const row = (title, about, ...right) => h('li', {}, h('div', {}, h('b', {}, titl
 const rows = (...x) => h('ul', { className: 'rows' }, x.flat())
 const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many
 
+const photo = me => me.identities.find(i => i.picture)?.picture
+const face = (me, look = me.look) => !look && photo(me) ? h('img', { className: 'face', src: photo(me), alt: '' }) : h('span', { className: `face ${look ?? 'coral'}`, ariaHidden: 'true' }, [...me.name || me.email][0].toUpperCase())
+const command = text => h('div', { className: 'command' }, h('code', {}, text), h('button', { type: 'button', className: 'button', onclick: async () => { try { await navigator.clipboard.writeText(text); tell(t('Команда скопирована', 'Command copied')) } catch { tell(t('Не скопировалось, выделите команду', 'Not copied, select the command')) } } }, t('Копировать', 'Copy')))
+
 const PARTS = {
+  home: { name: () => t('Обзор', 'Overview'), show: (me, plans) => {
+    const n = me.devices.length, r = me.rights, s = me.sessions.length
+    return h('div', { className: 'tiles' },
+      n ? h('a', { className: 'tile ink', href: '#devices' }, h('h3', {}, t('Компьютеры', 'Computers')), h('ul', {}, me.devices.slice(0, 3).map(d => h('li', {}, h('b', {}, d.name), h('span', {}, t(`в сети ${day(d.seen)}`, `seen ${day(d.seen)}`))))), h('p', {}, t(`Подключено ${n} из ${r.limits.computers}`, `${n} of ${r.limits.computers} connected`)))
+        : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду и подтвердите код в браузере. Если Duetto ещё не установлен, начните с ', 'Run this command on it and confirm the code in the browser. If Duetto is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account in')),
+      h('a', { className: 'tile coral', href: '#plan' }, h('h3', {}, t('Тариф', 'Plan')), h('strong', {}, planName(r.plan)), h('p', {}, plans.sale ? r.until ? t(`до ${date(r.until)}`, `until ${date(r.until)}`) : t('без срока', 'no end date') : t('Сейчас всё открыто бесплатно', 'Everything is open for free now'))),
+      h('a', { className: 'tile blue', href: '#security' }, h('h3', {}, t('Вход', 'Sign-ins')), h('strong', {}, String(s)), h('p', {}, t(`${plural(s, 'браузер', 'браузера', 'браузеров')} с доступом к аккаунту`, `${s === 1 ? 'browser' : 'browsers'} with access to the account`))))
+  } },
   profile: { name: () => t('Профиль', 'Profile'), show: me => {
-    const f = form([field(t('Имя', 'Name'), { name: 'name', value: me.name ?? '', maxLength: 60, autocomplete: 'name', required: false })], t('Сохранить', 'Save'), async f => {
-      await ask('/v1/profile', { name: f.elements.name.value }); await start(); tell(t('Имя сохранено', 'Name saved'))
+    const looks = { ...photo(me) && { '': t('Фото из GitHub', 'Photo from GitHub') }, coral: t('Коралловый', 'Coral'), blue: t('Синий', 'Blue'), ink: t('Чёрный', 'Black') }, now = me.look ?? Object.keys(looks)[0]
+    const f = form([
+      h('fieldset', {}, h('legend', {}, t('Аватар', 'Picture')), Object.entries(looks).map(([id, name]) => h('label', { className: 'look', title: name }, h('input', { type: 'radio', name: 'look', value: id, checked: id === now, ariaLabel: name }), face(me, id)))),
+      field(t('Имя', 'Name'), { name: 'name', value: me.name ?? '', maxLength: 60, autocomplete: 'name', required: false, placeholder: t('Как к вам обращаться', 'What to call you') }),
+    ], t('Сохранить', 'Save'), async f => {
+      await ask('/v1/profile', { name: f.elements.name.value, look: f.elements.look.value || null }); await start(); tell(t('Профиль сохранён', 'Profile saved'))
     })
+    const b = f.querySelector('button')
+    b.disabled = true
+    f.oninput = () => { b.disabled = f.elements.name.value.trim() === (me.name ?? '') && f.elements.look.value === now }
     return [f, rows(
       row(t('Почта', 'Email'), me.email),
       row(t('Язык страницы', 'Language of the page'), ru ? 'Русский' : 'English', act(ru ? 'English' : 'Русский', turn)),
@@ -148,8 +169,8 @@ const PARTS = {
   devices: { name: () => t('Компьютеры', 'Computers'), show: me => {
     const most = me.rights.limits.computers, n = me.devices.length
     return [
-      h('p', {}, n ? t(`Подключено ${n} из ${most}.`, `${n} of ${most} connected.`) : t('Пока ни одного.', 'None yet.')),
-      n ? rows(me.devices.map(d => row(d.name, t(`Подключён ${date(d.created)}, был в сети ${date(d.seen)}`, `Connected ${date(d.created)}, last seen ${date(d.seen)}`),
+      h('div', { className: 'used' }, h('p', {}, n ? t(`Подключено ${n} из ${most}`, `${n} of ${most} connected`) : t('Пока ни одного', 'None yet')), h('meter', { min: 0, max: most, value: n, ariaLabel: t('Подключённые компьютеры', 'Connected computers') })),
+      n ? rows(me.devices.map(d => row(d.name, t(`В сети ${day(d.seen)}, подключён ${date(d.created)}`, `Seen ${day(d.seen)}, connected ${date(d.created)}`),
         act(t('Переименовать', 'Rename'), async () => {
           const box = h('dialog', { className: 'sure' }, h('h2', {}, t('Название компьютера', 'Name of the computer')), form([field(t('Название', 'Name'), { name: 'name', value: d.name, maxLength: 60, autocomplete: 'off' })], t('Сохранить', 'Save'), async f => {
             await ask('/v1/devices/rename', { id: d.id, name: f.elements.name.value }); box.close(); await start(); tell(t('Название сохранено', 'Name saved'))
@@ -159,7 +180,10 @@ const PARTS = {
         act(t('Отключить', 'Remove'), async () => { if (await sure(t(`Отключить ${d.name}?`, `Remove ${d.name}?`), t('Duetto на нём выйдет из аккаунта. Проекты останутся на месте.', 'Duetto there is signed out of the account. Its projects stay where they are.'), t('Отключить', 'Remove'))) { await ask('/v1/devices/remove', { id: d.id }); await start(); tell(t('Компьютер отключён', 'Computer removed')) } })))) : null,
       h('h3', {}, t('Подключить компьютер', 'Connect a computer')),
       h('p', {}, t('Выполните на нём команду и подтвердите код в браузере.', 'Run this command on it and confirm the code in the browser.')),
-      h('div', { className: 'command' }, h('code', {}, 'team account in'), h('button', { type: 'button', className: 'button', onclick: async () => { try { await navigator.clipboard.writeText('team account in'); tell(t('Команда скопирована', 'Command copied')) } catch { tell(t('Не скопировалось, выделите команду', 'Not copied, select the command')) } } }, t('Копировать', 'Copy'))),
+command('team account in'),
+      h('h3', {}, t('Подключить телефон', 'Connect a phone')),
+      h('p', {}, t('Выполните команду на компьютере и отсканируйте код. Телефон связывается с компьютером напрямую, в аккаунте его не видно.', 'Run this command on the computer and scan the code. The phone talks to the computer directly and is not seen in the account.')),
+      command('team phone'),
     ]
   } },
   security: { name: () => t('Безопасность', 'Security'), show: me => {
@@ -168,7 +192,7 @@ const PARTS = {
       h('h3', {}, t('Способы входа', 'Ways to sign in')),
       rows(me.identities.length ? me.identities.map(i => row(names[i.provider], i.name)) : row(t('Код из письма', 'A code by email'), me.email)),
       h('h3', {}, t('Где выполнен вход', 'Where you are signed in')),
-      rows(me.sessions.map(s => row(s.agent ?? t('Браузер', 'A browser'), s.here ? t('Этот браузер', 'This browser') : t(`Последний раз ${date(s.seen)}`, `Last used ${date(s.seen)}`),
+      rows(me.sessions.map(s => row(s.agent ?? t('Браузер', 'A browser'), s.here ? t('Этот браузер', 'This browser') : t(`Последний раз ${day(s.seen)}`, `Last used ${day(s.seen)}`),
         s.here ? act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); await start() }) : act(t('Завершить', 'End'), async () => { await ask('/v1/sessions/end', { id: s.id }); await start(); tell(t('Вход завершён', 'Signed out there')) })))),
       others ? h('div', { className: 'buttons' }, act(t('Выйти везде, кроме этого браузера', 'Sign out everywhere but here'), async () => {
         if (await sure(t('Выйти в других браузерах?', 'Sign out other browsers?'), t(`Завершится ${others} ${plural(others, 'вход', 'входа', 'входов')}. Компьютеры останутся подключёнными.`, `${others} ${others === 1 ? 'sign-in ends' : 'sign-ins end'}. The computers stay connected.`), t('Выйти', 'Sign out'))) { await ask('/v1/sessions/out', {}); await start(); tell(t('Готово', 'Done')) }
@@ -183,7 +207,7 @@ const PARTS = {
       const url = URL.createObjectURL(new Blob([JSON.stringify(await ask('/v1/export'), null, 2)], { type: 'application/json' }))
       h('a', { href: url, download: 'duetto-account.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
     }))),
-    h('details', {}, h('summary', {}, t('Удалить аккаунт', 'Delete the account')),
+    h('details', { className: 'danger' }, h('summary', {}, t('Удалить аккаунт', 'Delete the account')),
       h('p', {}, t('Подписка сразу отменится, компьютеры отключатся, данные аккаунта сотрутся. Проекты на компьютерах останутся. Записи о платежах без вашего имени хранятся для отчётности. Отменить удаление нельзя.', 'The subscription ends at once, the computers are signed out and the data of the account is erased. The projects on your computers stay. Records of payments are kept for accounting without your name. This cannot be undone.')),
       form([field(t(`Введите ${me.email}, чтобы подтвердить`, `Type ${me.email} to confirm`), { name: 'email', type: 'email', autocomplete: 'off' })], t('Удалить аккаунт', 'Delete the account'), async f => {
         await ask('/v1/account/delete', { email: f.email.value.trim() })
@@ -194,16 +218,21 @@ const PARTS = {
 let last
 function account(me, plans) {
   last = [me, plans]
-  const at = PARTS[location.hash.slice(1)] ? location.hash.slice(1) : 'profile', picture = me.identities.find(i => i.picture)?.picture, name = me.name || me.email
+  const at = PARTS[location.hash.slice(1)] ? location.hash.slice(1) : 'home', name = me.name || me.email
   show(main, h('div', { className: 'cabinet' },
-    h('div', { className: 'who' }, picture ? h('img', { src: picture, alt: '', width: 72, height: 72 }) : h('span', { ariaHidden: 'true' }, [...name][0].toUpperCase()),
+    h('div', { className: 'who' }, face(me),
       h('div', {}, h('h1', {}, name), h('p', { className: 'dim' }, me.name ? `${me.email}, Duetto ${planName(me.rights.plan)}` : `Duetto ${planName(me.rights.plan)}`))),
     h('nav', { ariaLabel: t('Разделы аккаунта', 'Parts of the account') }, Object.entries(PARTS).map(([id, p]) => h('a', { href: `#${id}`, ...id === at && { ariaCurrent: 'page' } }, p.name()))),
     h('section', {}, h('h2', {}, PARTS[at].name()), PARTS[at].show(me, plans))))
   const tab = main.querySelector('nav [aria-current]'), bar = tab.parentElement
   bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2
 }
-addEventListener('hashchange', () => { if (last && main.querySelector('.cabinet')) { account(...last); main.querySelector('section h2').scrollIntoView({ block: 'nearest' }) } })
+addEventListener('hashchange', () => {
+  if (!last || !main.querySelector('.cabinet')) return
+  account(...last)
+  main.querySelector('section').classList.add('fresh')
+  main.querySelector('section h2').scrollIntoView({ block: 'nearest', behavior: 'instant' })
+})
 
 async function start() {
   document.documentElement.lang = ru ? 'ru' : 'en'
