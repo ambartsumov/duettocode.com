@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacy | Duetto</title>
+<meta name="description" content="What Duetto keeps on your computer and what leaves it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcf8f3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://duettocode.com/privacy.html">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <a href="./"><img src="icon.svg" alt="">Duetto</a>
+  <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+</header>
+<main class="text">
+<h1>Privacy</h1>
+<p class="dim">Last updated: 27 December 2026</p>
+<p>Duetto has no server and no accounts, and neither the program nor the app sends telemetry. The author
+gets nothing from them: no code, no conversations, no statistics about you.</p>
+<h2>What stays on your computer</h2>
+<ul>
+<li>The board, tasks, memory and messages of a team: the <code>.team</code> folder of the project.</li>
+<li>Settings, and the keys and list of connected phones: <code>~/.config/team</code>.</li>
+<li>The conversations of Claude Code and Codex: where these programs keep them themselves.</li>
+</ul>
+<h2>What goes out</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Where to</th>
+<th>What it sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Always</td>
+<td>The makers of the agents you use (Anthropic, OpenAI and others)</td>
+<td>What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that.</td>
+</tr>
+<tr>
+<td>Installation and updates</td>
+<td>GitHub, PyPI, Astral</td>
+<td>Your network address and what is downloaded. Checking for updates is turned off with <code>team settings updates off</code>.</td>
+</tr>
+<tr>
+<td>You opened the phone app</td>
+<td>GitHub Pages, where the app is kept</td>
+<td>The network address of the phone.</td>
+</tr>
+<tr>
+<td>You connected a phone</td>
+<td>Public iroh relays (<code>*.relay.n0.iroh.link</code>), address servers of Google, Cloudflare and Nextcloud</td>
+<td>Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer.</td>
+</tr>
+<tr>
+<td>You turned on notifications in the browser, or use the Android app</td>
+<td>The push service of your browser (Google, Apple or Mozilla), for the app Google</td>
+<td>That a notification came, and when. The text is encrypted.</td>
+</tr>
+<tr>
+<td>You connected a Telegram bot</td>
+<td>Telegram</td>
+<td>The messages, files and voice that go through the bot. They are not encrypted end to end.</td>
+</tr>
+<tr>
+<td>You opened a local site from the computer on the phone</td>
+<td>Hugging Face, where an empty page for it is kept</td>
+<td>The network address of the phone. The site itself goes through the encrypted connection.</td>
+</tr>
+<tr>
+<td>You dictate</td>
+<td>The speech recognition of your phone or browser</td>
+<td>What you say while the microphone is on, under the terms of its maker.</td>
+</tr>
+<tr>
+<td>You turned on speech recognition on the computer</td>
+<td>Hugging Face, once, for the model</td>
+<td>The computer's network address. From then on your computer recognises the speech: the sound goes only to it and is not kept.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The website</h2>
+<p>The page <a href="./">duettocode.com</a> counts visits with PostHog (USA): the country, the browser and system,
+where the visitor came from and which buttons are pressed. It uses no cookies, leaves nothing in the browser, and PostHog
+does not store network addresses. If you leave your email there for the discount, it is kept in PostHog and used only for
+that message. To have it deleted, write to the address below.</p>
+<h2>Payments</h2>
+<p>The subscription is not on sale yet. When it opens, Paddle.com will take the payments as the seller. You will give your name, email,
+country and card details to Paddle, under <a href="https://www.paddle.com/legal/privacy">its own policy</a>. We will see your email, country and
+what you bought, not the card number.</p>
+<h2>The Android app</h2>
+<p>It asks for a permission when you use what needs it: the microphone for dictation, notifications, showing a request over other
+apps, installing its own updates. Fingerprints and faces stay in the phone: the app only learns that the check passed.</p>
+<h2>Deleting</h2>
+<p><code>team phone off</code> ends the connection of all phones. On the phone, remove the app or clear its data. On the computer, delete the
+<code>.team</code> folder of a project and <code>~/.config/team</code>, and remove the program with <code>uv tool uninstall duetto</code>. Messages in Telegram
+are deleted in Telegram.</p>
+<p>Questions: <a href="mailto:support@duettocode.com">support@duettocode.com</a> or <a href="https://t.me/slavikam">@slavikam</a> on Telegram.</p>
+</main>
+<footer>
+  <nav>
+    <a href="pricing.html">Pricing</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="mailto:support@duettocode.com">Write to us</a>
+  </nav>
+</footer>
+</body>
+</html>
