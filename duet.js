@@ -104,9 +104,12 @@ function start() {
     // Every scene holds its bodies while its section fills the screen; between two of them they fly.
     const mid = H / 2, boxes = scenes.map(s => s.section.getBoundingClientRect())
     let i = boxes.findIndex((r, n) => r.bottom > mid || n === boxes.length - 1)
-    const fly = H * .42, left = boxes[i].bottom - mid
+    const fly = H * .42, left = boxes[i].bottom - mid, end = i === scenes.length - 1
+    // The logo at the end is whole before its middle reaches the middle of the window, and before the page is over.
+    const logo = scenes[i].a.parentElement.getBoundingClientRect(), rest = document.documentElement.scrollHeight - H - scrollY
+    const land = end ? clamp(Math.min(Math.max(H * .2, logo.y + logo.height / 2 - boxes[i].top - H * .1), mid - boxes[i].top + rest - 24), 1, fly) : fly
     const one = scenes[i][which], next = scenes[Math.min(i + 1, scenes.length - 1)][which]
-    const f = i < scenes.length - 1 ? ease(clamp(.5 - left / fly / 2, 0, .5)) : 0, back = i ? ease(clamp(.5 + (mid - boxes[i].top) / fly / 2, .5, 1)) : 1
+    const f = !end ? ease(clamp(.5 - left / fly / 2, 0, .5)) : 0, back = i ? ease(clamp(.5 + (mid - boxes[i].top) / land / 2, .5, 1)) : 1
     const spot = el => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.height, ...angles(el)] }
     const P = spot(one)
     if (f > 0) { const Q = spot(next); return P.map((v, n) => lerp(v, Q[n], f)) }
