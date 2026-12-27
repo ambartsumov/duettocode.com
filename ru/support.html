@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Помощь | Duetto</title>
 <meta name="description" content="Ответы об аккаунтах, лимитах, телефоне, оплате и отмене. И куда писать, если они не помогли.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +27,8 @@
 <main class="text">
 <h1>Помощь</h1>
 <p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<p>ИИ-помощник отвечает сразу, на сайте и в <a href="https://t.me/duettosupportbot">Telegram</a>. Если он не справится, позовёт человека.</p>
+<p><button class="button" type="button" data-ask>Задать вопрос</button></p>
 <h2>Нужны и Claude, и ChatGPT?</h2>
 <p>Для команды из двух компаний да. Duetto работает и с одним агентом, а ещё можно добавить других, например OpenCode.</p>
 <h2>С Duetto лимиты кончаются быстрее?</h2>
@@ -44,7 +46,7 @@
 <h2>Pro оплачен, но не появился</h2>
 <p>Выполните на компьютере <code>team account refresh</code>. Если через десять минут после оплаты Pro нет и на странице аккаунта, напишите нам.</p>
 <h2>Написать нам</h2>
-<p><a href="mailto:support@duettocode.com">support@duettocode.com</a> или <a href="https://t.me/slavikam">Telegram</a>. Об ошибке пишите с выводом <code>team diag</code>, но сначала просмотрите его: вдруг там есть то, чем вы не хотите делиться. Известные ошибки собраны в <a href="https://github.com/ambartsumov/duetto/issues">списке</a>.</p>
+<p><a href="mailto:support@duettocode.com">support@duettocode.com</a> или <a href="https://t.me/duettosupportbot">Telegram</a>. Сначала ответит ИИ, а человека он позовёт, если вы попросите. Об ошибке пишите с выводом <code>team diag</code>, но сначала просмотрите его: вдруг там есть то, чем вы не хотите делиться. Известные ошибки собраны в <a href="https://github.com/ambartsumov/duetto/issues">списке</a>.</p>
 </main>
 <footer>
   <nav>
@@ -60,5 +62,6 @@
   <p class="dim small">Duetto создан независимо: Anthropic и OpenAI его не делают, не одобряют и не поддерживают. Claude и Claude Code принадлежат Anthropic, Codex и ChatGPT принадлежат OpenAI.</p>
   <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали. Cookie она не использует и сетевые адреса не хранит.</p>
 </footer>
+
 </body>
 </html>
