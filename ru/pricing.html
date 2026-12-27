@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Цены | Duetto</title>
-<meta name="description" content="С одним агентом Duetto бесплатный. Pro стоит $9.99 в месяц или $99 в год, первые 30 дней без карты.">
+<meta name="description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 30 дней Pro без карты.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Цены | Duetto">
-<meta property="og:description" content="С одним агентом Duetto бесплатный. Pro стоит $9.99 в месяц или $99 в год, первые 30 дней без карты.">
+<meta property="og:description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 30 дней Pro без карты.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/ru/pricing.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/pricing.html">
@@ -27,19 +27,29 @@
 <main class="text">
 <h1>Цены</h1>
 <p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
-<p>Начните с 30 дней Pro. Карта не нужна. Когда они закончатся, Duetto останется бесплатным и ничего не спишет.</p>
+<p>Начните с 30 дней Pro. Карта не нужна. Когда они закончатся, вы сами решите: взять тариф или остаться на бесплатном. Ничего не спишется.</p>
+<ul>
+<li><b>Solo</b>, если у вас только Claude или только ChatGPT, а работать хочется и с телефона.</li>
+<li><b>Pro</b>, если есть оба: агенты делят работу и проверяют друг друга.</li>
+<li><b>Max</b>, если проектов много и команды нужны во всех сразу.</li>
+</ul>
 <div class="table" tabindex="0"><table class="plans">
-<thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+<thead><tr><th></th><th>Free</th><th>Solo</th><th>Pro</th><th>Max</th></tr></thead>
 <tbody>
-<tr><td>Цена</td><td>$0</td><td>$9.99 в месяц или $99 в год</td></tr>
-<tr><td>Агентов одновременно</td><td>Один, любой</td><td>Сколько нужно</td></tr>
-<tr><td>Агенты делят цели и проверяют друг друга</td><td>Нет, нужны двое</td><td>Да</td></tr>
-<tr><td>Доска задач, память проекта, продолжение после сбоя</td><td>Да</td><td>Да</td></tr>
-<tr><td>С телефона: смотреть, получать уведомления, отвечать на вопросы, останавливать, разрешать команды</td><td>Да</td><td>Да</td></tr>
-<tr><td>С телефона: писать агентам, ставить цели, работать в терминале</td><td>Нет</td><td>Да</td></tr>
-<tr><td>Цели по расписанию</td><td>Нет</td><td>Да</td></tr>
-<tr><td>Итоги работы</td><td>За неделю</td><td>За месяц и всё время, отчёты</td></tr>
-<tr><td>Ваши компьютеры и телефоны</td><td>До 3 компьютеров, телефонов сколько угодно</td><td>До 3 компьютеров, телефонов сколько угодно</td></tr>
+<tr><td>В месяц</td><td>$0</td><td>$4.99</td><td>$9.99</td><td>$19.99</td></tr>
+<tr><td>За год сразу, два месяца в подарок</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
+<tr><td>Агентов в команде</td><td>Один, любой</td><td>Один, любой</td><td>Сколько нужно</td><td>Сколько нужно</td></tr>
+<tr><td>Агенты делят цели и проверяют друг друга</td><td>Нет, нужны двое</td><td>Нет, нужны двое</td><td>Да</td><td>Да</td></tr>
+<tr><td>Команд одновременно</td><td>Одна</td><td>Одна</td><td>Две</td><td>Сколько нужно</td></tr>
+<tr><td>Доска задач, память проекта, продолжение после сбоя</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
+<tr><td>С телефона: смотреть, получать уведомления, отвечать на вопросы, останавливать, разрешать команды</td><td>Да</td><td>Да</td><td>Да</td><td>Да</td></tr>
+<tr><td>С телефона: писать агентам, ставить цели, работать в терминале</td><td>Нет</td><td>Да</td><td>Да</td><td>Да</td></tr>
+<tr><td>Цели по расписанию</td><td>Нет</td><td>Да</td><td>Да</td><td>Да</td></tr>
+<tr><td>Утренняя сводка на телефон: что сделано вчера</td><td>Нет</td><td>Да</td><td>Да</td><td>Да</td></tr>
+<tr><td>Отчёт о работе</td><td>За неделю</td><td>За неделю</td><td>За месяц и всё время, что нашли проверки, страница для клиента</td><td>Ещё и общий по всем проектам</td></tr>
+<tr><td>Поиск по памяти</td><td>Этот проект</td><td>Этот проект</td><td>Этот проект</td><td>Все проекты сразу</td></tr>
+<tr><td>Ваши компьютеры, телефонов сколько угодно</td><td>До 3</td><td>До 3</td><td>До 3</td><td>До 10</td></tr>
+<tr><td>Помощь</td><td>По почте</td><td>По почте, ответ до 3 рабочих дней</td><td>По почте вне очереди, ответ до 1 рабочего дня</td><td>Ещё и лично в Telegram, помощь с настройкой</td></tr>
 </tbody></table></div>
 <p><a class="button" href="download.html" data-got="pricing_download">Установить и попробовать Pro</a> <a class="button plain" href="../account.html" data-got="pricing_account">Открыть аккаунт</a></p>
 <h2>Claude и ChatGPT в цену не входят</h2>

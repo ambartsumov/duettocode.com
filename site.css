@@ -175,6 +175,12 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .half strong small {font-size:.16em; font-weight:600; letter-spacing:-.01em}
 .half p {margin-top:16px; max-width:32em; font-size:1.1rem; font-weight:500}
 .half .switch {margin-top:12px}
+.home .other {display:grid; grid-template-columns:auto 1fr; column-gap:clamp(20px,3vw,48px); align-items:end; padding:clamp(28px,3.4vw,52px) var(--side); background:#fff}
+.other + .other {background:var(--ink); color:#fff}
+.other h3 {grid-column:1/-1; font-size:clamp(1.3rem,2vw,1.8rem)}
+.other strong {font-size:clamp(2.6rem,5vw,4.8rem); line-height:1; font-weight:850; letter-spacing:-.04em; white-space:nowrap}
+.other strong small {display:block; margin-top:6px; font-size:1rem; font-weight:500; letter-spacing:0}
+.other p {max-width:26em; font-weight:500}
 .price .terms {grid-column:1/-1; padding:28px var(--side); background:var(--ink); color:#fff}
 
 .home .faq {background:#fff}
@@ -226,8 +232,8 @@ table {border-collapse:collapse; min-width:600px; width:100%; font-size:16px}
 th,td {padding:16px 24px; text-align:left; vertical-align:top}
 tr + tr > *,tbody tr:first-child > * {border-top:1px solid var(--line)}
 .plans {min-width:0}
-.plans th:not(:first-child),.plans td:not(:first-child) {width:30%}
-.plans tr > :last-child {background:var(--blue); font-weight:600}
+.plans th:not(:first-child),.plans td:not(:first-child) {width:18%}
+.plans tr > :nth-child(4) {background:var(--blue); font-weight:600}
 .link {min-height:44px; padding:0; border:0; background:none; cursor:pointer}
 .link:hover,.link[aria-current=page] {text-decoration:underline; text-underline-offset:3px}
 .account {min-height:50vh}
@@ -263,8 +269,11 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
   .text .plans td:first-child {grid-column:span 2; font-weight:bold}
   .text .plans td:not(:first-child) {width:auto}
   .text .plans thead {display:none}
-  .text .plans td:not(:first-child)::before {display:block; font-size:14px; content:'Free'; font-weight:bold; margin-bottom:5px}
-  .text .plans td:last-child::before {content:'Pro'}
+  .text .plans td:not(:first-child)::before {display:block; font-size:14px; font-weight:bold; margin-bottom:5px}
+  .text .plans td:nth-child(2)::before {content:'Free'}
+  .text .plans td:nth-child(3)::before {content:'Solo'}
+  .text .plans td:nth-child(4)::before {content:'Pro'}
+  .text .plans td:nth-child(5)::before {content:'Max'}
 }
 
 
@@ -325,3 +334,43 @@ html:not(.js) .scene {position:relative; height:auto}
 html:not(.js) .caps h2 {grid-area:auto}
 html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:none}
 @media(prefers-reduced-motion:reduce){* {transition:none!important; animation:none!important; scroll-behavior:auto!important}}
+@media (max-width:600px) {
+  .home .other {display:block}
+  .other strong {display:block; margin-top:10px}
+  .other p {margin-top:14px}
+}
+@media (max-width:359px) {
+  body > header a:not(.button) {padding-inline:9px}
+  body > header > a:first-child {padding-inline:6px 8px; gap:6px}
+  body > header .button {padding-inline:14px}
+}
+
+/* The conversation with support */
+.ask {position:fixed; right:var(--side); bottom:24px; z-index:5; font:inherit; font-weight:700; padding:14px 22px; border:0; border-radius:99px; background:var(--ink); color:#fff; cursor:pointer; transition:scale .3s var(--out)}
+.ask:active {scale:.95}
+.chat {width:min(440px,100vw); height:min(680px,100dvh); max-width:none; max-height:none; margin:auto 24px 24px auto; padding:20px; border:0; border-radius:var(--r); background:var(--bg); color:var(--ink)}
+.chat[open] {display:flex; flex-direction:column; gap:12px; animation:chat .35s var(--out)}
+.chat::backdrop {background:#170d1066}
+@keyframes chat {from {transform:translateY(32px); opacity:0}}
+.chat header {all:unset; display:flex; justify-content:space-between; align-items:center}
+.chat h2 {margin:0; font-size:24px}
+.chat p {margin:0; font-size:16px; line-height:1.45}
+.chat .about,.chat .state {color:var(--dim); font-size:14px}
+.chat .state:empty {display:none}
+.chat .said {flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:10px}
+.chat .said div {max-width:88%; padding:10px 14px; border-radius:18px; background:var(--paper); align-self:start}
+.chat .said .client {background:var(--blue); align-self:end}
+.chat .said b {font-size:13px}
+.chat .said p {white-space:pre-wrap; overflow-wrap:anywhere}
+.chat form {display:grid; gap:6px}
+.chat label {font-size:14px; font-weight:700}
+.chat textarea {font:inherit; font-size:16px; color:inherit; background:var(--paper); border:0; border-radius:16px; padding:12px 14px; resize:none}
+.chat form div {display:flex; justify-content:space-between; align-items:center; gap:8px}
+.chat form .button {margin-left:auto}
+.chat .plain {font:inherit; font-size:16px; color:inherit; background:none; border:0; min-height:44px; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.chat button:disabled {opacity:.5; cursor:default}
+@media(max-width:700px){
+  .ask {display:none}
+  .chat {width:100vw; height:100dvh; margin:0; border-radius:0; padding:16px}
+}
+@media(max-height:640px){.chat .about:has(+ .said:not(:empty)) {display:none}}

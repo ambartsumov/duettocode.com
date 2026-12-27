@@ -80,28 +80,32 @@ const STATUS = {
   free: () => t('Один агент одновременно.', 'One agent at a time.'),
   active: d => t(`Следующий платёж: ${d}.`, `Next payment: ${d}.`),
   trial: d => t(`Пробный период до ${d}. Карта не привязана, сам он не продлится.`, `Free trial until ${d}. There is no card, so it does not renew by itself.`),
-  grace: d => t(`Ждём подтверждения продления. Pro работает до ${d}.`, `Waiting for the renewal to be confirmed. Pro works until ${d}.`),
-  past_due: d => t(`Оплата не прошла. Pro работает до ${d}, обновите способ оплаты.`, `The payment failed. Pro works until ${d}. Please update the payment method.`),
-  canceled: d => t(`Подписка отменена. Pro работает до ${d}, больше списаний не будет.`, `Cancelled. Pro works until ${d}, and nothing more is charged.`),
-  expired: () => t('Pro закончился. Проекты и настройки на компьютере остались.', 'Pro has ended. The projects and settings on your computer have stayed.'),
+  grace: d => t(`Ждём подтверждения продления. Тариф работает до ${d}.`, `Waiting for the renewal to be confirmed. Your plan works until ${d}.`),
+  past_due: d => t(`Оплата не прошла. Тариф работает до ${d}, обновите способ оплаты.`, `The payment failed. Your plan works until ${d}. Please update the payment method.`),
+  canceled: d => t(`Подписка отменена. Тариф работает до ${d}, больше списаний не будет.`, `Cancelled. Your plan works until ${d}, and nothing more is charged.`),
+  expired: () => t('Подписка закончилась. Проекты и настройки на компьютере остались.', 'The subscription has ended. The projects and settings on your computer have stayed.'),
   refunded: () => t('Оплата возвращена.', 'The payment was returned.'),
 }
 const gift = d => d ? t(`Подарено до ${d}.`, `A gift until ${d}.`) : t('Подарено без срока.', 'A gift without an end.')
 
+const planName = plan => plan[0].toUpperCase() + plan.slice(1)
 function account(me, plans) {
   const r = me.rights, live = me.subscriptions.find(s => ['active', 'trialing', 'past_due', 'paused'].includes(s.billing))
   const until = r.until ? date(live && r.status === 'active' ? live.period_end : r.until) : ''
-  const buy = period => act(period === 'year' ? t(`${money(plans.prices.year.cents)} в год`, `${money(plans.prices.year.cents)} a year`) : t(`${money(plans.prices.month.cents)} в месяц`, `${money(plans.prices.month.cents)} a month`),
-    async () => { location.href = (await ask('/v1/checkout', { period })).url }, period === 'month')
+  const WHAT = { solo: t('Один агент, управление с телефона, цели по расписанию, утренняя сводка', 'One agent, control from the phone, goals on a schedule, a morning summary'),
+    pro: t('Несколько агентов проверяют друг друга, две команды сразу, отчёты и помощь вне очереди', 'Several agents check each other, two teams at once, reports, help ahead of others'),
+    max: t(`Команды во всех проектах сразу, до ${plans.plans.max.limits.computers} компьютеров, общий отчёт и память, личная помощь`, `Teams in all projects at once, up to ${plans.plans.max.limits.computers} computers, one report and one memory, help in person`) }
+  const buy = (plan, period, plain) => act(period === 'year' ? t(`${money(plans.plans[plan].prices.year.cents)} в год`, `${money(plans.plans[plan].prices.year.cents)} a year`) : t(`${money(plans.plans[plan].prices.month.cents)} в месяц`, `${money(plans.plans[plan].prices.month.cents)} a month`),
+    async () => { location.href = (await ask('/v1/checkout', { plan, period })).url }, plain)
   show(main, 
-    h('h1', {}, r.plan === 'pro' ? 'Duetto Pro' : 'Duetto Free'),
+    h('h1', {}, `Duetto ${planName(r.plan)}`),
     h('p', {}, (STATUS[r.status] ?? gift)(until)),
     h('p', { className: 'dim' }, me.email),
     live || me.subscriptions.length ? h('p', {}, act(t('Счета, карта и отмена', 'Invoices, card and cancelling'), async () => { location.href = (await ask('/v1/portal', {})).url })) : null,
     ...live ? [] : plans.sale ? [
       h('h2', {}, t('Подписка', 'Subscription')),
-      h('p', {}, t('Несколько агентов сразу, управление с телефона, цели по расписанию и отчёты. Продлевается сама, отменить можно в любой момент. Claude и ChatGPT оплачиваются отдельно. К цене может добавиться налог вашей страны.', 'Several agents at once, control from the phone, goals on a schedule and reports. It renews by itself, and you can cancel at any time. Claude and ChatGPT are paid for separately. The tax of your country may be added.')),
-      h('div', { className: 'buttons' }, buy('year'), buy('month')),
+      h('p', {}, t('Продлевается сама, отменить можно в любой момент. Claude и ChatGPT оплачиваются отдельно. К цене может добавиться налог вашей страны.', 'It renews by itself, and you can cancel at any time. Claude and ChatGPT are paid for separately. The tax of your country may be added.')),
+      ...Object.keys(WHAT).filter(p => plans.plans[p]).flatMap(p => [h('h3', {}, planName(p)), h('p', {}, WHAT[p]), h('div', { className: 'buttons' }, buy(p, 'year', p !== 'pro'), buy(p, 'month', true))]),
       h('p', { className: 'dim small' }, h('a', { href: 'terms.html' }, t('Условия', 'Terms')), ', ', h('a', { href: 'refund.html' }, t('возврат за 14 дней', 'refunds within 14 days'))),
     ] : [h('p', {}, t('Подписка пока не продаётся, сейчас открыто всё.', 'The subscription is not on sale yet, and everything is open now.'))],
     h('h2', {}, t('Компьютеры', 'Computers')),

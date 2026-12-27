@@ -112,3 +112,5 @@ if (crash) $('button', crash).addEventListener('click', async e => {
 })
 
 if ($('.price')) pick($('.price .switch'), i => all('.price [data-month]').forEach(x => { x.textContent = i ? x.dataset.year : x.dataset.month }))
+
+for (const b of all('[data-ask]')) b.addEventListener('click', async () => { b.disabled = true; try { (await import('./chat.js')).open() } catch { location.href = 'mailto:support@duettocode.com' } b.disabled = false })

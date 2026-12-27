@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Duetto: Claude Code and Codex as one team</title>
 <meta name="description" content="Give one goal in your terminal. Claude Code and Codex split it, work at the same time, review each other and push the code. macOS, Linux, Windows through WSL2.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script><script type="module" src="duet.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duetto","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows (WSL2), Android","url":"https://duettocode.com/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a month","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a year","price":"99.00","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duetto","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows (WSL2), Android","url":"https://duettocode.com/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Solo, a month","price":"4.99","priceCurrency":"USD"},{"@type":"Offer","name":"Solo, a year","price":"49.00","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a month","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a year","price":"99.00","priceCurrency":"USD"},{"@type":"Offer","name":"Max, a month","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Max, a year","price":"199.00","priceCurrency":"USD"}]}</script>
 </head>
 <body><canvas class="duet" aria-hidden="true"></canvas>
 <header>
@@ -87,6 +87,8 @@
   <div class="half"><i data-a="-6 24 -10"></i><h3>One agent</h3><strong>$0</strong><p>Either of the two, the task board, project memory and replies from your phone.</p></div>
   <div class="half"><i data-b="6 -24 10"></i><h3>And the second</h3><strong><span data-month="$9.99" data-year="$99">$9.99</span> <small data-month="a month" data-year="a year">a month</small></strong>
     <div class="switch" role="group"><button type="button" aria-pressed="true">Month</button><button type="button" aria-pressed="false">Year</button></div><p>They split goals, review each other, cover for each other’s limits. Full control from your phone.</p></div>
+  <div class="other"><h3>Solo</h3><strong><span data-month="$4.99" data-year="$49">$4.99</span> <small data-month="a month" data-year="a year">a month</small></strong><p>One agent, run from your phone as if you were at the computer. Goals on a schedule and a summary every morning.</p></div>
+  <div class="other"><h3>Max</h3><strong><span data-month="$19.99" data-year="$199">$19.99</span> <small data-month="a month" data-year="a year">a month</small></strong><p>Teams in all your projects at once, up to 10 computers, one report and one memory. Help in person.</p></div>
   <p class="terms">Everything is open and free for now. Prices start with the next release. Claude and ChatGPT subscriptions are separate. <a href="pricing.html">Compare in detail</a></p>
 </section>
 <section class="faq">
