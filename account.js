@@ -1,7 +1,6 @@
 import { API, ask, h, show } from './page.js'
 
 const q = new URLSearchParams(location.search), main = document.getElementById('main')
-let retained = false
 let ru = (localStorage.lang ?? navigator.language).startsWith('ru')
 const t = (r, e) => ru ? r : e
 const date = ms => new Date(ms).toLocaleDateString(ru ? 'ru' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '')
@@ -127,31 +126,6 @@ function account(me, plans) {
       }, true)))
 }
 
-/** Paddle opens its window by itself for ?_ptxn=. That it was paid, only its message to our server says. */
-async function pay(plans) {
-  if (!plans.paddle.token) throw Error('not on sale')
-  await paddle(plans, await ask('/v1/me').catch(() => null), () => {
-    show(main, h('h1', {}, t('Оплата', 'Payment')), h('p', {}, act(t('Вернуться в аккаунт', 'Back to the account'), () => { location.href = 'account' })))
-    return { checkout: { settings: { allowLogout: false, locale: ru ? 'ru' : 'en' } }, eventCallback: e => { if (e.name === 'checkout.completed') wait() } }
-  })
-}
-/** Paddle Retain, which wins failed payments back, needs Paddle's own number of the customer. Paddle may be started once on a page. */
-async function paddle(plans, me, more = () => ({})) {
-  await new Promise((ok, no) => document.head.append(h('script', { src: 'https://cdn.paddle.com/paddle/v2/paddle.js', onload: ok, onerror: () => no(Error('offline')) })))
-  if (plans.paddle.sandbox) Paddle.Environment.set('sandbox')
-  Paddle.Initialize({ token: plans.paddle.token, pwCustomer: me?.customer ? { id: me.customer } : {}, ...more() })
-}
-async function wait() {
-  show(main, h('h1', {}, t('Ждём подтверждения оплаты', 'Waiting for the payment to be confirmed')), h('p', {}, t('Обычно это несколько секунд.', 'It usually takes a few seconds.')))
-  for (let i = 0; i < 20; i++) {
-    await new Promise(r => setTimeout(r, 3000))
-    const me = await ask('/v1/me').catch(e => { if (e.status === 401) start(); return e.status === 401 ? 'out' : null })
-    if (me === 'out') return
-    if (me?.subscriptions.some(s => s.billing === 'active')) { location.href = 'account'; return }
-  }
-  show(main, h('h1', {}, t('Подтверждение задерживается', 'The confirmation is late')), h('p', {}, t('Pro включится сам, когда оно придёт. Если через час этого не случилось, напишите на support@duettocode.com.', 'Pro turns on by itself when it comes. If it has not in an hour, write to support@duettocode.com.')), h('p', {}, act(t('Проверить ещё раз', 'Check again'), wait)))
-}
-
 async function start() {
   document.documentElement.lang = ru ? 'ru' : 'en'
   document.title = t('Duetto: аккаунт', 'Duetto: account')
@@ -159,14 +133,10 @@ async function start() {
   document.querySelectorAll('footer a').forEach((a, i) => { a.textContent = [t('Цены', 'Pricing'), t('Условия', 'Terms'), t('Конфиденциальность', 'Privacy'), t('Возврат', 'Refunds'), a.textContent][i] })
   try {
     const plans = await ask('/v1/plans')
-    if (q.has('_ptxn')) return await pay(plans)
     const me = await ask('/v1/me').catch(e => { if (e.status === 401) return null; throw e })
     if (!me) signIn(plans)
     else if (q.has('code')) await connect(q.get('code'))
-    else {
-      account(me, plans)
-      if (me.customer && plans.paddle.token && !plans.paddle.sandbox && !retained) { retained = true; paddle(plans, me).catch(() => {}) }
-    }
+    else account(me, plans)
   } catch (e) { show(main, h('h1', {}, t('Аккаунт не открылся', 'The account did not open')), h('p', {}, words(e)), h('p', {}, act(t('Повторить', 'Try again'), start))) }
 }
 document.getElementById('lang').onclick = () => { ru = !ru; localStorage.lang = ru ? 'ru' : 'en'; start() }

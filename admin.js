@@ -59,14 +59,14 @@ const PAGES = {
   },
   async health() {
     const x = await get('health')
-    return [h('h1', {}, 'Paddle'), h('p', {}, x.last ? `Последнее сообщение: ${day(x.last)}` : 'Сообщений ещё не было'),
+    return [h('h1', {}, 'Оплата'), h('p', {}, x.last ? `Последнее сообщение: ${day(x.last)}` : 'Сообщений ещё не было'),
       h('h2', {}, 'Не обработаны'), table(['Номер', 'Вид', 'Ошибка', 'Когда'], x.failed.map(e => [e.id, e.type, e.error, day(e.received)])),
       h('h2', {}, 'Подписки без аккаунта'), table(['Номер', 'Покупатель', 'Состояние'], x.orphans.map(o => [o.id, o.customer, o.billing])),
       h('h2', {}, 'Две подписки у одного человека'), table(['Человек', 'Подписок', ''], x.doubles.map(d => [d.user, d.n, act('Открыть', () => show('user', d.user))]))]
   },
   async audit() { return [h('h1', {}, 'Журнал'), table(['Когда', 'Кто', 'Что', 'Над чем', 'Подробности'], (await get('audit')).map(a => [day(a.at), a.who, a.what, a.target, a.detail]))] },
 }
-const NAMES = { overview: 'Обзор', users: 'Люди', promos: 'Промокоды', flags: 'Опыты', health: 'Paddle', audit: 'Журнал' }
+const NAMES = { overview: 'Обзор', users: 'Люди', promos: 'Промокоды', flags: 'Опыты', health: 'Оплата', audit: 'Журнал' }
 
 let asked = 0
 async function show(page, x) {
