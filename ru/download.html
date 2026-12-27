@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Скачать | Duetto</title>
 <meta name="description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Скачать | Duetto">
 <meta property="og:description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
@@ -17,15 +17,16 @@
 <link rel="stylesheet" href="../site.css">
 <script defer src="../site.js"></script>
 </head>
-<body><p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<body>
 <header>
   <a href="./"><img src="../icon.svg" alt="">Duetto</a>
-  <nav><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html" aria-current="page">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <nav class="sections"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html" aria-current="page">Скачать</a><a href="../account.html">Аккаунт</a></nav>
   <a class="lang" href="../download.html" hreflang="en">English</a>
-  <a class="button" href="download.html" data-got="header">Начать</a>
+  <a class="button" href="download.html" data-got="header">Установить</a>
 </header>
 <main class="text">
 <h1>Скачать</h1>
+<p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
 <h2>1. Установите</h2>
 <p>Откройте терминал и вставьте:</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
@@ -44,6 +45,9 @@
 <p>Нажмите <code>Alt+3</code>, напишите, что нужно, и нажмите Enter. Начните с небольшого дела, у которого есть ясный конец, например: «Найди тест, который иногда падает, исправь и покажи, что он проходит 20 раз».</p>
 <h2>4. Возьмите команду с собой</h2>
 <p>Выполните <code>team phone</code> и наведите камеру телефона на код. Для Android есть <a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">приложение</a>, оно ставится из файла. На iPhone страница добавляется на экран «Домой».</p>
+<h3>С ноутбука</h3>
+<p>На подключённом телефоне с полным доступом откройте «Ещё» → «Подключённые устройства» → «Добавить устройство». Выберите права и откройте ссылку на ноутбуке в течение 10 минут. Для терминала нужен полный доступ. Ссылку держите в секрете.</p>
+<p>Если в меню браузера есть «Установить Duetto», выберите этот пункт. Оставьте основной компьютер включённым и подключённым к сети.</p>
 <h2 id="pro">5. Попробуйте Pro</h2>
 <p>Выполните <code>team account in</code> и подтвердите компьютер в браузере. 30 дней начнутся с запуска команды, а не со входа.</p>
 <h2>Если что-то не так</h2>

@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Duetto: Claude Code и Codex как одна команда</title>
 <meta name="description" content="Дайте одну цель в терминале. Claude Code и Codex поделят её, будут работать одновременно, проверят друг друга и отправят код. macOS, Linux, Windows через WSL2.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Duetto: Claude Code и Codex как одна команда">
 <meta property="og:description" content="Дайте одну цель в терминале. Claude Code и Codex поделят её, будут работать одновременно, проверят друг друга и отправят код. macOS, Linux, Windows через WSL2.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
@@ -15,129 +15,83 @@
 <link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/">
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../site.css">
-<script defer src="../site.js"></script>
+<script defer src="../site.js"></script><script type="module" src="../duet.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duetto","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows (WSL2), Android","url":"https://duettocode.com/","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a month","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, a year","price":"99.00","priceCurrency":"USD"}]}</script>
 </head>
-<body><p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<body><canvas class="duet" aria-hidden="true"></canvas>
 <header>
   <a href="./"><img src="../icon.svg" alt="">Duetto</a>
-  <nav><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <nav class="sections"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
   <a class="lang" href="../" hreflang="en">English</a>
-  <a class="button" href="download.html" data-got="header">Начать</a>
+  <a class="button" href="download.html" data-got="header">Установить</a>
 </header>
 <main class="home">
-<section class="hero">
-  <div class="lead">
-    <h1>Код, который уже проверил второй ИИ</h1>
-    <div>
-      <p>Duetto ставит Claude Code и Codex на одну цель. Они делят её, работают одновременно, проверяют друг друга и отправляют код в git, когда тесты прошли.</p>
-      <div class="buttons"><a class="button big" href="download.html" data-got="download">Начать бесплатно</a></div>
-      <p class="dim small">30 дней Pro без карты. macOS, Linux, Windows через WSL2.</p>
-    </div>
-  </div>
-  <div class="stage" id="stage" role="img" aria-label="Пример. Claude пишет одну часть, Codex другую. Они меняются, Codex находит ошибку, Claude исправляет её, и код уходит в git.">
-    <p class="ask"><span>Цель</span><b>Принимать заказы из старой системы</b></p>
-    <div class="part claude">
-      <p class="who"><b>Claude Code</b><span>готово</span></p>
-      <ul><li class="ok"><b>Загрузка из файла</b><span>принято</span></li></ul>
-      <p class="says">Исправил и добавил тест.</p>
-    </div>
-    <div class="part codex">
-      <p class="who"><b>Codex</b><span>готово</span></p>
-      <ul><li class="ok"><b>Страница загрузки</b><span>принято</span></li></ul>
-      <p class="says">30 февраля проходит как дата.</p>
-    </div>
-    <p class="out"><b>Отправлено в git</b><code>27 тестов прошли</code></p>
-  </div>
-  <div class="pick" role="group" aria-label="Показать другую цель"><button type="button" aria-pressed="true">Загрузка заказов</button><button type="button" aria-pressed="false">Случайный тест</button><button type="button" aria-pressed="false">Тёмная тема</button></div>
-  <script type="application/json" id="show">{"writes": "пишет", "reviews": "проверяет", "fixes": "исправляет", "ok": "принято", "back": "вернули", "check": "на проверке", "plan": "делит цель", "done": "готово", "goals": [{"name": "Загрузка заказов", "goal": "Принимать заказы из старой системы", "a": "Загрузка из файла", "b": "Страница загрузки", "bug": "30 февраля проходит как дата.", "fix": "Исправил и добавил тест.", "good": "Страница работает. Принято.", "out": "27 тестов прошли"}, {"name": "Случайный тест", "goal": "Найти тест, который иногда падает, и починить", "a": "Найти причину", "b": "Запустить 200 раз", "bug": "Всё ещё падает раз в 200.", "fix": "Дело было в часах. Исправил.", "good": "Запуски честные. Принято.", "out": "200 запусков, 0 падений"}, {"name": "Тёмная тема", "goal": "Добавить тёмную тему в настройки", "a": "Цвета и стили", "b": "Переключатель", "bug": "Ссылки не читаются.", "fix": "Теперь контраст верный.", "good": "Выбор запоминается. Принято.", "out": "41 тест прошёл"}]}</script>
-</section>
-<section class="proof">
-  <div>
-    <h2>«Готово» надо доказать</h2>
-    <p>Один агент часто говорит, что закончил, когда это не так, а вы узнаёте об этом потом. В Duetto он обязан показать вывод тестов. Затем агент другой компании ищет, что тот упустил.</p>
-    <figure class="alone"><figcaption>Агент в одиночку</figcaption><blockquote>Готово! Загрузка работает, все тесты проходят.</blockquote><p>Ошибку вы найдёте в понедельник.</p></figure>
-  </div>
-  <figure class="talk"><figcaption>Та же работа в Duetto</figcaption>
-    <ol>
-      <li class="claude"><b>Claude</b>Загрузка готова. <code>26 passed</code></li>
-      <li class="codex"><b>Codex</b>Возвращаю. В строке 214 стоит 30 февраля, и оно проходит.</li>
-      <li class="claude"><b>Claude</b>Верно. Исправил и добавил тест. <code>27 passed</code></li>
-      <li class="codex"><b>Codex</b>Проверил сам. Принято.</li>
-    </ol>
-  </figure>
-</section>
-<section class="time">
-  <div class="held">
-    <h2>Оба работают в одно и то же время</h2>
-    <p>Задачи, которые не зависят друг от друга, идут параллельно. Один файл два агента одновременно не правят.</p>
-    <ol class="score">
-      <li class="claude" style="--a:1;--b:6"><b>Claude</b> делит цель на задачи</li>
-      <li class="codex" style="--a:5;--b:14"><b>Codex</b> пишет экспорт и тесты к нему</li>
-      <li class="claude" style="--a:7;--b:14"><b>Claude</b> пишет импорт</li>
-      <li class="claude" style="--a:15;--b:19"><b>Claude</b> проверяет экспорт</li>
-      <li class="codex" style="--a:15;--b:18"><b>Codex</b> проверяет импорт</li>
-      <li class="codex" style="--a:19;--b:22"><b>Codex</b> правит найденное</li>
-      <li class="claude" style="--a:22;--b:25"><b>Claude</b> коммит, пуш, ждёт CI</li>
-    </ol>
+
+<section class="pair">
+  <h1 aria-label="Claude Code пишет, Codex проверяет, потом наоборот"><span class="one"><b>Claude</b><i><em>пишет</em><em>проверяет</em></i></span><span class="two"><b>Codex</b><i><em>проверяет</em><em>пишет</em></i></span></h1>
+  <div class="stage" aria-hidden="true"><div><i data-a="-8 28 -14"></i></div><div><i data-b="6 -30 12"></i></div></div>
+  <div class="deal">
+    <p>Duetto собирает их в одну команду. Вы даёте цель, они делят работу и проверяют друг друга.</p>
+    <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
+    <small>Сейчас всё бесплатно. macOS, Linux и Windows через WSL2.</small>
   </div>
 </section>
-<section class="limit">
-  <div class="bar" aria-hidden="true"><p class="claude">Claude работает</p><p class="stop">лимит</p><p class="codex">Codex берёт его задачи</p></div>
-  <div class="lead"><h2>У одного кончился лимит, второй продолжает</h2><p>Его открытые задачи переходят вместе с записями о том, что сделано. Агент, который упал, запускается снова и продолжает свой разговор. Ваша цель не ждёт, пока лимит обновится.</p></div>
-</section>
-<section class="own">
-  <div class="lead"><h2>У каждого агента свой терминал</h2><p>Со всеми его инструментами, MCP-серверами, хуками и настройками. В любой можно написать самому в любой момент. Вот как это выглядит.</p></div>
-  <div class="screen" tabindex="0"><img src="../screen.svg" width="1751" height="636" loading="lazy" alt="Claude Code и Codex рядом: Claude принимает задачу, пока Codex пишет документацию"></div>
-</section>
-<section class="phone">
-  <div>
-    <h2>Ведите команду с телефона</h2>
-    <p>Придёт уведомление, когда у агента есть вопрос. Ответьте, поставьте следующую цель, посмотрите терминал и файлы. <code>sudo</code> и опасные команды подтверждайте отпечатком.</p>
-    <p>Связь с компьютером зашифрована от конца до конца.</p>
-    <div class="buttons">
-      <a class="button" href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">Скачать для Android</a>
-      <a class="button" href="https://ambartsumov.github.io/duetto/" data-got="iphone">Открыть на iPhone</a>
-      <a class="button plain" href="https://ambartsumov.github.io/duetto/?demo" data-got="demo">Попробовать на примере</a>
+<section class="story" aria-label="Пример работы">
+  <div class="scene">
+    <div class="caps"><h2 data-c="0">Вы пишете одну цель</h2><h2 data-c="1">Они делят её сами</h2><h2 data-c="2">Пишут одновременно</h2><h2 data-c="3">Находят ошибки друг друга</h2><h2 data-c="4">И отправляют проверенное</h2></div>
+    <p class="goal"><b>Вы</b><span>Выгрузка в CSV падает на миллионе строк. Почини.</span></p>
+    <div class="desk">
+      <div class="window claude"><i data-a="0 20 0"></i><header>Claude Code</header><p class="say" data-s="1">Беру запрос к базе и нагрузочный тест.</p><p class="cmd" data-s="2">Правлю reports/query.py</p><p class="ok" data-s="2">тест на миллион строк готов</p><p class="cmd" data-s="3">Проверяю выгрузку Codex</p><p class="bad" data-s="3">fetchall() держит все строки в памяти. Возвращаю.</p><p class="ok" data-s="4">Читает частями, память не растёт. Принято.</p></div>
+      <div class="window codex"><i data-b="0 -20 0"></i><header>Codex</header><p class="say" data-s="1">Беру запись файла и документацию.</p><p class="cmd" data-s="2">Правлю reports/export.py</p><p class="del" data-s="2">rows = query.fetchall()</p><p class="say" data-s="3">Согласен, перехожу на чтение частями.</p><p class="add" data-s="3">for row in query.yield_per(1000):</p><p class="ok" data-s="4">14 passed, git push, CI зелёный</p></div>
     </div>
-    <p class="small">На iPhone откройте страницу в Safari, затем «Поделиться» и «На экран „Домой“».</p>
-  </div>
-  <div class="phones">
-    <img src="../img/chat-ru.webp" width="780" height="1600" loading="lazy" alt="Приложение: разговор с Claude">
-    <img src="../img/team-ru.webp" width="780" height="1600" loading="lazy" alt="Приложение: цель, её ход и чем заняты Claude и Codex">
+    <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
-<section class="price" id="price">
-  <div class="lead"><h2>Бесплатно с одним агентом, команда в Pro</h2>
-    <div class="term"><label><input type="radio" name="term" value="year" checked>За год</label><label><input type="radio" name="term" value="month">За месяц</label></div>
+<section class="app">
+  <h2>Одна команда на трёх экранах</h2>
+  <div class="switch" role="group"><button type="button" aria-pressed="false">Терминал</button><button type="button" aria-pressed="false">Компьютер</button><button type="button" aria-pressed="true">Телефон</button></div>
+  <div class="device">
+    <i data-a="-10 35 -24"></i><i data-b="8 -35 20"></i>
+    <div class="glass"><img src="../img/team-ru.webp" width="780" height="1600" loading="lazy" alt=""><img class="term" src="../screen.svg" loading="lazy" alt="Здесь агенты работают. У каждого свой терминал, рядом цель и общая доска задач."><iframe title="Приложение Duetto с примером проекта" data-src="https://ambartsumov.github.io/duetto/?demo"></iframe></div>
   </div>
-  <div class="two">
-    <div class="free"><h3>Free</h3><p class="sum"><b>$0</b></p><p>Аккаунт не нужен</p>
-      <ul>
-        <li>Один агент одновременно, Claude или Codex</li>
-        <li>Доска задач, память проекта, восстановление после сбоя</li>
-        <li>С телефона: смотреть, отвечать, подтверждать команды</li>
-      </ul>
-      <a class="button plain" href="download.html" data-got="download">Начать бесплатно</a>
-    </div>
-    <div class="pro"><h3>Pro</h3>
-      <p class="sum by-year"><b>$8.25</b> в месяц</p><p class="by-year">$99 раз в год. Вы экономите $20.88.</p>
-      <p class="sum by-month"><b>$9.99</b> в месяц</p><p class="by-month">Оплата каждый месяц.</p>
-      <ul>
-        <li>Claude и Codex вместе, проверяют друг друга</li>
-        <li>При лимите работу берёт другой агент</li>
-        <li>С телефона: ставить цели, писать агентам, терминал</li>
-        <li>Цели по расписанию</li>
-        <li>Отчёты за месяц и за всё время</li>
-      </ul>
-      <a class="button" href="download.html#pro" data-got="pro">Попробовать Pro 30 дней</a>
-      <p class="small">Без карты. Когда дни закончатся, Duetto продолжит работать как Free, и ничего не спишется.</p>
-    </div>
+  <div class="aside"><p>Здесь агенты работают. У каждого свой терминал, рядом цель и общая доска задач.</p><div class="buttons"><a class="button" href="download.html" data-got="download">Установить</a></div></div>
+  <div class="aside"><p>То же самое в отдельном окне. С ноутбука видно команду, которая работает на домашнем ПК. Приложение настоящее, проект для примера. Нажимайте.</p><div class="buttons"><a class="button" href="https://ambartsumov.github.io/duetto/" data-got="desktop">Открыть приложение</a></div></div>
+  <div class="aside on"><p>Агент спросил, вы ответили на ходу, работа пошла дальше. Код остаётся на вашем компьютере. Приложение настоящее, проект для примера. Нажимайте.</p><div class="buttons"><a class="button" href="https://ambartsumov.github.io/duetto/" data-got="iphone">Открыть приложение</a><a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">Скачать для Android</a></div></div>
+</section>
+<section class="toys">
+  <h2>Попробуйте сломать</h2>
+  <div class="beside" aria-hidden="true"><i data-a="0 20 38"></i><i data-b="10 -20 -30"></i></div>
+  <div class="toy finger" data-done="Разрешено" data-again="Ещё раз">
+    <h3>Опасная команда ждёт вашего пальца</h3><p>Работает на Linux.</p>
+    <code>$ sudo apt install ffmpeg</code>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2"/></svg><span>Держите</span></button>
   </div>
-  <p class="dim small">Claude и ChatGPT в цену не входят: агенты работают через ваши аккаунты. К цене может добавиться налог вашей страны. <a href="pricing.html" data-got="pricing">Сравнить подробно</a></p>
+  <div class="toy limit">
+    <h3>У Claude кончился лимит</h3><p>Потяните. Его задачи перейдут к Codex.</p>
+    <input type="range" min="0" max="100" value="100" aria-label="Остаток лимита Claude">
+    <div class="board"><div><b>Claude</b><span>Запрос к базе</span><span>Нагрузочный тест</span></div><div><b>Codex</b><span>Файл CSV</span><span>Документация</span></div></div>
+  </div>
+  <div class="toy clock" data-none="Выберите день" data-at="в 07:00">
+    <h3>Работа по будильнику</h3>
+    <div class="days"><button type="button" aria-pressed="true">пн</button><button type="button" aria-pressed="false">вт</button><button type="button" aria-pressed="false">ср</button><button type="button" aria-pressed="true">чт</button><button type="button" aria-pressed="false">пт</button><button type="button" aria-pressed="false">сб</button><button type="button" aria-pressed="false">вс</button></div>
+    <p class="when" aria-live="polite"><b>пн, чт в 07:00</b><span>Обновить зависимости и прогнать тесты</span></p>
+  </div>
+  <div class="toy crash">
+    <h3>Агент упал</h3><p>Duetto поднимет его, и он продолжит ту же беседу.</p>
+    <div class="shell"><p>Пишу миграцию, шаг 3 из 5</p><p>процесс остановлен</p><p>Запускаю снова</p><p>Продолжаю с шага 3</p></div>
+    <button type="button" class="button">Уронить</button>
+  </div>
+</section>
+<section class="price">
+  <h2>Один бесплатно. Вдвоём по подписке.</h2>
+  <div class="half"><i data-a="-6 24 -10"></i><h3>Один агент</h3><strong>$0</strong><p>Любой из двух, доска задач, память проекта и ответы с телефона.</p></div>
+  <div class="half"><i data-b="6 -24 10"></i><h3>И второй</h3><strong><span data-month="$9.99" data-year="$99">$9.99</span> <small data-month="в месяц" data-year="в год">в месяц</small></strong>
+    <div class="switch" role="group"><button type="button" aria-pressed="true">Месяц</button><button type="button" aria-pressed="false">Год</button></div><p>Делят цель, проверяют друг друга, подменяют при лимите. Полное управление с телефона.</p></div>
+  <p class="terms">Пока всё открыто и бесплатно. Цены начнут действовать со следующего выпуска. Подписки Claude и ChatGPT оплачиваются отдельно. <a href="pricing.html">Сравнить подробно</a></p>
 </section>
 <section class="faq">
-  <h2>Перед установкой</h2>
+  <h2>Вопросы</h2>
+  <div class="beside" aria-hidden="true"><i data-a="0 -20 -30"></i><i data-b="0 20 60"></i></div>
   <div>
     <details><summary>Нужны и Claude, и ChatGPT?</summary><p>Для команды да: Claude Code нужен аккаунт Claude, а Codex нужен ChatGPT. С одним из них Duetto работает с одним агентом.</p></details>
     <details><summary>Куда уходит мой код?</summary><p>В Anthropic и OpenAI под вашими аккаунтами, как и без Duetto. Наш сервер знает почту, имена компьютеров и подписку, но не код. <a href="security.html">Подробнее о безопасности</a></p></details>
@@ -147,9 +101,8 @@
   </div>
 </section>
 <section class="end">
-  <svg viewBox="0 0 200 120" aria-hidden="true"><path class="bow" d="M100 24h6a36 36 0 0 1 0 72h-6"/><path class="stem" d="M62 24v72"/></svg>
-  <h2>Дайте им первую цель сегодня</h2>
-  <p>Одна команда ставит всё, чего не хватает.</p>
+  <div class="tile" aria-hidden="true"><i data-a="0 12 0"></i><i data-b="0 12 0"></i></div>
+  <h2>Дайте им первую цель</h2><p>Команда поставит всё, чего не хватает. Потом наберите <code>team</code> в папке проекта.</p>
   <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
 </section>
 </main>

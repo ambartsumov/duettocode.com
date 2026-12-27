@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Безопасность | Duetto</title>
 <meta name="description" content="Что Duetto отправляет и чего не отправляет никогда, что агентам можно на вашем компьютере и как проверяются обновления.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Безопасность | Duetto">
 <meta property="og:description" content="Что Duetto отправляет и чего не отправляет никогда, что агентам можно на вашем компьютере и как проверяются обновления.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
@@ -17,15 +17,16 @@
 <link rel="stylesheet" href="../site.css">
 <script defer src="../site.js"></script>
 </head>
-<body><p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<body>
 <header>
   <a href="./"><img src="../icon.svg" alt="">Duetto</a>
-  <nav><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <nav class="sections"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
   <a class="lang" href="../security.html" hreflang="en">English</a>
-  <a class="button" href="download.html" data-got="header">Начать</a>
+  <a class="button" href="download.html" data-got="header">Установить</a>
 </header>
 <main class="text">
 <h1>Безопасность</h1>
+<p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
 <h2>Ваш код к нам не попадает</h2>
 <p>Агенты отправляют то, что читают и пишут, своим создателям, Anthropic и OpenAI, под вашими аккаунтами, как и без Duetto. Наш сервер знает только аккаунт: почту, имена подключённых компьютеров, подписку и начался ли пробный период. Кода, запросов, вывода терминала, имён файлов и ключей он не получает.</p>
 <h2>Что можно агентам, решаете вы</h2>

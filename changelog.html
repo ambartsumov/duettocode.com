@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>What&#x27;s new | Duetto</title>
 <meta name="description" content="What changed in the latest versions of Duetto.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="What&#x27;s new | Duetto">
 <meta property="og:description" content="What changed in the latest versions of Duetto.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
@@ -17,15 +17,16 @@
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
 </head>
-<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<body>
 <header>
   <a href="./"><img src="icon.svg" alt="">Duetto</a>
-  <nav><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <nav class="sections"><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
   <a class="lang" href="ru/changelog.html" hreflang="ru">Русский</a>
-  <a class="button" href="download.html" data-got="header">Start free</a>
+  <a class="button" href="download.html" data-got="header">Install</a>
 </header>
 <main class="text">
 <h1>What&#x27;s new</h1>
+<p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
 <h2>0.8.12 (2026-12-27)</h2>
 <ul>
 <li>Phone app: &quot;Send now&quot; no longer stops the work of Claude. The message is read at once, and a command that was running goes on in the background.</li>

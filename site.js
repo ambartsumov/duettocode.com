@@ -19,56 +19,96 @@ for (const copy of document.querySelectorAll('.command button')) {
   })
 }
 
-// The stage on the home page plays how a goal goes. Without this script it shows the end of it.
-const stage = document.getElementById('stage')
-if (stage) {
-  const w = JSON.parse(document.getElementById('show').textContent), buttons = [...document.querySelectorAll('.pick button')]
-  const calm = matchMedia('(prefers-reduced-motion:reduce)'), $ = q => stage.querySelector(q)
-  const side = name => ({ hand: $(`.${name} ul`), does: $(`.${name} .who span`), says: $(`.${name} .says`) })
-  const claude = side('claude'), codex = side('codex'), ask = $('.ask'), goal = $('.ask b'), out = $('.out')
-  let turn = 0
-  const ticket = (to, name, state) => {
-    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span')
-    b.textContent = name; s.textContent = state; li.append(b, s); li.className = 'new'; to.hand.append(li)
-    li.style.setProperty('--from', getComputedStyle(li).backgroundColor) // it keeps the colour of who wrote it
-    return li
+const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)]
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+document.documentElement.classList.add('js')
+
+// The task has reached the other one: now they change places.
+document.addEventListener('passed', e => { $('.pair')?.classList.toggle('turned', !!e.detail) })
+
+// The story goes on with the scroll.
+const story = $('.story')
+if (story) {
+  const parts = all('[data-s]', story), caps = all('[data-c]', story), dots = all('.track i', story), goal = $('.goal span', story), text = goal.textContent
+  let last = -1
+  const tell = () => {
+    const r = story.getBoundingClientRect(), t = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight))) * 5, step = Math.floor(t)
+    goal.textContent = step || calm ? text : text.slice(0, Math.ceil(text.length * Math.min(1, t * 1.5 + .25)))
+    dots.forEach((d, i) => d.style.setProperty('--full', Math.min(1, Math.max(0, t - i))))
+    if (step === last) return
+    last = step
+    $('.scene', story).dataset.step = step
+    caps.forEach((c, i) => { c.className = i === step ? 'on' : i < step ? 'gone' : '' })
+    let wait = 0
+    for (const p of parts) {
+      const on = +p.dataset.s <= step
+      p.style.transitionDelay = on && !p.classList.contains('on') ? `${wait++ % 6 * 110}ms` : '0ms'
+      p.classList.toggle('on', on)
+    }
   }
-  const mark = (li, state, look = '') => { li.lastChild.textContent = state; li.className = look }
-  const move = (all) => { // [[ticket, to]]: each flies from where it was
-    const from = all.map(([li]) => li.getBoundingClientRect())
-    for (const [li, to] of all) to.hand.append(li)
-    all.forEach(([li], i) => {
-      const at = li.getBoundingClientRect()
-      li.animate([{ transform: `translate(${from[i].x - at.x}px,${from[i].y - at.y}px)`, width: `${from[i].width}px`, zIndex: 9 }, { transform: 'none', width: `${at.width}px`, zIndex: 9 }], { duration: 850, easing: 'cubic-bezier(.65,0,.2,1)' })
-    })
-  }
-  async function play(g) {
-    const mine = ++turn, wait = ms => new Promise((go, stop) => setTimeout(() => mine === turn ? go() : stop(turn), ms))
-    const both = (a, b) => { claude.does.textContent = a; codex.does.textContent = b }
-    for (const s of [claude, codex]) { s.hand.replaceChildren(); s.says.textContent = '' }
-    out.style.opacity = 0; both('', ''); goal.textContent = ''; ask.classList.add('typing')
-    for (const c of g.goal) { goal.textContent += c; await wait(26) }
-    ask.classList.remove('typing'); claude.does.textContent = w.plan; await wait(700)
-    const a = ticket(claude, g.a, w.writes); await wait(250)
-    const b = ticket(codex, g.b, w.writes); both(w.writes, w.writes); await wait(1500)
-    mark(a, w.check); mark(b, w.check); move([[a, codex], [b, claude]]); both(w.reviews, w.reviews); await wait(1500)
-    codex.says.textContent = g.bug; mark(a, w.back, 'back'); await wait(900)
-    claude.says.textContent = g.good; mark(b, w.ok, 'ok'); await wait(1100)
-    move([[a, claude], [b, codex]]); both(w.fixes, w.done); await wait(1500)
-    claude.says.textContent = g.fix; mark(a, w.check); await wait(900)
-    move([[a, codex]]); both(w.done, w.reviews); await wait(1300)
-    mark(a, w.ok, 'ok'); codex.does.textContent = w.done; await wait(500)
-    end(g)
-  }
-  const end = g => { out.querySelector('code').textContent = g.out; out.style.opacity = 1; out.animate([{ transform: 'scaleX(.94)' }, { transform: 'none' }], { duration: calm.matches ? 0 : 600, easing: 'cubic-bezier(.16,1,.3,1)' }) }
-  const start = i => {
-    const g = w.goals[i]
-    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i))
-    if (!calm.matches) return play(g).catch(e => { if (typeof e !== 'number') throw e })
-    turn++; goal.textContent = g.goal
-    for (const [s, name, says] of [[claude, g.a, g.fix], [codex, g.b, g.bug]]) { s.hand.replaceChildren(); mark(ticket(s, name, ''), w.ok, 'ok'); s.says.textContent = says }
-    end(g)
-  }
-  buttons.forEach((b, i) => b.addEventListener('click', () => { posthog.capture?.('got', { what: `goal_${i}` }); start(i) }))
-  if (!calm.matches) new IntersectionObserver((seen, eye) => { if (seen.some(x => x.isIntersecting)) { eye.disconnect(); start(0) } }, { threshold: .35 }).observe(stage)
+  addEventListener('scroll', tell, { passive: true }); addEventListener('resize', tell); tell()
 }
+
+const pick = (group, act) => {
+  const b = all('button', group)
+  b.forEach((x, i) => x.addEventListener('click', () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); act(i) }))
+}
+
+const device = $('.device')
+if (device) {
+  const frame = $('iframe', device), glass = $('.glass', device)
+  const fit = () => { frame.style.scale = glass.clientWidth / (device.classList.contains('wide') ? 1180 : 390) }
+  new ResizeObserver(fit).observe(glass)
+  frame.addEventListener('load', () => frame.src && device.classList.add('ready'))
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { frame.src = frame.dataset.src; o.disconnect() } }, { rootMargin: '600px' }).observe(device)
+  const words = all('.app .aside')
+  pick($('.app .switch'), i => {
+    device.classList.toggle('wide', i < 2); device.classList.toggle('cli', !i)
+    words.forEach((w, n) => w.classList.toggle('on', n === i)); fit()
+  })
+}
+
+const finger = $('.finger')
+if (finger) {
+  const b = $('button', finger), word = $('span', b), usual = word.textContent
+  let wait
+  const press = () => {
+    if (finger.classList.contains('done')) { finger.classList.remove('done'); word.textContent = usual; return }
+    finger.classList.add('held')
+    wait = setTimeout(() => {
+      finger.classList.replace('held', 'done'); word.textContent = finger.dataset.done
+      setTimeout(() => { if (finger.classList.contains('done')) word.textContent = finger.dataset.again }, 1400)
+    }, 1100)
+  }
+  const leave = () => { clearTimeout(wait); finger.classList.remove('held') }
+  b.addEventListener('pointerdown', press)
+  for (const n of ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur']) b.addEventListener(n, leave)
+  b.addEventListener('contextmenu', e => e.preventDefault())
+  b.addEventListener('keydown', e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) press() })
+}
+
+const limit = $('.limit')
+if (limit) {
+  const range = $('input', limit), [mine, other] = all('.board > div', limit), tasks = all('span', mine)
+  range.addEventListener('input', () => {
+    range.style.setProperty('--v', range.value + '%')
+    tasks.forEach((s, i) => { const to = +range.value > [8, 50][i] ? mine : other; if (s.parentNode !== to) { to.append(s); s.classList.toggle('moved', to === other) } })
+  })
+}
+
+const clock = $('.clock')
+if (clock) for (const b of all('button', clock)) b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')
+  const days = all('[aria-pressed=true]', clock).map(x => x.textContent)
+  $('.when b', clock).textContent = days.length ? `${days.join(', ')} ${clock.dataset.at}` : clock.dataset.none
+})
+
+const crash = $('.crash')
+if (crash) $('button', crash).addEventListener('click', async e => {
+  const b = e.currentTarget
+  b.disabled = true
+  for (let i = 1; i < 4; i++) { crash.dataset.step = i; await new Promise(r => setTimeout(r, 900)) }
+  await new Promise(r => setTimeout(r, 1400)); delete crash.dataset.step; b.disabled = false
+})
+
+if ($('.price')) pick($('.price .switch'), i => all('.price [data-month]').forEach(x => { x.textContent = i ? x.dataset.year : x.dataset.month }))

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>What Duetto does | Duetto</title>
 <meta name="description" content="Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="What Duetto does | Duetto">
 <meta property="og:description" content="Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
@@ -17,15 +17,16 @@
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
 </head>
-<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<body>
 <header>
   <a href="./"><img src="icon.svg" alt="">Duetto</a>
-  <nav><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <nav class="sections"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
   <a class="lang" href="ru/features.html" hreflang="ru">Русский</a>
-  <a class="button" href="download.html" data-got="header">Start free</a>
+  <a class="button" href="download.html" data-got="header">Install</a>
 </header>
 <main class="text">
 <h1>What Duetto does</h1>
+<p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
 <p>One agent writes code and tells you it is done. Duetto adds a second one that checks it, and rules that both have to follow.</p>
 <h2>One goal, several agents</h2>
 <p>You write a goal. The agents propose how to split it, and the lead turns that into tasks: who does each one, who reviews it and how to tell that it is finished. Tasks that do not depend on each other go at the same time.</p>
