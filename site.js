@@ -9,25 +9,66 @@ if (location.hostname === 'duettocode.com') posthog.init(TOKEN, {
 
 for (const el of document.querySelectorAll('[data-got]')) el.addEventListener('click', () => posthog.capture?.('got', { what: el.dataset.got }))
 
-const copy = document.querySelector('.command button'), usual = copy.textContent
-copy.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(document.querySelector('.command code').textContent) }
-  catch { return getSelection().selectAllChildren(document.querySelector('.command code')) }
-  copy.textContent = copy.dataset.done
-  setTimeout(() => { copy.textContent = usual }, 2000)
-})
+for (const copy of document.querySelectorAll('.command button')) {
+  const usual = copy.textContent, code = copy.parentNode.querySelector('code')
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent) }
+    catch { return getSelection().selectAllChildren(code) }
+    copy.textContent = copy.dataset.done
+    setTimeout(() => { copy.textContent = usual }, 2000)
+  })
+}
 
-// Sent by itself: the person has to know whether the address has arrived.
-const form = document.querySelector('form'), answer = form.querySelector('.answer'), send = form.querySelector('button')
-form.addEventListener('submit', async e => {
-  e.preventDefault()
-  send.disabled = true
-  answer.textContent = ''
-  const ok = await fetch(HOST + '/i/v0/e/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-    api_key: TOKEN, event: 'early_access', distinct_id: crypto.randomUUID(),
-    properties: { $set: { email: form.email.value.trim(), lang: document.documentElement.lang } },
-  }) }).then(r => r.ok, () => false)
-  send.disabled = false
-  answer.textContent = ok ? form.dataset.done : form.dataset.failed
-  if (ok) form.reset()
-})
+// The stage on the home page plays how a goal goes. Without this script it shows the end of it.
+const stage = document.getElementById('stage')
+if (stage) {
+  const w = JSON.parse(document.getElementById('show').textContent), buttons = [...document.querySelectorAll('.pick button')]
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), $ = q => stage.querySelector(q)
+  const side = name => ({ hand: $(`.${name} ul`), does: $(`.${name} .who span`), says: $(`.${name} .says`) })
+  const claude = side('claude'), codex = side('codex'), ask = $('.ask'), goal = $('.ask b'), out = $('.out')
+  let turn = 0
+  const ticket = (to, name, state) => {
+    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span')
+    b.textContent = name; s.textContent = state; li.append(b, s); li.className = 'new'; to.hand.append(li)
+    li.style.setProperty('--from', getComputedStyle(li).backgroundColor) // it keeps the colour of who wrote it
+    return li
+  }
+  const mark = (li, state, look = '') => { li.lastChild.textContent = state; li.className = look }
+  const move = (all) => { // [[ticket, to]]: each flies from where it was
+    const from = all.map(([li]) => li.getBoundingClientRect())
+    for (const [li, to] of all) to.hand.append(li)
+    all.forEach(([li], i) => {
+      const at = li.getBoundingClientRect()
+      li.animate([{ transform: `translate(${from[i].x - at.x}px,${from[i].y - at.y}px)`, width: `${from[i].width}px`, zIndex: 9 }, { transform: 'none', width: `${at.width}px`, zIndex: 9 }], { duration: 850, easing: 'cubic-bezier(.65,0,.2,1)' })
+    })
+  }
+  async function play(g) {
+    const mine = ++turn, wait = ms => new Promise((go, stop) => setTimeout(() => mine === turn ? go() : stop(turn), ms))
+    const both = (a, b) => { claude.does.textContent = a; codex.does.textContent = b }
+    for (const s of [claude, codex]) { s.hand.replaceChildren(); s.says.textContent = '' }
+    out.style.opacity = 0; both('', ''); goal.textContent = ''; ask.classList.add('typing')
+    for (const c of g.goal) { goal.textContent += c; await wait(26) }
+    ask.classList.remove('typing'); claude.does.textContent = w.plan; await wait(700)
+    const a = ticket(claude, g.a, w.writes); await wait(250)
+    const b = ticket(codex, g.b, w.writes); both(w.writes, w.writes); await wait(1500)
+    mark(a, w.check); mark(b, w.check); move([[a, codex], [b, claude]]); both(w.reviews, w.reviews); await wait(1500)
+    codex.says.textContent = g.bug; mark(a, w.back, 'back'); await wait(900)
+    claude.says.textContent = g.good; mark(b, w.ok, 'ok'); await wait(1100)
+    move([[a, claude], [b, codex]]); both(w.fixes, w.done); await wait(1500)
+    claude.says.textContent = g.fix; mark(a, w.check); await wait(900)
+    move([[a, codex]]); both(w.done, w.reviews); await wait(1300)
+    mark(a, w.ok, 'ok'); codex.does.textContent = w.done; await wait(500)
+    end(g)
+  }
+  const end = g => { out.querySelector('code').textContent = g.out; out.style.opacity = 1; out.animate([{ transform: 'scaleX(.94)' }, { transform: 'none' }], { duration: calm.matches ? 0 : 600, easing: 'cubic-bezier(.16,1,.3,1)' }) }
+  const start = i => {
+    const g = w.goals[i]
+    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i))
+    if (!calm.matches) return play(g).catch(e => { if (typeof e !== 'number') throw e })
+    turn++; goal.textContent = g.goal
+    for (const [s, name, says] of [[claude, g.a, g.fix], [codex, g.b, g.bug]]) { s.hand.replaceChildren(); mark(ticket(s, name, ''), w.ok, 'ok'); s.says.textContent = says }
+    end(g)
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => { posthog.capture?.('got', { what: `goal_${i}` }); start(i) }))
+  if (!calm.matches) new IntersectionObserver((seen, eye) => { if (seen.some(x => x.isIntersecting)) { eye.disconnect(); start(0) } }, { threshold: .35 }).observe(stage)
+}

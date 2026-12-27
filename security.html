@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Security | Duetto</title>
+<meta name="description" content="What Duetto sends, what it never sends, what agents may do on your computer and how updates are checked.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1613">
+<meta property="og:title" content="Security | Duetto">
+<meta property="og:description" content="What Duetto sends, what it never sends, what agents may do on your computer and how updates are checked.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/security.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/security.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/security.html">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<header>
+  <a href="./"><img src="icon.svg" alt="">Duetto</a>
+  <nav><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <a class="lang" href="ru/security.html" hreflang="ru">Русский</a>
+  <a class="button" href="download.html" data-got="header">Start free</a>
+</header>
+<main class="text">
+<h1>Security</h1>
+<h2>Your code does not come to us</h2>
+<p>Agents send what they read and write to their makers, Anthropic and OpenAI, under your own accounts, the same as without Duetto. Our server knows only your account: the email, the names of the computers you connected, the subscription and whether the trial has begun. It does not get code, prompts, terminal output, file names or keys.</p>
+<h2>You decide what agents may do</h2>
+<ul>
+  <li><b>auto</b>: the agent's own program checks a risky command before it runs.</li>
+  <li><b>ask</b>: commands wait for your answer.</li>
+  <li><b>full</b>: everything runs at once with your rights.</li>
+</ul>
+<p>Pro does not change this. It gives agents no more rights on your computer. The checks belong to Claude Code and Codex, and they catch a lot, not everything. Use Duetto in folders you trust and keep your work in git.</p>
+<h2>The phone</h2>
+<p>The phone and the computer encrypt everything with keys that only they have. If a network does not let them connect directly, a public relay passes the encrypted data on. It sees network addresses and the amount of data.</p>
+<h2>Updates</h2>
+<p>Every update is checked against our signature before it is installed. The key is kept apart from GitHub and from the build servers. The first installation relies on GitHub and HTTPS.</p>
+<h2>Without a network</h2>
+<p>Your computer gets a signed permission and checks it by itself, so Pro works for up to 14 days without our server. If our server is down, your work goes on.</p>
+<h2>Payment</h2>
+<p>Card details go to Paddle. We never see them.</p>
+<h2>Found a hole?</h2>
+<p>Write to <a href="mailto:support@duettocode.com">support@duettocode.com</a> before you publish it. The <a href="https://github.com/ambartsumov/duetto/blob/main/SECURITY.md">security policy</a> says what to include. No outside company has tested Duetto yet.</p>
+</main>
+<footer>
+  <nav>
+    <a href="security.html">Security</a>
+    <a href="support.html">Help</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="changelog.html">What's new</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+</footer>
+</body>
+</html>

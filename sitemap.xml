@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://duettocode.com/</loc></url>
-  <url><loc>https://duettocode.com/ru/</loc></url>
+<url><loc>https://duettocode.com/changelog.html</loc></url>
+<url><loc>https://duettocode.com/download.html</loc></url>
+<url><loc>https://duettocode.com/features.html</loc></url>
+<url><loc>https://duettocode.com/</loc></url>
+<url><loc>https://duettocode.com/pricing.html</loc></url>
+<url><loc>https://duettocode.com/privacy.html</loc></url>
+<url><loc>https://duettocode.com/refund.html</loc></url>
+<url><loc>https://duettocode.com/ru/changelog.html</loc></url>
+<url><loc>https://duettocode.com/ru/download.html</loc></url>
+<url><loc>https://duettocode.com/ru/features.html</loc></url>
+<url><loc>https://duettocode.com/ru/</loc></url>
+<url><loc>https://duettocode.com/ru/pricing.html</loc></url>
+<url><loc>https://duettocode.com/ru/security.html</loc></url>
+<url><loc>https://duettocode.com/ru/support.html</loc></url>
+<url><loc>https://duettocode.com/security.html</loc></url>
+<url><loc>https://duettocode.com/support.html</loc></url>
+<url><loc>https://duettocode.com/terms.html</loc></url>
 </urlset>

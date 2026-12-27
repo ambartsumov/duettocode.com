@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Скачать | Duetto</title>
+<meta name="description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1613">
+<meta property="og:title" content="Скачать | Duetto">
+<meta property="og:description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/ru/download.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/download.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/download.html">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+</head>
+<body><p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<header>
+  <a href="./"><img src="../icon.svg" alt="">Duetto</a>
+  <nav><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html" aria-current="page">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <a class="lang" href="../download.html" hreflang="en">English</a>
+  <a class="button" href="download.html" data-got="header">Начать</a>
+</header>
+<main class="text">
+<h1>Скачать</h1>
+<h2>1. Установите</h2>
+<p>Откройте терминал и вставьте:</p>
+<div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
+<p>Команда добавит то, чего не хватает: tmux, git, Claude Code, Codex и Duetto. Потом откроется браузер, чтобы вы вошли в Claude и ChatGPT.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Система</th><th>Где работает</th></tr></thead>
+<tbody>
+<tr><td>macOS</td><td>11 и новее, Apple silicon и Intel</td></tr>
+<tr><td>Linux</td><td>x86-64 и ARM с tmux 3.3 и новее: Ubuntu 24.04, Debian 12, Fedora, Arch</td></tr>
+<tr><td>Windows</td><td>Внутри <a href="https://learn.microsoft.com/windows/wsl/install">WSL2</a>. Сначала <code>wsl --install</code> в PowerShell, потом команда выше в Ubuntu</td></tr>
+</tbody></table></div>
+<h2>2. Запустите команду в своём проекте</h2>
+<div class="command"><code tabindex="0">cd ~/code/my-project && team</code></div>
+<p>В первый раз каждый агент спросит, доверяете ли вы папке. Нажмите на агента и ответьте там.</p>
+<h2>3. Поставьте цель</h2>
+<p>Нажмите <code>Alt+3</code>, напишите, что нужно, и нажмите Enter. Начните с небольшого дела, у которого есть ясный конец, например: «Найди тест, который иногда падает, исправь и покажи, что он проходит 20 раз».</p>
+<h2>4. Возьмите команду с собой</h2>
+<p>Выполните <code>team phone</code> и наведите камеру телефона на код. Для Android есть <a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">приложение</a>, оно ставится из файла. На iPhone страница добавляется на экран «Домой».</p>
+<h2 id="pro">5. Попробуйте Pro</h2>
+<p>Выполните <code>team account in</code> и подтвердите компьютер в браузере. 30 дней начнутся с запуска команды, а не со входа.</p>
+<h2>Если что-то не так</h2>
+<p><code>team doctor</code> покажет, чего не хватает. Команду установки можно безопасно запустить ещё раз. Другие ответы есть в <a href="support.html">помощи</a>.</p>
+</main>
+<footer>
+  <nav>
+    <a href="security.html">Безопасность</a>
+    <a href="support.html">Помощь</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/README.ru.md">Инструкция</a>
+    <a href="changelog.html">Что нового</a>
+    <a href="../terms.html">Условия (на английском)</a>
+    <a href="../privacy.html">Приватность (на английском)</a>
+    <a href="../refund.html">Возврат денег (на английском)</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto создан независимо: Anthropic и OpenAI его не делают, не одобряют и не поддерживают. Claude и Claude Code принадлежат Anthropic, Codex и ChatGPT принадлежат OpenAI.</p>
+  <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали. Cookie она не использует и сетевые адреса не хранит.</p>
+</footer>
+</body>
+</html>

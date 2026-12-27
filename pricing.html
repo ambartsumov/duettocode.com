@@ -2,46 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Pricing | Duetto</title>
-<meta name="description" content="Duetto is free now. Later it will cost $9.99 a month or $99 a year, with a 30-day free trial.">
+<meta name="description" content="Duetto is free with one agent. Pro costs $9.99 a month or $99 a year, and the first 30 days need no card.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#211b18" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fcf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1613">
+<meta property="og:title" content="Pricing | Duetto">
+<meta property="og:description" content="Duetto is free with one agent. Pro costs $9.99 a month or $99 a year, and the first 30 days need no card.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/pricing.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/pricing.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/pricing.html">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
 </head>
-<body>
+<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
 <header>
   <a href="./"><img src="icon.svg" alt="">Duetto</a>
-  <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  <nav><a href="features.html">Features</a><a href="pricing.html" aria-current="page">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <a class="lang" href="ru/pricing.html" hreflang="ru">Русский</a>
+  <a class="button" href="download.html" data-got="header">Start free</a>
 </header>
 <main class="text">
 <h1>Pricing</h1>
-<p>Duetto is free now, and you do not need a card to use it. The subscription is not on sale yet.</p>
-<h2>$9.99 a month or $99 a year, later</h2>
-<p>The first 30 days will be free. One subscription is for one person, on any number of computers and phones of their own. Prices are in US dollars. Tax may be added at checkout, depending on your country.</p>
-<p>It includes:</p>
-<ul>
-  <li>the Duetto program for macOS, Linux and Windows through WSL2</li>
-  <li>teams of Claude Code, Codex and other agents with a shared task board, messages and reviews</li>
-  <li>the phone app, with notifications, the terminal and files</li>
-  <li>updates while the subscription is active</li>
-</ul>
-<p>It does not include Claude, ChatGPT or other agents. You pay their makers for your own accounts.</p>
-<h2>Paying and cancelling</h2>
-<p>You will be charged when the trial ends, unless you cancel before that. The subscription will then renew every month or every year, as you chose, until you cancel it. You can cancel at any time and keep it until the end of the time you have paid for. You can get a payment back within 14 days: see <a href="refund.html">refunds</a>.</p>
-<p>Leave your email on the <a href="./">main page</a> before sales open and you get a discount.</p>
+<p>Start with 30 days of Pro. No card. When they end, Duetto goes on as Free and nothing is charged.</p>
+<div class="table" tabindex="0"><table class="plans">
+<thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>$0</td><td>$9.99 a month or $99 a year</td></tr>
+<tr><td>Agents working at once</td><td>One, any</td><td>As many as you want</td></tr>
+<tr><td>Agents split goals and review each other</td><td>No, that takes two</td><td>Yes</td></tr>
+<tr><td>Task board, project memory, recovery after a crash</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>On the phone: watch, get notifications, answer questions, stop an agent, approve commands</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>On the phone: write to agents, set goals, use the terminal</td><td>No</td><td>Yes</td></tr>
+<tr><td>Goals on a schedule</td><td>No</td><td>Yes</td></tr>
+<tr><td>Results of the work</td><td>Last week</td><td>Month, all time, written reports</td></tr>
+<tr><td>Your own computers and phones</td><td>Up to 3 computers, any number of phones</td><td>Up to 3 computers, any number of phones</td></tr>
+</tbody></table></div>
+<p><a class="button" href="download.html" data-got="pricing_download">Install and try Pro</a> <a class="button plain" href="account.html" data-got="pricing_account">Open the account</a></p>
+<h2>Claude and ChatGPT are not included</h2>
+<p>The agents work through your own accounts with their makers. You pay them separately. The price of Duetto covers Duetto only.</p>
+<h2>When a subscription ends</h2>
+<p>Your projects, tasks, memory and settings stay on your computer. A team that is working finishes its work. At the next start Duetto opens with one agent. Subscribe again and everything is back as it was.</p>
+<h2>Payment</h2>
+<p>Paddle.com takes the payment as the seller, adds the tax of your country where it applies and sends the receipt. The subscription renews by itself until you cancel it, which you can do in your account at any time. You keep Pro until the end of the time you have paid for. A payment can be returned within 14 days: see <a href="refund.html">refunds</a>.</p>
 </main>
 <footer>
   <nav>
-    <a href="pricing.html">Pricing</a>
+    <a href="security.html">Security</a>
+    <a href="support.html">Help</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="changelog.html">What's new</a>
     <a href="terms.html">Terms</a>
     <a href="privacy.html">Privacy</a>
     <a href="refund.html">Refunds</a>
-    <a href="mailto:support@duettocode.com">Write to us</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
 </footer>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What Duetto does | Duetto</title>
+<meta name="description" content="Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1613">
+<meta property="og:title" content="What Duetto does | Duetto">
+<meta property="og:description" content="Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/features.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/features.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/features.html">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<header>
+  <a href="./"><img src="icon.svg" alt="">Duetto</a>
+  <nav><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <a class="lang" href="ru/features.html" hreflang="ru">Русский</a>
+  <a class="button" href="download.html" data-got="header">Start free</a>
+</header>
+<main class="text">
+<h1>What Duetto does</h1>
+<p>One agent writes code and tells you it is done. Duetto adds a second one that checks it, and rules that both have to follow.</p>
+<h2>One goal, several agents</h2>
+<p>You write a goal. The agents propose how to split it, and the lead turns that into tasks: who does each one, who reviews it and how to tell that it is finished. Tasks that do not depend on each other go at the same time.</p>
+<h2>Nobody approves their own work</h2>
+<p>To hand in a task an agent shows proof, such as the test command and its output. Another agent looks at the change, runs the checks and accepts it or sends it back with a reason. When everything is accepted, the lead runs all the tests, commits, pushes and waits for CI.</p>
+<h2>Work goes on without you</h2>
+<ul>
+  <li>An agent that crashed starts again and continues its conversation.</li>
+  <li>When one runs into its usage limit, its open tasks move to another.</li>
+  <li>Two agents do not edit the same file at the same time.</li>
+  <li>Decisions and failed attempts stay in the project's memory, and the agents look there before they try again.</li>
+</ul>
+<h2>From your phone</h2>
+<p>See what the agents do, get a notification when one asks something, answer, or stop it. Approve <code>sudo</code> and dangerous commands with your fingerprint (Linux). With Pro you also write to the agents, set goals and use the terminal. <a href="https://ambartsumov.github.io/duetto/?demo" data-got="demo">Try the app with sample data</a></p>
+<h2>On a schedule</h2>
+<p>Give a goal for every morning or for certain days. The computer starts the team by itself, and you get the result on your phone. It has to be on and awake.</p>
+<h2>What came of it</h2>
+<p><code>team stats</code> counts on your computer: goals, tasks, reviews, work that was sent back, tests, and the time saved because agents worked at the same moment. Nothing is sent anywhere.</p>
+<h2>Next to other tools</h2>
+<div class="table" tabindex="0"><table>
+<thead><tr><th></th><th>AI chat</th><th>Claude Code or Codex alone</th><th>Duetto Pro</th></tr></thead>
+<tbody>
+<tr><td>Changes files and runs commands</td><td>Depends on the chat</td><td>Yes</td><td>Yes, through the same Claude Code and Codex</td></tr>
+<tr><td>Agents of different companies on one goal</td><td>No</td><td>No, each works with its own</td><td>Yes</td></tr>
+<tr><td>Review by another agent before a commit</td><td>No</td><td>When you ask for it</td><td>Always when there are two agents</td></tr>
+<tr><td>Goes on with another agent at a usage limit</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Costs</td><td>The chat's plan</td><td>The agent's plan</td><td>The agents' plans and Duetto</td></tr>
+</tbody></table></div>
+<p>If you give small tasks and look at every line yourself, one agent is enough and you do not need Pro. What Duetto cannot do yet is in <a href="https://github.com/ambartsumov/duetto/blob/main/docs/limits.md">known limits</a>.</p>
+<p><a class="button" href="download.html">Install Duetto</a></p>
+</main>
+<footer>
+  <nav>
+    <a href="security.html">Security</a>
+    <a href="support.html">Help</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="changelog.html">What's new</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+</footer>
+</body>
+</html>

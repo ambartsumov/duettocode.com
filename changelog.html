@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What&#x27;s new | Duetto</title>
+<meta name="description" content="What changed in the latest versions of Duetto.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1613">
+<meta property="og:title" content="What&#x27;s new | Duetto">
+<meta property="og:description" content="What changed in the latest versions of Duetto.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/changelog.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/changelog.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/changelog.html">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body><p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<header>
+  <a href="./"><img src="icon.svg" alt="">Duetto</a>
+  <nav><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <a class="lang" href="ru/changelog.html" hreflang="ru">Русский</a>
+  <a class="button" href="download.html" data-got="header">Start free</a>
+</header>
+<main class="text">
+<h1>What&#x27;s new</h1>
+<h2>0.8.12 (2026-12-27)</h2>
+<ul>
+<li>Phone app: &quot;Send now&quot; no longer stops the work of Claude. The message is read at once, and a command that was running goes on in the background.</li>
+<li>Long messages arrive. A long text goes as a .md or .txt file: tap it to read it formatted, or to edit it before you send it.</li>
+<li>Text in the conversation can be selected right where it is. &quot;Read aloud&quot; and &quot;Quote&quot; are under the three dots.</li>
+</ul>
+<h2>0.8.11 (2026-12-27)</h2>
+<ul>
+<li>Phone app: what you send stands in the conversation at once, like in any chat, and the answer comes under it. The strip with sent messages above the text field is gone.</li>
+<li>Text of several lines sent to Claude, for example something pasted, was missing from the conversation and stayed below as &quot;Delivered&quot;. Now it is in its place, in older conversations too.</li>
+</ul>
+<h2>0.8.10 (2026-12-26)</h2>
+<ul>
+<li>The phone app is quicker where there is no direct connection. The list of teams was sent whole every second; now only what changed is sent. In our test the traffic fell from 44 to 5 KB/s, and a message arrived in about 0.6 seconds instead of 2.</li>
+<li>Opening the app no longer hangs for 4 seconds when the phone and the computer began on different relays.</li>
+<li>If no relay answers at once, the app tries again without waiting 12 seconds. A connection that got stuck starts anew when you come back to the app.</li>
+<li>A message is no longer held up while a team is starting.</li>
+<li>Errors of the computer are shown in plain words, not as &quot;os error 13&quot;.</li>
+<li>Codex goes back to work when its limit was reset early. Before, the team waited until the old time.</li>
+</ul>
+<h2>0.8.9 (2026-12-25)</h2>
+<ul>
+<li>Updates and the installer get through a bad network. A download that breaks is taken up again where it stopped; before, one broken connection was enough for &quot;could not download&quot;. If an older version keeps saying that, run the installer once more.</li>
+<li>An agent removed while the team works no longer comes back to the list as &quot;offline&quot;.</li>
+</ul>
+<h2>0.8.8 (2026-12-25)</h2>
+<ul>
+<li>The app no longer says that it is connected while its connection is dead. This happened when it went to the background just as it was connecting: messages, answers and buttons then did nothing until the app was closed.</li>
+<li>Android: questions and messages come two ways, over the app&#x27;s own connection in the background and sealed through Google&#x27;s push service. The second one is there to wake the app after you have swiped it away. &quot;More&quot; shows when it last worked.</li>
+<li>Android: &quot;More&quot; has &quot;Update the app&quot; when a newer one is out, and says why an update did not work.</li>
+<li>An answer given over a connection that has just broken is sent again after 3 seconds, not 8.</li>
+<li>On a phone without Google services Android starts the app again by itself after the phone has stopped it. &quot;Confirming commands&quot; shows when the app was last stopped and why.</li>
+<li>Much lighter while nothing runs. The helper that every agent keeps takes 23 MB of memory instead of 81 and has no libraries of others. The phone service reads the teams once for all phones and only where something changed, and reads far less from the disk. An idle team writes its sign of life to the disk every 30 seconds instead of every 5.</li>
+<li>The descriptions of the team&#x27;s tools are a third shorter: agents spend fewer tokens on them.</li>
+<li>The log of the phone service says which phone came and went.</li>
+</ul>
+<h2>0.8.7 (2026-12-25)</h2>
+<ul>
+<li>The phone no longer gets the same request to approve a command again and again. When the connection broke while the answer was on its way, the answer was lost and a request already decided came back.</li>
+<li>The Android app offers to stay connected in the background, so that a question about a command comes while the app is closed too. The switch used to be off, and nothing said so.</li>
+<li>One limit of Claude Code or Codex gives one notification, and it says until when to wait.</li>
+<li>Stopping a team yourself no longer sends a notification about trouble.</li>
+<li>A connection lost during the update check no longer stops <code>team</code>.</li>
+</ul>
+<h2>0.8.6 (2026-12-24)</h2>
+<ul>
+<li>The phone app no longer says &quot;The computer is offline&quot; on every button while the chats still show. The computer filled the relay with old pictures of the teams, and answers waited behind them until the app gave up. Now it sends only the newest one.</li>
+<li>A tap is answered at once, also while the app is still connecting. With an old Duetto on the computer the app says to update it.</li>
+<li>Ready-made roles are shown in your language.</li>
+</ul>
+<h2>0.8.5 (2026-12-24)</h2>
+<ul>
+<li>Files from the computer come to the phone much faster when the two connect directly, and the app now keeps trying to connect directly. Before, one failed attempt left it on the slow relay.</li>
+<li>A broken connection no longer spoils a download: it goes on from the same place. If the file changed meanwhile, it starts anew.</li>
+<li>In the Android app downloads go on after you leave it. The notification shows how much is done and has a Stop button.</li>
+<li>In the app a strip shows what is being downloaded and how long is left, and you can use the rest of the app meanwhile.</li>
+</ul>
+<h2>0.8.4 (2026-12-24)</h2>
+<ul>
+<li><code>sudo</code> and dangerous commands confirmed on the phone no longer fall back to the password when a notification to a browser gets through before your answer. To get the fix into the system copy, run <code>team phone approve</code> once after the update.</li>
+<li>With <code>plan_approval = &quot;user&quot;</code> the agents really wait for your yes: before, they could take their tasks at once. The lead tells you the plan, and nobody starts a task until <code>Ctrl+A</code> or <code>/approve</code>.</li>
+</ul>
+<h2>0.8.3 (2026-12-24)</h2>
+<ul>
+<li>Duetto on the computer is updated from the phone: More, &quot;Duetto update&quot;. Everything is downloaded while the teams work, then they stop for about a minute and go on with the same conversations. The computer finishes by itself if the phone goes away.</li>
+<li>Your computer can recognise your speech: in the app under More, &quot;Speech recognition on the computer&quot;. You can mix languages in one sentence, and the sound goes only to your computer. The model is downloaded once.</li>
+<li>A project&#x27;s own <code>.team/config.toml</code> that names programs to run no longer starts them silently. <code>team</code> shows the programs and asks once, and asks again when they change. A file that came with a git repository still cannot name programs at all.</li>
+<li>A mistake in a settings file is explained in plain words. A team that is running keeps its last good settings, and you can still open it.</li>
+<li>With confirmation on the phone <code>sudo</code> asks every time: it no longer remembers the last answer for some minutes.</li>
+<li>An agent that asks something while it starts (trust this folder, update, sign in) is shown as &quot;waiting for your answer&quot; on the screen, on the phone, in Telegram and in <code>team status</code>. An agent that is still starting is no longer shown as closed, and one that ended while starting is no longer shown as starting.</li>
+<li>Installs on Macs with an Intel processor again: a library that comes with Duetto no longer has builds for them.</li>
+<li>A key pressed at the very moment the screen opens is no longer lost.</li>
+<li>New guides: <a href="https://github.com/ambartsumov/duetto/blob/main/docs/phone.md">the phone</a>, <a href="https://github.com/ambartsumov/duetto/blob/main/docs/settings.md">settings, rules and mods</a>, <a href="https://github.com/ambartsumov/duetto/blob/main/docs/limits.md">known limits</a>.</li>
+</ul>
+<h2>0.8.1 (2026-12-23)</h2>
+<ul>
+<li>Agents no longer run every command without a check. The first start asks once: ordinary work by itself and risky commands checked (recommended), commands wait for you, or everything at once as before. <b>If you update from 0.8.0 and want the old way, choose 3 or run <code>team settings access full</code>.</b> OpenCode and other agents follow their own settings.</li>
+<li>Your teams on the phone, from anywhere: <code>team phone</code> shows a code, the phone&#x27;s camera opens the app. Chats with every agent, goals and commands, a terminal in any folder of the computer (passwords, Ctrl+C and the rest of the keys), files both ways, several computers, notifications when an agent asks or a goal is done. iPhone and Android, no app store, no server to rent. See the README.</li>
+<li>Goals on a schedule: the computer gives a team its goal every day or on some days, also when the team is closed.</li>
+<li>What has changed in a project is on the phone, file by file. Answers can be read aloud.</li>
+<li><code>sudo</code> and dangerous commands of agents can wait for your finger or face on the phone (Linux). You choose which ones.</li>
+<li>One Telegram bot for all teams, connected in the app: goals, answers to agents, their choices as buttons, photos and files.</li>
+<li>An agent stopped with Esc is free at once. With a status line that shows the time it stayed &quot;busy&quot; and was never woken.</li>
+<li>The installer tries again when the connection breaks off while it fetches Claude Code or Codex.</li>
+<li><code>team tokens</code> shows where the usage limit of Claude Code goes and at what length compacting a conversation pays off, calculated from your own sessions. <code>team tokens set</code> turns that on for all of Claude Code, <code>team tokens undo</code> takes it back.</li>
+<li>An agent whose conversation has become long no longer compacts it between two tasks. It writes a note with your rules, its decisions and what comes next, and goes on in a new conversation with it. This works for Codex too. Inside a task Claude compacts only at 250,000 tokens.</li>
+<li>Settings and mods: <code>team settings</code> changes how all teams or one of them work, <code>team mods</code> adds your own buttons, rules and commands that run on an event. Both are on the phone too.</li>
+<li>Updates are signed: <code>team</code> installs only what carries the signature of the release. When a new version does not start, the previous one comes back by itself. <code>team --update 0.8.1</code> installs that version and stays on it, <code>team settings updates</code> is <code>auto</code>, <code>beta</code> or <code>off</code>.</li>
+<li>An agent whose teammates are all closed can finish its task with evidence; the task then says that nobody reviewed it.</li>
+<li>Messages an agent did not read before it was removed go to the lead instead of getting lost.</li>
+<li><a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.md">PRIVACY.md</a> lists every connection Duetto makes. It sends no telemetry.</li>
+</ul>
+<h2>0.8.0 (2026-12-23)</h2>
+<ul>
+<li><code>team agents</code> shows who is on the team; <code>team agents add codex tester</code> adds an agent, <code>role</code> gives another role in your own words or a ready-made one, <code>remove</code> takes it off. It works while the team is running, also from the panel with <code>/add</code>, <code>/role</code> and <code>/remove</code>. An agent that leaves passes its tasks and reviews on.</li>
+<li>OpenCode can join with the models you set up in it, not only with a local model.</li>
+<li>Agents stand side by side when each has at least 60 columns.</li>
+<li>An agent you had closed yourself could start again on Ubuntu 24.04 (tmux 3.4). It stays closed now.</li>
+<li>Duetto is closed source from this version on and free to use. The programs are compiled; the license changed from MIT, which stays in force for versions up to 0.7.1.</li>
+</ul>
+<h2>0.7.1 (2026-12-22)</h2>
+<ul>
+<li>One command installs everything on macOS and Linux: tmux, git, Claude Code, Codex and Duetto, then signs you in to both agents and checks the result. See the README.</li>
+<li>Ready-made builds for macOS (Apple silicon, Intel) and Linux (x86-64, ARM): the new screen no longer needs Rust, and updates take these builds too.</li>
+</ul>
+<h2>0.7.0 (2026-12-22)</h2>
+<ul>
+<li>A new screen, written in Rust: the agents side by side at full height. A click picks an agent, the wheel scrolls its history, a drag copies its text only. Alt+1, Alt+2, Alt+3 switch, Alt+0 shows one agent on the full width.</li>
+<li>Agents are woken again: on the shared screen of 0.6.1 and 0.6.2 the daemon always took the user for typing.</li>
+<li>A second terminal in the same folder starts an independent team. <code>team --team N ...</code> works with a certain one.</li>
+<li><code>team fix</code> gets a stuck team going, <code>team fix codex</code> or Alt+R twice restarts one agent in its conversation.</li>
+<li><code>team --update</code> installs the newest version now. <code>team --resume</code> lists the chats of all teams of the folder.</li>
+<li>An idle agent with an unfinished task goes on with it. Tasks handed over while an agent was away come back.</li>
+<li>The project memory keeps the result of every finished task and the reasons of rejections by itself.</li>
+<li>Fewer requests and shorter conversations: messages come with any tool answer, <code>claim</code> returns the whole task, and Claude compacts a conversation above 120,000 tokens between two tasks (<code>compact_at</code>, 0 turns it off).</li>
+</ul>
+<h2>0.6.2 (2026-12-17)</h2>
+<ul>
+<li>The agents now stand one above the other, full width, over the panel, so the terminal selects text by itself and a selection takes no line of another agent. Alt+Up and Alt+Down move between them.</li>
+<li>Local agent: a file an earlier run of the quality gates made (such as <code>.coverage</code>) no longer stops the next review.</li>
+</ul>
+</main>
+<footer>
+  <nav>
+    <a href="security.html">Security</a>
+    <a href="support.html">Help</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="changelog.html">What's new</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+</footer>
+</body>
+</html>
