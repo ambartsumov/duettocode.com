@@ -26,7 +26,23 @@
 </header>
 <main class="text">
 <h1>What&#x27;s new</h1>
-<p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<p class="soon">Everything in Duetto is open and free right now. The prices and the trial start when subscriptions go on sale.</p>
+<h2>0.9.0 (2026-12-28)</h2>
+<ul>
+<li>Duetto for the computer is an app of its own now: Linux (.deb, .rpm and AppImage, Intel/AMD and ARM), Windows and macOS. From a laptop you see the team that works on your main computer, answer it and open its terminals. Everything goes over the same encrypted connection as from the phone.</li>
+<li>The app has one page, Versions and updates: it shows the version of the app and of the computer and checks both at once.</li>
+<li><code>team app</code> opens Duetto in a window of its own on the computer where the team works.</li>
+<li>An account, if you want one: the browser opens, press Connect, nothing to type. <code>team</code> offers it once, <code>team account</code> does it later. Everything works without an account as before, and nothing is sold yet.</li>
+<li><code>team stats</code> shows what the team has done in a week, a month or all the time: tasks, tests, and what the review sent back. <code>team stats month --page</code> makes a page to send or print.</li>
+<li>In the morning your phone says what was done yesterday. <code>team settings digest false</code> turns it off.</li>
+<li><code>team memory --together WORDS</code> searches the memory of all projects of this computer.</li>
+<li><code>team support</code> says where to ask and writes a file with checks to attach. It holds no code and no conversations.</li>
+<li>The terminal shows how much of the goal is done and names an agent that waits for your answer, with the key that opens it. On a narrow terminal the hints below are no longer cut in the middle.</li>
+<li>The apps have a new look with more room. More is sorted into groups, a question says which agent asks it, and the account is connected with one button there.</li>
+<li>Android: the Back button and the gesture go one screen back instead of closing the app.</li>
+<li>After an update of Duetto an open terminal in the app looked alive, but what you typed was lost. Now it closes and says so.</li>
+<li>A pairing link that was used or is too old says so, instead of blaming your connection.</li>
+</ul>
 <h2>0.8.12 (2026-12-27)</h2>
 <ul>
 <li>Phone app: &quot;Send now&quot; no longer stops the work of Claude. The message is read at once, and a command that was running goes on in the background.</li>
@@ -142,11 +158,6 @@
 <li>An idle agent with an unfinished task goes on with it. Tasks handed over while an agent was away come back.</li>
 <li>The project memory keeps the result of every finished task and the reasons of rejections by itself.</li>
 <li>Fewer requests and shorter conversations: messages come with any tool answer, <code>claim</code> returns the whole task, and Claude compacts a conversation above 120,000 tokens between two tasks (<code>compact_at</code>, 0 turns it off).</li>
-</ul>
-<h2>0.6.2 (2026-12-17)</h2>
-<ul>
-<li>The agents now stand one above the other, full width, over the panel, so the terminal selects text by itself and a selection takes no line of another agent. Alt+Up and Alt+Down move between them.</li>
-<li>Local agent: a file an earlier run of the quality gates made (such as <code>.coverage</code>) no longer stops the next review.</li>
 </ul>
 </main>
 <footer>

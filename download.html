@@ -26,7 +26,7 @@
 </header>
 <main class="text">
 <h1>Download</h1>
-<p class="soon">Everything in Duetto is open and free right now. Accounts, the trial and the prices start with the next release.</p>
+<p class="soon">Everything in Duetto is open and free right now. The prices and the trial start when subscriptions go on sale.</p>
 <h2>1. Install</h2>
 <p>Open a terminal and paste:</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Copied">Copy</button></div>
@@ -45,11 +45,21 @@
 <p>Press <code>Alt+3</code>, write what you want and press Enter. Begin with something small that has a clear end, for example “Find a test that sometimes fails, fix it and show that it passes 20 times”.</p>
 <h2>4. Take the team with you</h2>
 <p>Run <code>team phone</code> and point the phone's camera at the code. On Android there is an <a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">app</a>, which you install from a file. On an iPhone the page goes on the Home Screen.</p>
-<h3>From a laptop</h3>
-<p>On a paired phone with full access, open More → Connected devices → Add a device. Choose permissions and open the private link on your laptop within 10 minutes. The terminal requires full access. Keep the link secret.</p>
-<p>If your browser offers Install Duetto, select it. Keep the host computer on and connected to the internet.</p>
-<h2 id="pro">5. Try Pro</h2>
-<p>Run <code>team account</code> and press Connect in the browser. The 30 days begin when you start a team, not when you sign in.</p>
+<h2 id="computer">The app for your computer</h2>
+<p>From a laptop you see the team that works on your main computer: answer the agents, set a goal, open a terminal. The agents stay on the main computer, which has to be on.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>System</th><th>Download</th><th>ARM processor</th></tr></thead>
+<tbody>
+<tr><td>Windows 10, 11</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-windows-x64.exe" data-got="desktop">.exe</a>, <a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-windows-x64.msi" data-got="desktop">.msi</a></td><td></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-macos.dmg" data-got="desktop">.dmg</a></td><td>the same file</td></tr>
+<tr><td>Ubuntu, Debian, Mint</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.deb" data-got="desktop">.deb</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.deb" data-got="desktop">.deb</a></td></tr>
+<tr><td>Fedora, openSUSE</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.rpm" data-got="desktop">.rpm</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.rpm" data-got="desktop">.rpm</a></td></tr>
+<tr><td>Other Linux</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.AppImage" data-got="desktop">.AppImage</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.AppImage" data-got="desktop">.AppImage</a></td></tr>
+</tbody></table></div>
+<p>Install the app. Then, on your connected phone, open More → Connected devices → Add a device, choose the permissions and open the link on the laptop within 10 minutes. Keep the link secret.</p>
+<p>The app has no paid signature of Microsoft and Apple yet, so the system asks once. On Windows press “More info” → “Run anyway”. On a Mac open System Settings → Privacy &amp; Security → “Open Anyway”.</p>
+<h2 id="pro">5. Connect an account if you like</h2>
+<p>Run <code>team account</code> and press Connect in the browser. Everything works the same without an account. When subscriptions go on sale, the 30 trial days of Pro begin when you start a team, not when you sign in.</p>
 <h2>If something is wrong</h2>
 <p><code>team doctor</code> shows what is missing. Running the install command again is safe. More answers are in <a href="support.html">help</a>.</p>
 </main>

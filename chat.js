@@ -4,9 +4,9 @@ import { ask, h, show } from './page.js'
 const ru = document.documentElement.lang === 'ru', NAME = 'duetto-support'
 const T = ru
   ? { title: 'Помощь', about: 'Отвечает ИИ. В срочном случае он позовёт человека. Сообщения обрабатывает сервис ИИ: не присылайте пароли, ключи и код.', place: 'Ваш вопрос', send: 'Отправить', person: 'Позвать человека', close: 'Закрыть', ai: 'ИИ', owner: 'Человек', client: 'Вы',
-      thinks: 'ИИ пишет ответ', waits: 'Человек получил ваш вопрос. Ответ появится здесь, страницу можно закрыть и открыть позже.', slow: 'Слишком много сообщений. Попробуйте через час.', broken: 'Не отправилось. Проверьте интернет и попробуйте ещё раз или напишите на support@duettocode.com.' }
+      thinks: 'ИИ пишет ответ', waits: 'Человек получил ваш вопрос. Ответ появится здесь, страницу можно закрыть и открыть позже. ИИ пока отвечает дальше.', slow: 'Слишком много сообщений. Попробуйте через час.', broken: 'Не отправилось. Проверьте интернет и попробуйте ещё раз или напишите на support@duettocode.com.' }
   : { title: 'Help', about: 'An AI answers. In an urgent case it calls a person. An AI service processes the messages: do not send passwords, keys or code.', place: 'Your question', send: 'Send', person: 'Call a person', close: 'Close', ai: 'AI', owner: 'Person', client: 'You',
-      thinks: 'The AI is writing', waits: 'A person has your question. The answer will appear here, you can close the page and come back later.', slow: 'Too many messages. Try again in an hour.', broken: 'Not sent. Check the connection and try again, or write to support@duettocode.com.' }
+      thinks: 'The AI is writing', waits: 'A person has your question. The answer will appear here, you can close the page and come back later. The AI goes on answering meanwhile.', slow: 'Too many messages. Try again in an hour.', broken: 'Not sent. Check the connection and try again, or write to support@duettocode.com.' }
 
 let key = null, waiting = false, busy = false, shown = [], timer
 try { key = localStorage.getItem(NAME) } catch {}
@@ -37,11 +37,11 @@ async function say(text, call = false) {
   if (busy) return
   busy = send.disabled = person.disabled = true
   draw([{ by: 'client', text: text || T.person }])
-  note.textContent = waiting || call ? '' : T.thinks
+  note.textContent = T.thinks
   try {
     take(await ask('/v1/support', { text, person: call, key, lang: ru ? 'ru' : 'en' }))
     if (text) field.value = ''
-    if (!waiting) note.textContent = ''
+    note.textContent = waiting ? T.waits : ''
   } catch (e) { draw(); note.textContent = e.status === 429 ? T.slow : T.broken }
   busy = send.disabled = person.disabled = false
 }

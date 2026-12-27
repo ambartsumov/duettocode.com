@@ -26,7 +26,7 @@
 </header>
 <main class="text">
 <h1>Скачать</h1>
-<p class="soon">Сейчас в Duetto всё открыто и бесплатно. Аккаунты, пробный период и цены начнут действовать со следующего выпуска.</p>
+<p class="soon">Сейчас в Duetto всё открыто и бесплатно. Цены и пробный период начнут действовать, когда откроются подписки.</p>
 <h2>1. Установите</h2>
 <p>Откройте терминал и вставьте:</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
@@ -45,11 +45,21 @@
 <p>Нажмите <code>Alt+3</code>, напишите, что нужно, и нажмите Enter. Начните с небольшого дела, у которого есть ясный конец, например: «Найди тест, который иногда падает, исправь и покажи, что он проходит 20 раз».</p>
 <h2>4. Возьмите команду с собой</h2>
 <p>Выполните <code>team phone</code> и наведите камеру телефона на код. Для Android есть <a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">приложение</a>, оно ставится из файла. На iPhone страница добавляется на экран «Домой».</p>
-<h3>С ноутбука</h3>
-<p>На подключённом телефоне с полным доступом откройте «Ещё» → «Подключённые устройства» → «Добавить устройство». Выберите права и откройте ссылку на ноутбуке в течение 10 минут. Для терминала нужен полный доступ. Ссылку держите в секрете.</p>
-<p>Если в меню браузера есть «Установить Duetto», выберите этот пункт. Оставьте основной компьютер включённым и подключённым к сети.</p>
-<h2 id="pro">5. Попробуйте Pro</h2>
-<p>Выполните <code>team account</code> и нажмите «Подключить» в браузере. 30 дней начнутся с запуска команды, а не со входа.</p>
+<h2 id="computer">Приложение для компьютера</h2>
+<p>С ноутбука видно команду, которая работает на вашем основном компьютере: можно ответить агентам, поставить цель и открыть терминал. Сами агенты остаются на основном компьютере, он должен быть включён.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Система</th><th>Скачать</th><th>Процессор ARM</th></tr></thead>
+<tbody>
+<tr><td>Windows 10, 11</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-windows-x64.exe" data-got="desktop">.exe</a>, <a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-windows-x64.msi" data-got="desktop">.msi</a></td><td></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-macos.dmg" data-got="desktop">.dmg</a></td><td>тот же файл</td></tr>
+<tr><td>Ubuntu, Debian, Mint</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.deb" data-got="desktop">.deb</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.deb" data-got="desktop">.deb</a></td></tr>
+<tr><td>Fedora, openSUSE</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.rpm" data-got="desktop">.rpm</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.rpm" data-got="desktop">.rpm</a></td></tr>
+<tr><td>Другой Linux</td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-x64.AppImage" data-got="desktop">.AppImage</a></td><td><a href="https://github.com/ambartsumov/duetto/releases/latest/download/Duetto-linux-arm64.AppImage" data-got="desktop">.AppImage</a></td></tr>
+</tbody></table></div>
+<p>Установите приложение. Потом на подключённом телефоне откройте «Ещё» → «Подключённые устройства» → «Добавить устройство», выберите права и за 10 минут откройте ссылку на ноутбуке. Ссылку держите в секрете.</p>
+<p>У приложения пока нет платной подписи Microsoft и Apple, поэтому система один раз переспросит. В Windows нажмите «Подробнее» → «Выполнить в любом случае». На Mac откройте «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть».</p>
+<h2 id="pro">5. Подключите аккаунт, если хотите</h2>
+<p>Выполните <code>team account</code> и нажмите «Подключить» в браузере. Без аккаунта всё работает так же. Когда откроются подписки, 30 пробных дней Pro начнутся с запуска команды, а не со входа.</p>
 <h2>Если что-то не так</h2>
 <p><code>team doctor</code> покажет, чего не хватает. Команду установки можно безопасно запустить ещё раз. Другие ответы есть в <a href="support.html">помощи</a>.</p>
 </main>

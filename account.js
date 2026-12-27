@@ -23,6 +23,10 @@ const WRONG = {
   promo: ['Такого промокода нет, или он закончился.', 'There is no such promo code, or it has ended.'],
   used: ['Этот промокод уже использован.', 'This promo code has been used already.'],
   subscribed: ['Подписка уже есть.', 'You already have a subscription.'],
+  processing: ['Оплата уже проходит. Тариф сменится, как только она пройдёт.', 'The payment is on its way. The plan changes as soon as it goes through.'],
+  quote_required: ['Сумма успела устареть. Выберите тариф ещё раз.', 'The amount is out of date. Choose the plan again.'],
+  quote_changed: ['Сумма успела измениться. Выберите тариф ещё раз.', 'The amount has changed. Choose the plan again.'],
+  declined: ['Банк отклонил карту, тариф прежний. Карту можно сменить в «Счета, карта и отмена».', 'The bank declined the card, your plan is the same. You can change the card in “Invoices, card and cancelling”.'],
   denied: ['Вы отменили вход на стороне GitHub. Можно попробовать ещё раз.', 'You cancelled the sign-in at GitHub. You can try again.'],
   state: ['Вход занял слишком много времени или начался в другом браузере. Попробуйте ещё раз.', 'The sign-in took too long or began in another browser. Try again.'],
   unverified: ['В GitHub не подтверждена основная почта. Подтвердите её в настройках GitHub и войдите снова.', 'Your main email is not confirmed at GitHub. Confirm it in the settings of GitHub and sign in again.'],
@@ -132,7 +136,7 @@ const PARTS = {
     const n = me.devices.length, r = me.rights, s = me.sessions.length
     return h('div', { className: 'tiles' },
       n ? h('a', { className: 'tile ink', href: '#devices' }, h('h3', {}, t('Компьютеры', 'Computers')), h('ul', {}, me.devices.slice(0, 3).map(d => h('li', {}, h('b', {}, d.name), h('span', {}, t(`в сети ${day(d.seen)}`, `seen ${day(d.seen)}`))))), h('p', {}, t(`Подключено ${n} из ${r.limits.computers}`, `${n} of ${r.limits.computers} connected`)))
-        : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Команда появится в следующей версии Duetto. Если он ещё не установлен, начните с ', 'Run this command on it. The browser opens by itself, and you press Connect. The command comes with the next version of Duetto. If it is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account')),
+        : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Если он ещё не установлен, начните с ', 'Run this command on it. The browser opens by itself, and you press Connect. If it is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account')),
       h('a', { className: 'tile coral', href: '#plan' }, h('h3', {}, t('Тариф', 'Plan')), h('strong', {}, planName(r.plan)), h('p', {}, plans.sale ? r.until ? t(`до ${date(r.until)}`, `until ${date(r.until)}`) : t('без срока', 'no end date') : t('Сейчас всё открыто бесплатно', 'Everything is open for free now'))),
       h('a', { className: 'tile blue', href: '#security' }, h('h3', {}, t('Вход', 'Sign-ins')), h('strong', {}, String(s)), h('p', {}, t(`${plural(s, 'браузер', 'браузера', 'браузеров')} с доступом к аккаунту`, `${s === 1 ? 'browser' : 'browsers'} with access to the account`))),
       passkey.can && !me.passkeys.length ? h('div', { className: 'tile quick' }, h('div', {}, h('h3', {}, t('Вход по отпечатку или лицу', 'Sign in by fingerprint or face')), h('p', {}, t('В следующий раз не понадобится ни GitHub, ни код из письма.', 'Next time you need neither GitHub nor a code.'))), withFinger(me)) : null)
@@ -160,8 +164,18 @@ const PARTS = {
       solo: t('Один агент, управление с телефона, цели по расписанию, утренняя сводка', 'One agent, control from the phone, goals on a schedule, a morning summary'),
       pro: t('Несколько агентов проверяют друг друга, две команды сразу, отчёты и помощь вне очереди', 'Several agents check each other, two teams at once, reports, help ahead of others'),
       max: t(`Команды во всех проектах сразу, до ${plans.plans.max.limits.computers} компьютеров, общий отчёт и память, личная помощь`, `Teams in all projects at once, up to ${plans.plans.max.limits.computers} computers, one report and one memory, help in person`) }
-    const buy = (plan, period, plain) => act(period === 'year' ? t(`${money(plans.plans[plan].prices.year.cents)} в год`, `${money(plans.plans[plan].prices.year.cents)} a year`) : t(`${money(plans.plans[plan].prices.month.cents)} в месяц`, `${money(plans.plans[plan].prices.month.cents)} a month`),
-      async () => { location.href = (await ask('/v1/checkout', { plan, period })).url }, plain)
+    const price = (plan, period) => { const sum = money(plans.plans[plan].prices[period].cents); return period === 'year' ? t(`${sum} в год`, `${sum} a year`) : t(`${sum} в месяц`, `${sum} a month`) }
+    const buy = (plan, period, plain) => act(price(plan, period), async () => { location.href = (await ask('/v1/checkout', { plan, period })).url }, plain)
+    const ranks = Object.keys(plans.plans), higher = !plans.sale || live?.billing !== 'active' || live.cancel_at ? [] : Object.keys(WHAT).filter(p => plans.plans[p]).flatMap(p => ['year', 'month']
+      .filter(x => ranks.indexOf(p) > ranks.indexOf(live.plan) || (p === live.plan && x === 'year' && live.months < 12)).map(x => [p, x]))
+    const move = (plan, period) => act(price(plan, period), async () => {
+      const { chargeCents, confirmation } = await ask('/v1/upgrade-quote', { plan, period })
+      if (!await sure(t(`Перейти на ${planName(plan)}?`, `Move to ${planName(plan)}?`), t(`Сейчас с вашей карты спишется ${money(chargeCents)} и налог вашей страны, если он есть. Неиспользованная часть нынешней подписки уже вычтена. Дальше ${price(plan, period)}.`,
+        `Your card is charged ${money(chargeCents)} now, plus the tax of your country if there is one. The unused part of your present subscription is already taken off. After that it is ${price(plan, period)}.`), t('Оплатить и перейти', 'Pay and move'))) return
+      // The answer to the first try may be lost on the way: then the payment is already going on.
+      await ask('/v1/upgrade', { plan, period, chargeCents, confirmation }).catch(e => { if (e.message !== 'processing') throw e })
+      await settled(x => x.subscriptions.some(s => s.billing === 'active' && s.plan === plan && s.months === (period === 'year' ? 12 : 1)))
+    })
     return [
       h('div', { className: 'now' }, h('h3', {}, `Duetto ${planName(r.plan)}`), h('p', {}, plans.sale ? (STATUS[r.status] ?? gift)(until) : t('Сейчас всем открыто всё, без ограничений тарифа. Подписка пока не продаётся.', 'Everything is open to everybody now, without the limits of a plan. The subscription is not on sale yet.')),
         live || me.subscriptions.length ? act(t('Счета, карта и отмена', 'Invoices, card and cancelling'), async () => { location.href = (await ask('/v1/portal', {})).url }) : null),
@@ -172,6 +186,9 @@ const PARTS = {
         rows(Object.keys(WHAT).filter(p => plans.plans[p]).map(p => row(planName(p), WHAT[p], buy(p, 'year', p !== 'pro'), buy(p, 'month', true)))),
         h('p', { className: 'dim small' }, h('a', { href: 'terms.html' }, t('Условия', 'Terms')), ', ', h('a', { href: 'refund.html' }, t('возврат за 14 дней', 'refunds within 14 days'))),
       ] : [],
+      ...higher.length ? [h('h3', {}, t('Перейти на тариф выше', 'Move to a larger plan')),
+        rows([...new Set(higher.map(([p]) => p))].map(p => row(planName(p), WHAT[p], ...higher.filter(([x]) => x === p).map(([, x]) => move(p, x))))),
+        h('p', { className: 'dim small' }, t('Чтобы перейти на тариф ниже, отмените подписку и выберите другую, когда оплаченный срок закончится.', 'To move to a smaller plan, cancel the subscription and choose another one when the paid time ends.'))] : [],
       ...me.payments.length ? [h('h3', {}, t('Платежи', 'Payments')), rows(me.payments.map(p => row(`${(p.cents / 100).toFixed(2)} ${p.currency}`, date(p.at), p.refunded_cents ? h('span', {}, p.refunded_cents < p.cents ? t(`Возвращено ${(p.refunded_cents / 100).toFixed(2)}`, `${(p.refunded_cents / 100).toFixed(2)} returned`) : t('Возвращён', 'Returned')) : h('span', { className: 'dim' }, t('Оплачен', 'Paid')))))] : [],
       ...plans.sale ? [h('h3', {}, t('Промокод', 'Promo code')), form([field(t('Код', 'Code'), { name: 'code', maxLength: 40, autocomplete: 'off' })], t('Применить', 'Apply'), async f => { await ask('/v1/promo', { code: f.code.value }); await start(); tell(t('Промокод применён', 'Promo code applied')) }, true)] : [],
     ]
@@ -189,7 +206,7 @@ const PARTS = {
         }),
         act(t('Отключить', 'Remove'), async () => { if (await sure(t(`Отключить ${d.name}?`, `Remove ${d.name}?`), t('Duetto на нём выйдет из аккаунта. Проекты останутся на месте.', 'Duetto there is signed out of the account. Its projects stay where they are.'), t('Отключить', 'Remove'))) { await ask('/v1/devices/remove', { id: d.id }); await start(); tell(t('Компьютер отключён', 'Computer removed')) } })))) : null,
       h('h3', {}, t('Подключить компьютер', 'Connect a computer')),
-      h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Команда появится в следующей версии Duetto.', 'Run this command on it. The browser opens by itself, and you press Connect. The command comes with the next version of Duetto.')),
+      h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить».', 'Run this command on it. The browser opens by itself, and you press Connect.')),
 command('team account'),
       h('h3', {}, t('Подключить телефон', 'Connect a phone')),
       h('p', {}, t('Выполните команду на компьютере и отсканируйте код. Телефон связывается с компьютером напрямую, в аккаунте его не видно.', 'Run this command on the computer and scan the code. The phone talks to the computer directly and is not seen in the account.')),
@@ -213,7 +230,7 @@ command('team account'),
     ]
   } },
   help: { name: () => t('Помощь', 'Help'), show: () => [rows(
-    row(t('Чат', 'Chat'), t('Сразу отвечает ИИ и при необходимости зовёт человека', 'An AI answers at once and calls a person when needed'), act(t('Задать вопрос', 'Ask a question'), async () => (await import('./chat.js')).open(), false)),
+    row(t('Чат', 'Chat'), t('Сразу отвечает ИИ и в срочном случае зовёт человека', 'An AI answers at once and calls a person in an urgent case'), act(t('Задать вопрос', 'Ask a question'), async () => (await import('./chat.js')).open(), false)),
     row('Telegram', '@duettosupportbot', h('a', { className: 'button plain', href: 'https://t.me/duettosupportbot' }, t('Открыть бот', 'Open the bot'))),
     row(t('Почта', 'Email'), 'support@duettocode.com', h('a', { className: 'button plain', href: 'mailto:support@duettocode.com' }, t('Написать письмо', 'Write an email'))))] },
   data: { name: () => t('Мои данные', 'My data'), show: me => [rows(row(t('Копия данных', 'A copy of the data'), t('Всё, что сервер хранит об аккаунте, одним файлом JSON', 'All the server keeps about the account, in one JSON file'), act(t('Скачать', 'Download'), async () => {
@@ -247,6 +264,18 @@ addEventListener('hashchange', () => {
   main.querySelector('section h2').scrollIntoView({ block: 'nearest', behavior: 'instant' })
 })
 
+/** The payment company tells our server of a payment within seconds. Only the server says what the plan is. */
+async function settled(done) {
+  tell(t('Ждём подтверждения оплаты', 'Waiting for the payment to be confirmed'))
+  for (let i = 0; i < 20; i++) {
+    if (i === 4 || i === 14) await ask('/v1/paid', {}).catch(() => null) // the news of the payment is late: the server looks itself
+    const me = await ask('/v1/me').catch(() => null)
+    if (me && done(me)) { account(me, last[1]); return tell(t('Оплата прошла', 'The payment went through')) }
+    await new Promise(ok => setTimeout(ok, 2000))
+  }
+  tell(t('Подтверждения ещё нет. Тариф сменится сам, платить второй раз не нужно.', 'It is not confirmed yet. The plan changes by itself, do not pay again.'))
+}
+
 async function start() {
   document.documentElement.lang = ru ? 'ru' : 'en'
   document.title = t('Duetto: аккаунт', 'Duetto: account')
@@ -258,7 +287,12 @@ async function start() {
     const me = await ask('/v1/me').catch(e => { if (e.status === 401) return null; throw e })
     if (!me) signIn(plans)
     else if (q.has('code')) await connect(q.get('code'))
-    else account(me, plans)
+    else {
+      const paid = q.has('paid')
+      if (paid) { q.delete('paid'); history.replaceState(null, '', `${location.pathname}#plan`) }
+      account(me, plans)
+      if (paid) await settled(x => x.subscriptions.some(s => s.billing === 'active'))
+    }
   } catch (e) { show(main, h('h1', {}, t('Аккаунт не открылся', 'The account did not open')), h('p', {}, words(e)), h('p', {}, act(t('Повторить', 'Try again'), start))) }
 }
 // The page is loaded anew: the chat takes its language once.
