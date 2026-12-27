@@ -25,6 +25,8 @@ body > header a:not(.button):hover,body > header nav a[aria-current=page] {backg
 body > header > a:first-child {font-weight:700; font-size:18px; letter-spacing:-.02em; padding-inline:8px 16px}
 body > header img {width:32px; height:32px; border-radius:9px}
 body > header nav {display:flex}
+body > header button.lang {min-height:44px; padding-inline:14px; border:0; border-radius:99px; background:none; cursor:pointer}
+body > header button.lang:hover {background:#ffffff24}
 body > header .button {min-height:44px; padding-inline:20px; background:#fff; color:var(--ink)}
 body > header :focus-visible {outline-color:#fff; border-radius:99px}
 .button {display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:8px 26px; border:0; border-radius:99px; background:var(--accent); color:var(--on); font-weight:600; text-align:center; text-decoration:none; cursor:pointer; transition:scale .3s var(--out)}
@@ -236,7 +238,8 @@ tr + tr > *,tbody tr:first-child > * {border-top:1px solid var(--line)}
 .plans tr > :nth-child(4) {background:var(--blue); font-weight:600}
 .link {min-height:44px; padding:0; border:0; background:none; cursor:pointer}
 .link:hover,.link[aria-current=page] {text-decoration:underline; text-underline-offset:3px}
-.account {min-height:50vh}
+body:has(> .account) {min-height:100svh; display:flex; flex-direction:column}
+.account {flex:1; width:100%}
 .account form {max-width:440px; margin-top:28px; gap:14px}
 .account label {display:grid; gap:8px}
 .account select {min-height:52px; padding:0 16px; border-radius:18px; border:1px solid var(--dim); background:var(--paper); color:inherit; font:inherit}
@@ -248,6 +251,66 @@ tr + tr > *,tbody tr:first-child > * {border-top:1px solid var(--line)}
 .text .rows {list-style:none; padding:0; max-width:none}
 .rows li {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; padding-block:14px; border-bottom:1px solid var(--line)}
 .rows li > span,.rows .dim {display:block; overflow-wrap:anywhere}
+/* The footer begins where the text above it begins. */
+body:has(> .text) footer {padding-inline:max(var(--side),calc(50% - 490px))}
+body:has(> .account) footer {padding-inline:max(var(--side),calc(50% - 560px))}
+
+/* One column of names and one of the part that is open; every row holds its words on the left and its buttons on the right. */
+.text.account {max-width:calc(1120px + 2*var(--side)); margin-top:clamp(32px,5vw,72px)}
+.cabinet {display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(32px,4vw,56px) clamp(32px,5vw,80px); align-items:start}
+.who {grid-column:1/-1; display:flex; align-items:center; gap:20px}
+.who > div {min-width:0}
+.who img,.who > span {flex:none; width:72px; height:72px; border-radius:50%}
+.who > span {display:grid; place-items:center; background:var(--coral); font-size:32px; font-weight:800}
+.who h1 {font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1}
+.cabinet .who h1 + p:not(.soon) {margin-top:4px; font-size:1rem; overflow-wrap:anywhere}
+.cabinet nav {position:sticky; top:92px; display:grid; gap:4px; margin-left:-16px}
+.cabinet nav a {min-height:44px; display:flex; align-items:center; padding-inline:16px; border-radius:14px; text-decoration:none; white-space:nowrap; transition:background .2s}
+.cabinet nav a:hover {background:var(--paper)}
+.cabinet nav [aria-current] {background:var(--ink); color:#fff}
+.cabinet section {min-width:0; scroll-margin-top:92px}
+.cabinet h2 {margin:0; font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.1}
+.cabinet h3 {margin-top:44px; font-size:1.2rem}
+.cabinet .now {margin-top:24px; padding:24px 28px; border-radius:var(--r); background:var(--paper)}
+.cabinet .now h3 {margin:0}
+.cabinet .now p {margin-top:8px}
+.cabinet .rows {margin-top:20px; border-top:1px solid var(--line)}
+.cabinet .rows li {margin:0; flex-wrap:nowrap; min-height:76px}
+.cabinet .rows li > div:first-child {min-width:0; flex:1}
+.cabinet .rows b {overflow-wrap:anywhere}
+.do {flex:none; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px}
+.do .button {min-height:44px; margin:0; padding-inline:18px; font-size:16px}
+.enter {max-width:440px; margin-inline:auto; display:grid; gap:16px}
+.enter > * {margin:0!important}
+.enter h1 {font-size:clamp(2.2rem,5vw,3.2rem)}
+.enter > .button {width:100%; gap:12px}
+.enter .button img {width:22px; height:22px}
+.enter form {margin-top:16px!important}
+.toast {position:fixed; left:50%; bottom:28px; z-index:6; translate:-50% 24px; width:max-content; max-width:calc(100% - 32px); padding:14px 22px; border-radius:18px; background:var(--ink); color:#fff; font-weight:500; opacity:0; visibility:hidden; transition:translate .4s var(--out),opacity .2s,visibility 0s .2s}
+.toast.on {opacity:1; visibility:visible; translate:-50% 0; transition-delay:0s}
+.sure {width:min(460px,calc(100vw - 32px)); padding:28px; border:0; border-radius:var(--r); background:var(--bg); color:var(--ink)}
+.sure::backdrop {background:#170d1066}
+.sure h2 {font-size:1.5rem; line-height:1.15; overflow-wrap:anywhere}
+.sure p:not(.answer) {margin-top:12px}
+.sure .buttons,.sure form {margin-top:20px}
+.sure label {display:grid; gap:8px}
+.sure > .button {width:100%; margin-top:10px}
+.sure .answer:empty {display:none}
+@media(max-width:900px){
+  .cabinet {grid-template-columns:minmax(0,1fr); gap:24px}
+  .cabinet nav {position:relative; top:0; display:flex; margin-inline:calc(-1*var(--side)); padding:4px var(--side); overflow-x:auto; scrollbar-width:none}
+  .cabinet nav a {flex:none; background:var(--paper)}
+  .toast {bottom:88px}
+}
+@media(max-width:600px){
+  .cabinet .rows li:has(.button + .button),.cabinet .rows:has(a.button) li {flex-direction:column; align-items:stretch}
+  .cabinet .rows li:has(.button + .button) .do .button,.cabinet .rows:has(a.button) .do .button {flex:1}
+  .cabinet .command {flex-wrap:nowrap}
+  .cabinet .command .button {width:auto}
+  .cabinet .now {padding:20px}
+  .who > span,.who img {width:56px; height:56px; font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.toast {transition:none}}
 .account details {margin-top:52px}
 .account summary {min-height:44px; display:list-item; align-content:center; cursor:pointer}
 
@@ -342,7 +405,8 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 @media (max-width:359px) {
   body > header a:not(.button) {padding-inline:9px}
   body > header > a:first-child {padding-inline:6px 8px; gap:6px}
-  body > header .button {padding-inline:14px}
+  body > header {gap:0; font-size:14.5px}
+  body > header .button {padding-inline:12px; font-size:14.5px}
 }
 
 /* The conversation with support */
@@ -374,3 +438,10 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
   .chat {width:100vw; height:100dvh; margin:0; border-radius:0; padding:16px}
 }
 @media(max-height:640px){.chat .about:has(+ .said:not(:empty)) {display:none}}
+@media(max-width:380px){
+  body > header .sections {font-size:12.5px}
+  body > header .sections a:not(.button) {padding-inline:8px}
+  body > header .lang {padding-inline:8px!important}
+  body > header {gap:0; font-size:14.5px}
+  body > header .button {padding-inline:12px; font-size:14.5px}
+}

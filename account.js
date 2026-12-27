@@ -1,7 +1,7 @@
 import { API, ask, h, show } from './page.js'
 
 const q = new URLSearchParams(location.search), main = document.getElementById('main')
-let ru = (localStorage.lang ?? navigator.language).startsWith('ru')
+const ru = (localStorage.lang ?? navigator.language).startsWith('ru')
 const t = (r, e) => ru ? r : e
 const date = ms => new Date(ms).toLocaleDateString(ru ? 'ru' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '')
 const money = cents => '$' + (cents / 100).toFixed(2).replace('.00', '')
@@ -16,10 +16,27 @@ const WRONG = {
   promo: ['Такого промокода нет, или он закончился.', 'There is no such promo code, or it has ended.'],
   used: ['Этот промокод уже использован.', 'This promo code has been used already.'],
   subscribed: ['Подписка уже есть.', 'You already have a subscription.'],
+  denied: ['Вы отменили вход на стороне GitHub. Можно попробовать ещё раз.', 'You cancelled the sign-in at GitHub. You can try again.'],
+  state: ['Вход занял слишком много времени или начался в другом браузере. Попробуйте ещё раз.', 'The sign-in took too long or began in another browser. Try again.'],
+  unverified: ['В GitHub не подтверждена основная почта. Подтвердите её в настройках GitHub и войдите снова.', 'Your main email is not confirmed at GitHub. Confirm it in the settings of GitHub and sign in again.'],
+  name: ['Напишите название.', 'Write a name.'],
   'not on sale': ['Подписка пока не продаётся.', 'The subscription is not on sale yet.'],
   again: ['Для удаления нужно войти заново: выйдите, войдите и повторите в течение 15 минут.', 'To delete the account, sign out, sign in again and repeat this within 15 minutes.'],
 }
 const words = e => { const w = WRONG[e.message] ?? ['Не получилось. Попробуйте ещё раз или напишите на support@duettocode.com.', 'It did not work. Try again or write to support@duettocode.com.']; return t(...w) }
+
+const toast = h('p', { className: 'toast', role: 'status' })
+document.body.append(toast)
+let hides
+const tell = text => { toast.textContent = text; toast.classList.add('on'); clearTimeout(hides); hides = setTimeout(() => toast.classList.remove('on'), 4000) }
+
+/** Asks before something that takes a thing away. */
+const sure = (title, text, label) => new Promise(done => {
+  const box = h('dialog', { className: 'sure' }, h('h2', {}, title), h('p', {}, text), h('div', { className: 'buttons' },
+    h('button', { type: 'button', className: 'button', onclick: () => box.close('yes') }, label), h('button', { type: 'button', className: 'button plain', onclick: () => box.close() }, t('Отмена', 'Cancel'))))
+  box.addEventListener('close', () => { box.remove(); done(box.returnValue === 'yes') })
+  document.body.append(box); box.showModal()
+})
 
 /** A form that is busy while it sends and says what went wrong next to itself. */
 function form(fields, label, send, quiet) {
@@ -35,19 +52,20 @@ const field = (label, props) => h('label', {}, label, h('input', { required: tru
 const act = (label, send, quiet = true) => h('button', { type: 'button', className: quiet ? 'button plain' : 'button', onclick: async e => {
   const b = e.currentTarget
   b.disabled = true
-  try { await send() } catch (x) { alert(words(x)) }
+  try { await send() } catch (x) { tell(words(x)) }
   b.disabled = false
 } }, label)
 
 function signIn(plans) {
   if (!plans.signIn.length) return show(main, h('h1', {}, t('Аккаунты скоро откроются', 'Accounts open soon')), h('p', {}, t('Сейчас в Duetto всё открыто и бесплатно, вход не нужен.', 'Everything in Duetto is open and free right now, and there is nothing to sign in to.')))
   const back = q.has('code') ? `/account?code=${q.get('code').replace(/[^\w-]/g, '')}` : '/account'
-  const names = { google: 'Google', github: 'GitHub' }
-  show(main, 
-    h('h1', {}, t('Вход', 'Sign in')),
-    q.has('code') ? h('p', {}, t('Войдите, чтобы подключить компьютер.', 'Sign in to connect the computer.')) : null,
-    ...plans.signIn.filter(p => names[p]).length ? [h('div', { className: 'buttons' }, plans.signIn.filter(p => names[p]).map(p =>
-      h('a', { className: 'button plain', href: `${API}/v1/auth/${p}?back=${encodeURIComponent(back)}` }, t(`Войти через ${names[p]}`, `Continue with ${names[p]}`))))] : [],
+  const names = { google: 'Google', github: 'GitHub' }, others = plans.signIn.filter(p => names[p])
+  show(main, h('div', { className: 'enter' },
+    h('h1', {}, t('Вход в Duetto', 'Sign in to Duetto')),
+    h('p', {}, q.has('code') ? t('Войдите, чтобы подключить компьютер.', 'Sign in to connect the computer.') : t('Если аккаунта ещё нет, он создастся сам.', 'If you have no account yet, it is made for you.')),
+    q.has('wrong') ? h('p', { className: 'answer', role: 'alert' }, words({ message: q.get('wrong') })) : null,
+    others.map(p => h('a', { className: 'button', href: `${API}/v1/auth/${p}?back=${encodeURIComponent(back)}` }, p === 'github' ? h('img', { src: 'img/github.svg', alt: '' }) : null, t(`Войти через ${names[p]}`, `Continue with ${names[p]}`))),
+    others.length ? h('p', { className: 'dim small' }, t('Duetto узнает ваше имя и почту. К репозиториям доступа не будет.', 'Duetto learns your name and email. It gets no access to repositories.')) : null,
     !plans.signIn.includes('email') ? null : form([field(t('Почта', 'Email'), { type: 'email', name: 'email', autocomplete: 'email', maxLength: 200 })], t('Получить код', 'Get a code'), async f => {
       const email = f.email.value.trim(), { id } = await ask('/v1/auth/email', { email })
       const next = form([field(t('Код из письма', 'Code from the email'), { name: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 12 })], t('Войти', 'Sign in'), async g => {
@@ -56,7 +74,8 @@ function signIn(plans) {
       })
       show(main, h('h1', {}, t('Код отправлен', 'Code sent')), h('p', {}, t(`Письмо ушло на ${email}. Если его нет, посмотрите в спаме.`, `The email went to ${email}. If it is not there, look in spam.`)), next, h('p', {}, act(t('Другой адрес', 'Another address'), () => signIn(plans))))
       next.code.focus()
-    }))
+    }, others.length > 0),
+    h('p', { className: 'dim small' }, t('Входя, вы принимаете ', 'By signing in you accept the '), h('a', { href: 'terms.html' }, t('условия', 'terms')), t(' и ', ' and the '), h('a', { href: 'privacy.html' }, t('правила приватности', 'privacy policy')), '.')))
 }
 
 async function connect(code) {
@@ -89,51 +108,108 @@ const STATUS = {
 const gift = d => d ? t(`Подарено до ${d}.`, `A gift until ${d}.`) : t('Подарено без срока.', 'A gift without an end.')
 
 const planName = plan => plan[0].toUpperCase() + plan.slice(1)
-function account(me, plans) {
-  const r = me.rights, live = me.subscriptions.find(s => ['active', 'trialing', 'past_due', 'paused'].includes(s.billing))
-  const until = r.until ? date(live && r.status === 'active' ? live.period_end : r.until) : ''
-  const WHAT = { solo: t('Один агент, управление с телефона, цели по расписанию, утренняя сводка', 'One agent, control from the phone, goals on a schedule, a morning summary'),
-    pro: t('Несколько агентов проверяют друг друга, две команды сразу, отчёты и помощь вне очереди', 'Several agents check each other, two teams at once, reports, help ahead of others'),
-    max: t(`Команды во всех проектах сразу, до ${plans.plans.max.limits.computers} компьютеров, общий отчёт и память, личная помощь`, `Teams in all projects at once, up to ${plans.plans.max.limits.computers} computers, one report and one memory, help in person`) }
-  const buy = (plan, period, plain) => act(period === 'year' ? t(`${money(plans.plans[plan].prices.year.cents)} в год`, `${money(plans.plans[plan].prices.year.cents)} a year`) : t(`${money(plans.plans[plan].prices.month.cents)} в месяц`, `${money(plans.plans[plan].prices.month.cents)} a month`),
-    async () => { location.href = (await ask('/v1/checkout', { plan, period })).url }, plain)
-  show(main, 
-    h('h1', {}, `Duetto ${planName(r.plan)}`),
-    h('p', {}, (STATUS[r.status] ?? gift)(until)),
-    h('p', { className: 'dim' }, me.email),
-    live || me.subscriptions.length ? h('p', {}, act(t('Счета, карта и отмена', 'Invoices, card and cancelling'), async () => { location.href = (await ask('/v1/portal', {})).url })) : null,
-    ...live ? [] : plans.sale ? [
-      h('h2', {}, t('Подписка', 'Subscription')),
-      h('p', {}, t('Продлевается сама, отменить можно в любой момент. Claude и ChatGPT оплачиваются отдельно. К цене может добавиться налог вашей страны.', 'It renews by itself, and you can cancel at any time. Claude and ChatGPT are paid for separately. The tax of your country may be added.')),
-      ...Object.keys(WHAT).filter(p => plans.plans[p]).flatMap(p => [h('h3', {}, planName(p)), h('p', {}, WHAT[p]), h('div', { className: 'buttons' }, buy(p, 'year', p !== 'pro'), buy(p, 'month', true))]),
-      h('p', { className: 'dim small' }, h('a', { href: 'terms.html' }, t('Условия', 'Terms')), ', ', h('a', { href: 'refund.html' }, t('возврат за 14 дней', 'refunds within 14 days'))),
-    ] : [h('p', {}, t('Подписка пока не продаётся, сейчас открыто всё.', 'The subscription is not on sale yet, and everything is open now.'))],
-    h('h2', {}, t('Компьютеры', 'Computers')),
-    me.devices.length ? h('ul', { className: 'rows' }, me.devices.map(d => h('li', {}, h('span', {}, d.name, h('span', { className: 'dim small' }, t(`был в сети ${date(d.seen)}`, `last seen ${date(d.seen)}`))),
-      act(t('Отключить', 'Remove'), async () => { if (confirm(t(`Отключить ${d.name}? Проекты на нём останутся.`, `Remove ${d.name}? Its projects stay.`))) { await ask('/v1/devices/remove', { id: d.id }); await start() } }))))
-      : h('p', {}, t('Чтобы подключить компьютер, выполните на нём ', 'To connect a computer, run '), h('code', {}, 'team account in'), t('.', ' on it.')),
-    plans.sale ? h('h2', {}, t('Промокод', 'Promo code')) : null,
-    plans.sale ? form([field(t('Код', 'Code'), { name: 'code', maxLength: 40, autocomplete: 'off' })], t('Применить', 'Apply'), async f => { await ask('/v1/promo', { code: f.code.value }); await start() }, true) : null,
-    h('h2', {}, t('Данные и вход', 'Data and sign-in')),
-    h('div', { className: 'buttons' },
-      act(t('Скачать мои данные', 'Download my data'), async () => {
-        const url = URL.createObjectURL(new Blob([JSON.stringify(await ask('/v1/export'), null, 2)], { type: 'application/json' }))
-        h('a', { href: url, download: 'duetto-account.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
-      }),
-      act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); await start() }),
-      me.sessions.length > 1 ? act(t(`Выйти в других браузерах (${me.sessions.length - 1})`, `Sign out other browsers (${me.sessions.length - 1})`), async () => { await ask('/v1/sessions/out', {}); await start() }) : null),
+const row = (title, about, ...right) => h('li', {}, h('div', {}, h('b', {}, title), about ? h('span', { className: 'dim' }, about) : null), h('div', { className: 'do' }, right))
+const rows = (...x) => h('ul', { className: 'rows' }, x.flat())
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many
+
+const PARTS = {
+  profile: { name: () => t('Профиль', 'Profile'), show: me => {
+    const f = form([field(t('Имя', 'Name'), { name: 'name', value: me.name ?? '', maxLength: 60, autocomplete: 'name', required: false })], t('Сохранить', 'Save'), async f => {
+      await ask('/v1/profile', { name: f.elements.name.value }); await start(); tell(t('Имя сохранено', 'Name saved'))
+    })
+    return [f, rows(
+      row(t('Почта', 'Email'), me.email),
+      row(t('Язык страницы', 'Language of the page'), ru ? 'Русский' : 'English', act(ru ? 'English' : 'Русский', turn)),
+      row(t('Аккаунт создан', 'Account created'), date(me.created)))]
+  } },
+  plan: { name: () => t('Тариф', 'Plan'), show: (me, plans) => {
+    const r = me.rights, live = me.subscriptions.find(s => ['active', 'trialing', 'past_due', 'paused'].includes(s.billing)), n = r.limits
+    const until = r.until ? date(live && r.status === 'active' ? live.period_end : r.until) : ''
+    const many = t('без ограничений', 'no limit'), WHAT = {
+      solo: t('Один агент, управление с телефона, цели по расписанию, утренняя сводка', 'One agent, control from the phone, goals on a schedule, a morning summary'),
+      pro: t('Несколько агентов проверяют друг друга, две команды сразу, отчёты и помощь вне очереди', 'Several agents check each other, two teams at once, reports, help ahead of others'),
+      max: t(`Команды во всех проектах сразу, до ${plans.plans.max.limits.computers} компьютеров, общий отчёт и память, личная помощь`, `Teams in all projects at once, up to ${plans.plans.max.limits.computers} computers, one report and one memory, help in person`) }
+    const buy = (plan, period, plain) => act(period === 'year' ? t(`${money(plans.plans[plan].prices.year.cents)} в год`, `${money(plans.plans[plan].prices.year.cents)} a year`) : t(`${money(plans.plans[plan].prices.month.cents)} в месяц`, `${money(plans.plans[plan].prices.month.cents)} a month`),
+      async () => { location.href = (await ask('/v1/checkout', { plan, period })).url }, plain)
+    return [
+      h('div', { className: 'now' }, h('h3', {}, `Duetto ${planName(r.plan)}`), h('p', {}, plans.sale ? (STATUS[r.status] ?? gift)(until) : t('Сейчас всем открыто всё, без ограничений тарифа. Подписка пока не продаётся.', 'Everything is open to everybody now, without the limits of a plan. The subscription is not on sale yet.')),
+        live || me.subscriptions.length ? act(t('Счета, карта и отмена', 'Invoices, card and cancelling'), async () => { location.href = (await ask('/v1/portal', {})).url }) : null),
+      plans.sale ? rows([[t('Агенты одновременно', 'Agents at a time'), n.agents], [t('Команды одновременно', 'Teams at a time'), n.teams], [t('Компьютеры', 'Computers'), n.computers]].map(([name, most]) => row(name, null, String(most ?? many)))) : null,
+      ...!live && plans.sale ? [
+        h('h3', {}, t('Выбрать подписку', 'Choose a subscription')),
+        h('p', {}, t('Продлевается сама, отменить можно в любой момент. Claude и ChatGPT оплачиваются отдельно. К цене может добавиться налог вашей страны.', 'It renews by itself, and you can cancel at any time. Claude and ChatGPT are paid for separately. The tax of your country may be added.')),
+        rows(Object.keys(WHAT).filter(p => plans.plans[p]).map(p => row(planName(p), WHAT[p], buy(p, 'year', p !== 'pro'), buy(p, 'month', true)))),
+        h('p', { className: 'dim small' }, h('a', { href: 'terms.html' }, t('Условия', 'Terms')), ', ', h('a', { href: 'refund.html' }, t('возврат за 14 дней', 'refunds within 14 days'))),
+      ] : [],
+      ...me.payments.length ? [h('h3', {}, t('Платежи', 'Payments')), rows(me.payments.map(p => row(`${(p.cents / 100).toFixed(2)} ${p.currency}`, date(p.at), p.refunded_cents ? h('span', {}, p.refunded_cents < p.cents ? t(`Возвращено ${(p.refunded_cents / 100).toFixed(2)}`, `${(p.refunded_cents / 100).toFixed(2)} returned`) : t('Возвращён', 'Returned')) : h('span', { className: 'dim' }, t('Оплачен', 'Paid')))))] : [],
+      ...plans.sale ? [h('h3', {}, t('Промокод', 'Promo code')), form([field(t('Код', 'Code'), { name: 'code', maxLength: 40, autocomplete: 'off' })], t('Применить', 'Apply'), async f => { await ask('/v1/promo', { code: f.code.value }); await start(); tell(t('Промокод применён', 'Promo code applied')) }, true)] : [],
+    ]
+  } },
+  devices: { name: () => t('Компьютеры', 'Computers'), show: me => {
+    const most = me.rights.limits.computers, n = me.devices.length
+    return [
+      h('p', {}, n ? t(`Подключено ${n} из ${most}.`, `${n} of ${most} connected.`) : t('Пока ни одного.', 'None yet.')),
+      n ? rows(me.devices.map(d => row(d.name, t(`Подключён ${date(d.created)}, был в сети ${date(d.seen)}`, `Connected ${date(d.created)}, last seen ${date(d.seen)}`),
+        act(t('Переименовать', 'Rename'), async () => {
+          const box = h('dialog', { className: 'sure' }, h('h2', {}, t('Название компьютера', 'Name of the computer')), form([field(t('Название', 'Name'), { name: 'name', value: d.name, maxLength: 60, autocomplete: 'off' })], t('Сохранить', 'Save'), async f => {
+            await ask('/v1/devices/rename', { id: d.id, name: f.elements.name.value }); box.close(); await start(); tell(t('Название сохранено', 'Name saved'))
+          }), h('button', { type: 'button', className: 'button plain', onclick: () => box.close() }, t('Отмена', 'Cancel')))
+          box.addEventListener('close', () => box.remove()); document.body.append(box); box.showModal()
+        }),
+        act(t('Отключить', 'Remove'), async () => { if (await sure(t(`Отключить ${d.name}?`, `Remove ${d.name}?`), t('Duetto на нём выйдет из аккаунта. Проекты останутся на месте.', 'Duetto there is signed out of the account. Its projects stay where they are.'), t('Отключить', 'Remove'))) { await ask('/v1/devices/remove', { id: d.id }); await start(); tell(t('Компьютер отключён', 'Computer removed')) } })))) : null,
+      h('h3', {}, t('Подключить компьютер', 'Connect a computer')),
+      h('p', {}, t('Выполните на нём команду и подтвердите код в браузере.', 'Run this command on it and confirm the code in the browser.')),
+      h('div', { className: 'command' }, h('code', {}, 'team account in'), h('button', { type: 'button', className: 'button', onclick: async () => { try { await navigator.clipboard.writeText('team account in'); tell(t('Команда скопирована', 'Command copied')) } catch { tell(t('Не скопировалось, выделите команду', 'Not copied, select the command')) } } }, t('Копировать', 'Copy'))),
+    ]
+  } },
+  security: { name: () => t('Безопасность', 'Security'), show: me => {
+    const names = { github: 'GitHub', google: 'Google' }, others = me.sessions.filter(s => !s.here).length
+    return [
+      h('h3', {}, t('Способы входа', 'Ways to sign in')),
+      rows(me.identities.length ? me.identities.map(i => row(names[i.provider], i.name)) : row(t('Код из письма', 'A code by email'), me.email)),
+      h('h3', {}, t('Где выполнен вход', 'Where you are signed in')),
+      rows(me.sessions.map(s => row(s.agent ?? t('Браузер', 'A browser'), s.here ? t('Этот браузер', 'This browser') : t(`Последний раз ${date(s.seen)}`, `Last used ${date(s.seen)}`),
+        s.here ? act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); await start() }) : act(t('Завершить', 'End'), async () => { await ask('/v1/sessions/end', { id: s.id }); await start(); tell(t('Вход завершён', 'Signed out there')) })))),
+      others ? h('div', { className: 'buttons' }, act(t('Выйти везде, кроме этого браузера', 'Sign out everywhere but here'), async () => {
+        if (await sure(t('Выйти в других браузерах?', 'Sign out other browsers?'), t(`Завершится ${others} ${plural(others, 'вход', 'входа', 'входов')}. Компьютеры останутся подключёнными.`, `${others} ${others === 1 ? 'sign-in ends' : 'sign-ins end'}. The computers stay connected.`), t('Выйти', 'Sign out'))) { await ask('/v1/sessions/out', {}); await start(); tell(t('Готово', 'Done')) }
+      })) : null,
+    ]
+  } },
+  help: { name: () => t('Помощь', 'Help'), show: () => [rows(
+    row(t('Чат', 'Chat'), t('Сразу отвечает ИИ и при необходимости зовёт человека', 'An AI answers at once and calls a person when needed'), act(t('Задать вопрос', 'Ask a question'), async () => (await import('./chat.js')).open(), false)),
+    row('Telegram', '@duettosupportbot', h('a', { className: 'button plain', href: 'https://t.me/duettosupportbot' }, t('Открыть бот', 'Open the bot'))),
+    row(t('Почта', 'Email'), 'support@duettocode.com', h('a', { className: 'button plain', href: 'mailto:support@duettocode.com' }, t('Написать письмо', 'Write an email'))))] },
+  data: { name: () => t('Мои данные', 'My data'), show: me => [rows(row(t('Копия данных', 'A copy of the data'), t('Всё, что сервер хранит об аккаунте, одним файлом JSON', 'All the server keeps about the account, in one JSON file'), act(t('Скачать', 'Download'), async () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(await ask('/v1/export'), null, 2)], { type: 'application/json' }))
+      h('a', { href: url, download: 'duetto-account.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }))),
     h('details', {}, h('summary', {}, t('Удалить аккаунт', 'Delete the account')),
       h('p', {}, t('Подписка сразу отменится, компьютеры отключатся, данные аккаунта сотрутся. Проекты на компьютерах останутся. Записи о платежах без вашего имени хранятся для отчётности. Отменить удаление нельзя.', 'The subscription ends at once, the computers are signed out and the data of the account is erased. The projects on your computers stay. Records of payments are kept for accounting without your name. This cannot be undone.')),
       form([field(t(`Введите ${me.email}, чтобы подтвердить`, `Type ${me.email} to confirm`), { name: 'email', type: 'email', autocomplete: 'off' })], t('Удалить аккаунт', 'Delete the account'), async f => {
         await ask('/v1/account/delete', { email: f.email.value.trim() })
         show(main, h('h1', {}, t('Аккаунт удалён', 'The account is deleted')))
-      }, true)))
+      }, true))] },
 }
+
+let last
+function account(me, plans) {
+  last = [me, plans]
+  const at = PARTS[location.hash.slice(1)] ? location.hash.slice(1) : 'profile', picture = me.identities.find(i => i.picture)?.picture, name = me.name || me.email
+  show(main, h('div', { className: 'cabinet' },
+    h('div', { className: 'who' }, picture ? h('img', { src: picture, alt: '', width: 72, height: 72 }) : h('span', { ariaHidden: 'true' }, [...name][0].toUpperCase()),
+      h('div', {}, h('h1', {}, name), h('p', { className: 'dim' }, me.name ? `${me.email}, Duetto ${planName(me.rights.plan)}` : `Duetto ${planName(me.rights.plan)}`))),
+    h('nav', { ariaLabel: t('Разделы аккаунта', 'Parts of the account') }, Object.entries(PARTS).map(([id, p]) => h('a', { href: `#${id}`, ...id === at && { ariaCurrent: 'page' } }, p.name()))),
+    h('section', {}, h('h2', {}, PARTS[at].name()), PARTS[at].show(me, plans))))
+  const tab = main.querySelector('nav [aria-current]'), bar = tab.parentElement
+  bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2
+}
+addEventListener('hashchange', () => { if (last && main.querySelector('.cabinet')) { account(...last); main.querySelector('section h2').scrollIntoView({ block: 'nearest' }) } })
 
 async function start() {
   document.documentElement.lang = ru ? 'ru' : 'en'
   document.title = t('Duetto: аккаунт', 'Duetto: account')
   document.getElementById('lang').textContent = ru ? 'English' : 'Русский'
+  document.querySelectorAll('.sections a').forEach((a, i) => { a.textContent = [t('Возможности', 'Features'), t('Цены', 'Pricing'), t('Скачать', 'Download'), t('Аккаунт', 'Account')][i]; if (ru && i < 3) a.href = `ru/${a.getAttribute('href').replace('ru/', '')}` })
   document.querySelectorAll('footer a').forEach((a, i) => { a.textContent = [t('Цены', 'Pricing'), t('Условия', 'Terms'), t('Конфиденциальность', 'Privacy'), t('Возврат', 'Refunds'), a.textContent][i] })
   try {
     const plans = await ask('/v1/plans')
@@ -143,5 +219,7 @@ async function start() {
     else account(me, plans)
   } catch (e) { show(main, h('h1', {}, t('Аккаунт не открылся', 'The account did not open')), h('p', {}, words(e)), h('p', {}, act(t('Повторить', 'Try again'), start))) }
 }
-document.getElementById('lang').onclick = () => { ru = !ru; localStorage.lang = ru ? 'ru' : 'en'; start() }
+// The page is loaded anew: the chat takes its language once.
+const turn = () => { localStorage.lang = ru ? 'en' : 'ru'; location.reload() }
+document.getElementById('lang').onclick = turn
 start()

@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.duettocode.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.duettocode.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://avatars.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Duetto: account</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c1613">
+<meta name="theme-color" content="#ff6b4a">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
 <script type="module" src="account.js"></script>
@@ -15,7 +15,8 @@
 <body>
 <header>
   <a href="./"><img src="icon.svg" alt="">Duetto</a>
-  <button class="link" id="lang" type="button"></button>
+  <nav class="sections"><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html" aria-current="page">Account</a></nav>
+  <button class="lang" id="lang" type="button"></button>
 </header>
 <main class="text account" id="main" aria-live="polite"></main>
 <footer><nav>
