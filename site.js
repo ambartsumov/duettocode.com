@@ -7,6 +7,29 @@ if (location.hostname === 'duettocode.com') posthog.init(TOKEN, {
   autocapture: false, capture_pageleave: false, disable_session_recording: true, disable_surveys: true,
 })
 
+// Somebody came by an invitation. It is kept in the browser until they make an account, and for 90 days at most.
+{
+  const code = new URLSearchParams(location.search).get('ref'), ru = document.documentElement.lang === 'ru'
+  let kept
+  try {
+    kept = JSON.parse(localStorage.invited ?? 'null')
+    if (kept && Date.now() - kept.at > 90 * 864e5) { kept = null; localStorage.removeItem('invited') }
+    if (code && /^[a-z0-9-]{3,30}$/i.test(code)) {
+      if (kept?.code !== code.toLowerCase()) fetch('https://api.duettocode.com/v1/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'invite_opened', props: { place: code.toLowerCase() } }) }).catch(() => {})
+      localStorage.invited = JSON.stringify(kept = { code: code.toLowerCase(), at: Date.now() })
+    }
+  } catch { }
+  if (kept) {
+    const p = document.createElement('p'), a = document.createElement('a')
+    p.className = 'invited'
+    a.href = ru ? '../account.html' : 'account.html'
+    a.textContent = ru ? 'Создать аккаунт' : 'Create an account'
+    p.append(ru ? 'Вас пригласили: 60 дней Pro бесплатно вместо 30, карта не нужна. ' : 'You are invited: 60 days of Pro free instead of 30, no card needed. ', a)
+    const deal = document.querySelector('.home .deal')
+    deal ? deal.prepend(p) : document.querySelector('header').after(p)
+  }
+}
+
 for (const el of document.querySelectorAll('[data-got]')) el.addEventListener('click', () => posthog.capture?.('got', { what: el.dataset.got }))
 
 for (const copy of document.querySelectorAll('.command button')) {

@@ -7,8 +7,8 @@ const usd = c => '$' + (c / 100).toFixed(2), part = x => x == null ? 'нет д�
 const get = (path, q) => ask(`/admin/v1/${path}${q ? '?' + new URLSearchParams(q) : ''}`).then(a => a.list ?? a)
 const post = (path, body) => ask(`/admin/v1/${path}`, body)
 
-const table = (heads, rows) => rows.length ? h('div', { className: 'table', tabIndex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, heads.map(x => h('th', {}, x)))),
-  h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, c ?? ''))))))) : h('p', { className: 'dim' }, 'Пусто')
+const table = (heads, rows, layout = 'table') => rows.length ? h('div', { className: layout, tabIndex: 0 }, h('table', {}, h('thead', {}, h('tr', {}, heads.map(x => h('th', {}, x)))),
+  h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) => h('td', { 'data-label': heads[i] }, c ?? ''))))))) : h('p', { className: 'dim' }, 'Пусто')
 const act = (label, run) => h('button', { type: 'button', className: 'button plain', onclick: e => once(e.target, run) }, label)
 /** A button waits for the answer: two clicks are not two gifts. */
 async function once(button, run) {
@@ -20,7 +20,7 @@ function form(label, fields, run) {
   const f = h('form', { onsubmit: e => { e.preventDefault(); once(f.querySelector('button.button'), () => run(Object.fromEntries(new FormData(f)))) } }, fields, h('button', { className: 'button' }, label))
   return f
 }
-const WRONG = { role: 'Для этого не хватает роли', days: 'Такой срок вашей роли не разрешён', promo: 'Код: от 6 букв, цифр или дефисов. Дни до 366, использований хотя бы одно', flag: 'Доли от 0 до 1, вместе не больше 1', code: 'Код не подошёл', slow: 'Слишком много попыток, подождите 15 минут', offline: 'Сервер не отвечает' }
+const WRONG = { email: 'Проверьте почту', percent: 'Доля от 0 до 70, срок до 120 месяцев', 'invite code': 'Код ссылки: от 3 латинских букв, цифр или дефисов', 'code taken': 'Такой код ссылки уже занят', role: 'Для этого не хватает роли', days: 'Такой срок вашей роли не разрешён', promo: 'Код: от 6 букв, цифр или дефисов. Дни до 366, использований хотя бы одно', flag: 'Доли от 0 до 1, вместе не больше 1', code: 'Код не подошёл', slow: 'Слишком много попыток, подождите 15 минут', offline: 'Сервер не отвечает' }
 const failed = e => e.message === 'mfa' ? second() : alert(WRONG[e.message] ?? `Не получилось: ${e.message}`)
 
 const KINDS = { trial: 'пробный', complimentary: 'в подарок', founder: 'первым пользователям', promotional: 'по акции' }
@@ -52,6 +52,18 @@ const PAGES = {
       form('Создать', [input('Код', 'code', { required: true }), input('Дней Pro', 'days', { type: 'number', min: 1, max: 366, required: true }), input('Сколько раз', 'uses', { type: 'number', min: 1, required: true })],
         async v => { await post('promo', { code: v.code, days: +v.days, uses: +v.uses }); await show('promos') })]
   },
+  async partners() {
+    const { partners, till, payouts } = await get('partners')
+    return [h('h1', {}, 'Партнёры'),
+      h('p', {}, !till ? 'Кошелёк выплат не подключён.' : till.error ? `Кошелёк выплат не ответил: ${till.error}` : `На кошельке выплат ${usd(till.cents)} USDT и ${(Number(till.wei) / 1e18).toFixed(5)} BNB. Пополнять в сети BNB Smart Chain (BEP20):`),
+      till?.address ? h('p', {}, h('code', {}, till.address)) : null,
+      table(['Почта', 'Ссылка', 'Доля', 'Срок', 'Открыли', 'Аккаунтов', 'Платят', 'Заработано', 'Ждёт', 'Ушло', 'Кошелёк', 'Заметка'], partners.map(p => [p.email, `duettocode.com/?ref=${p.code}`, `${p.percent}%`, p.months ? `${p.months} мес.` : 'пожизненно', p.opened, p.came, p.paying, usd(p.earned), usd(p.waiting), usd(p.paid), p.wallet ? 'есть' : 'не указан', p.note]), 'table records'),
+      h('h2', {}, 'Новый партнёр или другие условия'),
+      h('p', { className: 'dim' }, 'Чтобы изменить условия, укажите ту же почту. Новая доля действует со следующего платежа. Начисления доступны через 30 дней. После сохранения кошелька выплаты приостанавливаются на 3 дня. За ночь отправляем от $20 до $500 на партнёра и до $1000 на всех.'),
+      form('Сохранить', [input('Почта', 'email', { type: 'email', required: true }), input('Доля, %', 'percent', { type: 'number', min: 0, max: 70, value: 30, required: true }), input('Код ссылки: латиница, цифры, дефис', 'code', { required: true, pattern: '[A-Za-z0-9\\-]{3,30}' }), input('Месяцев (пусто: пожизненно)', 'months', { type: 'number', min: 1, max: 120 }), input('Заметка', 'note', { maxLength: 200 })],
+        async v => { await post('partner', { email: v.email, percent: +v.percent, code: v.code, months: v.months ? +v.months : null, note: v.note }); await show('partners') }),
+      h('h2', {}, 'Выплаты'), table(['Почта', 'Сумма', 'Состояние', 'Когда', 'Перевод'], payouts.map(o => [o.email, usd(o.cents), { sent: 'отправляется', done: 'пришла', failed: 'не прошла' }[o.state], day(o.at), h('a', { href: `https://bscscan.com/tx/${o.hash}`, rel: 'noopener' }, 'Открыть')]), 'table records')].filter(Boolean)
+  },
   async flags() {
     return [h('h1', {}, 'Опыты'), table(['Имя', 'Доли вариантов'], (await get('flags')).map(f => [f.name, f.value])),
       form('Сохранить', [input('Имя', 'name', { required: true, pattern: '[a-z_.]+' }), input('Доли вариантов', 'value', { required: true, placeholder: '{"a":0.5,"b":0.5}' })],
@@ -66,7 +78,7 @@ const PAGES = {
   },
   async audit() { return [h('h1', {}, 'Журнал'), table(['Когда', 'Кто', 'Что', 'Над чем', 'Подробности'], (await get('audit')).map(a => [day(a.at), a.who, a.what, a.target, a.detail]))] },
 }
-const NAMES = { overview: 'Обзор', users: 'Люди', promos: 'Промокоды', flags: 'Опыты', health: 'Оплата', audit: 'Журнал' }
+const NAMES = { overview: 'Обзор', users: 'Люди', partners: 'Партнёры', promos: 'Промокоды', flags: 'Опыты', health: 'Оплата', audit: 'Журнал' }
 
 let asked = 0
 async function show(page, x) {
@@ -81,7 +93,9 @@ async function show(page, x) {
     if (e.status === 404 && page === 'overview') return main.replaceChildren(h('h1', {}, 'Нет доступа'), h('p', {}, h('a', { href: 'account' }, 'Войдите в аккаунт'), ' с правом управления.'))
     return failed(e)
   }
+  window.scrollTo({ top: 0, behavior: 'instant' })
   nav.replaceChildren(...Object.entries(NAMES).map(([k, v]) => h('button', { type: 'button', className: 'link', ariaCurrent: k === page ? 'page' : null, onclick: () => show(k) }, v)))
+  nav.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
 }
 function second() {
   nav.replaceChildren()

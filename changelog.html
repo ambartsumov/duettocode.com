@@ -26,7 +26,16 @@
 </header>
 <main class="text">
 <h1>What&#x27;s new</h1>
-<p class="soon">Everything in Duetto is open and free right now. The prices and the trial start when subscriptions go on sale.</p>
+<h2>0.9.1 (2026-12-28)</h2>
+<ul>
+<li>The apps show what an agent says while it works, not only its answers, and what it is doing right now with the seconds running.</li>
+<li>Every agent has its own meters: how full its context is, and how much of the 5-hour and weekly limits is used. Duetto reads them on your computer, from what Claude Code and Codex write there. It asks their servers nothing. Claude&#x27;s appear after its first answer.</li>
+<li>A message says what became of it: sending, delivered, in the queue, read.</li>
+<li>Plans: Free is one agent, Solo adds work from the phone, Pro is several agents, Max has the most. Connect an account and Pro is open for 30 days without a card. What you buy or cancel is known in the terminal and in the apps within seconds.</li>
+<li>Without a network a paid plan works for up to 14 days. When a plan ends, your projects, tasks and memory stay.</li>
+<li>A connection dropped on the way to the account server is tried again.</li>
+<li>What you send to a terminal in the first moment after it opens is no longer lost.</li>
+</ul>
 <h2>0.9.0 (2026-12-28)</h2>
 <ul>
 <li>Duetto for the computer is an app of its own now: Linux (.deb, .rpm and AppImage, Intel/AMD and ARM), Windows and macOS. From a laptop you see the team that works on your main computer, answer it and open its terminals. Everything goes over the same encrypted connection as from the phone.</li>
@@ -148,17 +157,6 @@
 <li>One command installs everything on macOS and Linux: tmux, git, Claude Code, Codex and Duetto, then signs you in to both agents and checks the result. See the README.</li>
 <li>Ready-made builds for macOS (Apple silicon, Intel) and Linux (x86-64, ARM): the new screen no longer needs Rust, and updates take these builds too.</li>
 </ul>
-<h2>0.7.0 (2026-12-22)</h2>
-<ul>
-<li>A new screen, written in Rust: the agents side by side at full height. A click picks an agent, the wheel scrolls its history, a drag copies its text only. Alt+1, Alt+2, Alt+3 switch, Alt+0 shows one agent on the full width.</li>
-<li>Agents are woken again: on the shared screen of 0.6.1 and 0.6.2 the daemon always took the user for typing.</li>
-<li>A second terminal in the same folder starts an independent team. <code>team --team N ...</code> works with a certain one.</li>
-<li><code>team fix</code> gets a stuck team going, <code>team fix codex</code> or Alt+R twice restarts one agent in its conversation.</li>
-<li><code>team --update</code> installs the newest version now. <code>team --resume</code> lists the chats of all teams of the folder.</li>
-<li>An idle agent with an unfinished task goes on with it. Tasks handed over while an agent was away come back.</li>
-<li>The project memory keeps the result of every finished task and the reasons of rejections by itself.</li>
-<li>Fewer requests and shorter conversations: messages come with any tool answer, <code>claim</code> returns the whole task, and Claude compacts a conversation above 120,000 tokens between two tasks (<code>compact_at</code>, 0 turns it off).</li>
-</ul>
 </main>
 <footer>
   <nav>
@@ -166,6 +164,7 @@
     <a href="support.html">Help</a>
     <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
     <a href="changelog.html">What's new</a>
+    <a href="partners.html">Invite and earn</a>
     <a href="terms.html">Terms</a>
     <a href="privacy.html">Privacy</a>
     <a href="refund.html">Refunds</a>

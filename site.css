@@ -218,7 +218,7 @@ input {flex:1; min-width:0; min-height:52px; padding:0 20px; border-radius:18px;
 .answer:not(:empty) {color:var(--ink); font-weight:600}
 .text {max-width:860px; margin:clamp(48px,7vw,104px) auto clamp(72px,9vw,140px); padding-inline:var(--side)}
 .text h1 {font-size:clamp(2.4rem,6.4vw,5.4rem); line-height:1; font-weight:850}
-.text h1 + p:not(.soon) {font-size:1.2rem; margin-top:24px}
+.text h1 + p {font-size:1.2rem; margin-top:24px}
 .text h2 {font-size:clamp(1.2rem,2vw,1.55rem); margin-top:clamp(64px,7vw,96px)}
 .text h3 {font-size:1.1rem; margin:40px 0 0}
 .text p,.text ul {margin:20px 0 0}
@@ -266,7 +266,7 @@ body:has(> .account) footer {padding-inline:max(var(--side),calc(50% - 560px))}
 .face.ink {background:var(--ink); color:#fff}
 .who .face {width:112px; height:112px; margin:-56px 0 0 28px; font-size:46px; box-shadow:0 0 0 6px var(--bg)}
 .who h1 {font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1; overflow-wrap:anywhere}
-.cabinet .who h1 + p:not(.soon) {margin-top:4px; font-size:1rem; overflow-wrap:anywhere}
+.cabinet .who h1 + p {margin-top:4px; font-size:1rem; overflow-wrap:anywhere}
 .tiles {display:grid; grid-template-columns:1.5fr 1fr; gap:20px; margin-top:28px}
 .tile {display:flex; flex-direction:column; gap:10px; min-height:200px; padding:30px; border-radius:var(--r); text-decoration:none; transition:scale .3s var(--out)}
 a.tile:hover {scale:1.015}
@@ -365,10 +365,8 @@ a.tile:active {scale:.98}
 main:not(.home,.text) {padding:32px var(--side)}
 main:not(.home,.text) h1 {font-size:2rem}
 main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
-.soon {display:inline-block; padding:14px 22px; border-radius:18px; background:var(--coral); font-weight:500}
 .text:not(.account) {font-size:19px; max-width:calc(980px + 2*var(--side))}
 .text:not(.account) h2 {font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.2}
-.text:not(.account) .soon {margin-block:36px 20px; padding:20px 26px}
 .text:not(.account) p,.text ul {max-width:70ch}
 @media(max-width:700px){
   .text:not(.account) {font-size:17px}
@@ -509,7 +507,7 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
   .chat {width:100vw; height:100dvh; margin:0; border-radius:0; padding:16px}
 }
 @media(max-height:640px){.chat .about:has(+ .said:not(:empty)) {display:none}}
-@media(max-width:380px){
+@media(max-width:400px){
   body > header .sections {font-size:12.5px}
   body > header .sections a:not(.button) {padding-inline:8px}
   body > header .lang {padding-inline:8px!important}
@@ -517,6 +515,25 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
   body > header .button {padding-inline:12px; font-size:14.5px}
 }
 @media(max-width:600px){
-  .cabinet .command {flex-wrap:nowrap}
-  .cabinet .command .button {width:auto}
+  .cabinet section > .command {padding:10px; border-radius:var(--r)}
+  .cabinet section > .command code {flex-basis:100%; padding:12px 10px 18px; white-space:pre-wrap; overflow-wrap:anywhere}
+  .cabinet .rows li {flex-wrap:wrap; padding-block:20px}
+  .cabinet .rows li > div:first-child {flex-basis:9em}
+  .cabinet .rows .do {max-width:100%; overflow-wrap:anywhere}
+  #nav {padding-right:14px}
+  .account .table:has(th:nth-child(2):last-child) table {min-width:0}
+  .account .table:has(th:nth-child(2):last-child) td {padding:16px; overflow-wrap:anywhere}
 }
+.records table {display:block; min-width:0}
+.records thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.records tbody {display:block}
+.records tr {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:16px 24px; padding:24px}
+.records tr + tr {border-top:1px solid var(--line)}
+.records td {display:grid; grid-template-columns:40% minmax(0,1fr); align-content:start; gap:12px; padding:0; border:0; overflow-wrap:anywhere}
+.records td::before {content:attr(data-label) / ""; font-weight:600}
+@media(max-width:600px){
+  .records tr {padding:20px 16px}
+}
+.invited {margin:0; padding:12px var(--side); background:var(--paper); text-align:center}
+.home .deal .invited {padding:12px 18px; border-radius:18px; font-size:1rem}
+#nav {gap:18px; overflow-x:auto}
