@@ -54,8 +54,11 @@ const PAGES = {
   },
   async partners() {
     const { partners, till, payouts } = await get('partners')
+    const owed = f => partners.reduce((n, p) => n + Math.max(0, f(p)), 0)
+    const all = owed(p => p.earned - p.paid), ready = owed(p => p.earned - p.waiting - p.paid)
     return [h('h1', {}, 'Партнёры'),
-      h('p', {}, !till ? 'Кошелёк выплат не подключён.' : till.error ? `Кошелёк выплат не ответил: ${till.error}` : `На кошельке выплат ${usd(till.cents)} USDT и ${(Number(till.wei) / 1e18).toFixed(5)} BNB. Пополнять в сети BNB Smart Chain (BEP20):`),
+      h('p', {}, all ? `Доля партнёров из оплат их клиентов: ${usd(all)}, из них пора выплатить ${usd(ready)}.` : 'Партнёрам пока ничего не должны, пополнять кошелёк не нужно. Доля появится, когда заплатит приведённый ими клиент.'),
+      h('p', {}, !till ? 'Кошелёк выплат не подключён.' : till.error ? `Кошелёк выплат не ответил: ${till.error}` : `На кошельке выплат ${usd(till.cents)} USDT и ${(Number(till.wei) / 1e18).toFixed(5)} BNB. Доля партнёров переводится сюда из выручки, сеть BNB Smart Chain (BEP20):`),
       till?.address ? h('p', {}, h('code', {}, till.address)) : null,
       table(['Почта', 'Ссылка', 'Доля', 'Срок', 'Открыли', 'Аккаунтов', 'Платят', 'Заработано', 'Ждёт', 'Ушло', 'Кошелёк', 'Заметка'], partners.map(p => [p.email, `duettocode.com/?ref=${p.code}`, `${p.percent}%`, p.months ? `${p.months} мес.` : 'пожизненно', p.opened, p.came, p.paying, usd(p.earned), usd(p.waiting), usd(p.paid), p.wallet ? 'есть' : 'не указан', p.note]), 'table records'),
       h('h2', {}, 'Новый партнёр или другие условия'),
