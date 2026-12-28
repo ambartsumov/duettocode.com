@@ -56,16 +56,27 @@ const PAGES = {
     const { partners, till, payouts } = await get('partners')
     const owed = f => partners.reduce((n, p) => n + Math.max(0, f(p)), 0)
     const all = owed(p => p.earned - p.paid), ready = owed(p => p.earned - p.waiting - p.paid)
+    const usdc = c => (c / 100).toFixed(2) + ' USDC'
+    const headings = ['Сумма', 'Состояние', 'Когда', 'Перевод']
+    const transfer = o => [usdc(o.cents), { sent: 'отправляется', done: 'подтверждён', failed: 'не прошёл' }[o.state], day(o.at),
+      o.hash ? h('a', { href: `https://solscan.io/tx/${o.hash}`, rel: 'noopener' }, 'Solscan') : null]
     return [h('h1', {}, 'Партнёры'),
-      h('p', {}, all ? `Доля партнёров из оплат их клиентов: ${usd(all)}, из них пора выплатить ${usd(ready)}.` : 'Партнёрам пока ничего не должны, пополнять кошелёк не нужно. Доля появится, когда заплатит приведённый ими клиент.'),
-      h('p', {}, !till ? 'Кошелёк выплат не подключён.' : till.error ? `Кошелёк выплат не ответил: ${till.error}` : `На кошельке выплат ${usd(till.cents)} USDT и ${(Number(till.wei) / 1e18).toFixed(5)} BNB. Доля партнёров переводится сюда из выручки, сеть BNB Smart Chain (BEP20):`),
-      till?.address ? h('p', {}, h('code', {}, till.address)) : null,
+      h('p', {}, `Партнёрам причитается ${usd(all)}. Из этой суммы уже доступно ${usd(ready)}.`),
+      ...!till || till.error ? [h('p', {}, till ? `Кошелёк выплат не ответил: ${till.error}` : 'Кошелёк выплат не подключён.')] : [
+        h('h2', {}, 'Кошелёк выплат в сети Solana'),
+        h('p', {}, h('code', {}, till.address)),
+        h('p', {}, 'На кошельке ', h('b', {}, usdc(till.cents)), ` и ${(Number(till.lamports) / 1e9).toFixed(9)} SOL.`),
+        h('p', {}, 'Отложено партнёрам ', h('b', {}, usdc(till.reserved)), '. Отправлено вам ', h('b', {}, usdc(till.swept)), '.'),
+        h('p', { className: 'dim' }, 'SOL нужны для комиссий и создания токен-счетов получателей.'),
+        h('h2', {}, 'Последние переводы вам'),
+        table(headings, till.transfers.map(transfer), 'table records')],
+      h('h2', {}, 'Условия партнёров'),
       table(['Почта', 'Ссылка', 'Доля', 'Срок', 'Открыли', 'Аккаунтов', 'Платят', 'Заработано', 'Ждёт', 'Ушло', 'Кошелёк', 'Заметка'], partners.map(p => [p.email, `duettocode.com/?ref=${p.code}`, `${p.percent}%`, p.months ? `${p.months} мес.` : 'пожизненно', p.opened, p.came, p.paying, usd(p.earned), usd(p.waiting), usd(p.paid), p.wallet ? 'есть' : 'не указан', p.note]), 'table records'),
       h('h2', {}, 'Новый партнёр или другие условия'),
       h('p', { className: 'dim' }, 'Чтобы изменить условия, укажите ту же почту. Новая доля действует со следующего платежа. Начисления доступны через 30 дней. После сохранения кошелька выплаты приостанавливаются на 3 дня. За ночь отправляем от $20 до $500 на партнёра и до $1000 на всех.'),
       form('Сохранить', [input('Почта', 'email', { type: 'email', required: true }), input('Доля, %', 'percent', { type: 'number', min: 0, max: 70, value: 30, required: true }), input('Код ссылки: латиница, цифры, дефис', 'code', { required: true, pattern: '[A-Za-z0-9\\-]{3,30}' }), input('Месяцев (пусто: пожизненно)', 'months', { type: 'number', min: 1, max: 120 }), input('Заметка', 'note', { maxLength: 200 })],
         async v => { await post('partner', { email: v.email, percent: +v.percent, code: v.code, months: v.months ? +v.months : null, note: v.note }); await show('partners') }),
-      h('h2', {}, 'Выплаты'), table(['Почта', 'Сумма', 'Состояние', 'Когда', 'Перевод'], payouts.map(o => [o.email, usd(o.cents), { sent: 'отправляется', done: 'пришла', failed: 'не прошла' }[o.state], day(o.at), h('a', { href: `https://bscscan.com/tx/${o.hash}`, rel: 'noopener' }, 'Открыть')]), 'table records')].filter(Boolean)
+      h('h2', {}, 'Выплаты партнёрам'), table(['Почта', ...headings], payouts.map(o => [o.email, ...transfer(o)]), 'table records')].filter(Boolean)
   },
   async flags() {
     return [h('h1', {}, 'Опыты'), table(['Имя', 'Доли вариантов'], (await get('flags')).map(f => [f.name, f.value])),

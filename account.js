@@ -31,7 +31,7 @@ const WRONG = {
   state: ['Вход занял слишком много времени или начался в другом браузере. Попробуйте ещё раз.', 'The sign-in took too long or began in another browser. Try again.'],
   unverified: ['В GitHub не подтверждена основная почта. Подтвердите её в настройках GitHub и войдите снова.', 'Your main email is not confirmed at GitHub. Confirm it in the settings of GitHub and sign in again.'],
   name: ['Напишите название.', 'Write a name.'],
-  wallet: ['Это не адрес BEP20 или в нём опечатка. Он начинается с 0x, в нём 42 знака.', 'This is not a BEP20 address, or it has a typo. It begins with 0x and has 42 characters.'],
+  wallet: ['Проверьте адрес кошелька Solana. Скопируйте его целиком, сохранив регистр букв.', 'Check the Solana wallet address. Copy the full address, keeping uppercase and lowercase letters as shown.'],
   balance: ['На балансе пока меньше.', 'There is less than that on the balance.'],
   renews: ['Ваша подписка продлевается сама. Отмените продление, и дни с баланса начнутся после оплаченного срока.', 'Your subscription renews by itself. Cancel the renewal, and the days from the balance begin after the time you have paid for.'],
   forever: ['У вас уже есть тариф без срока.', 'You already have a plan without an end.'],
@@ -211,15 +211,16 @@ const PARTS = {
         row(t('В ожидании', 'Pending'), t('Начисления доступны через 30 дней после платежа', 'Earnings become available 30 days after payment'), money(i.waiting)),
         i.balance < 0 ? row(t('Осталось покрыть', 'Balance to recover'), t('После возврата платежа эту сумму покроют следующие начисления.', 'Future earnings will cover this amount after a payment reversal.'), money(-i.balance)) : row(t('Доступно', 'Available'), null, h('b', {}, money(i.balance)))),
       ...p ? [h('h3', {}, t('Выплаты', 'Payouts')),
-        h('p', {}, t(`Автоматические выплаты в USDT доступны при балансе от $${least}. После сохранения адреса выплаты приостанавливаются на 3 дня. Выберите сеть BNB Smart Chain (BEP20), иначе можно потерять деньги.`, `Automatic USDT payouts require an available balance of at least $${least}. Saving a wallet address pauses payouts for 3 days. Use BNB Smart Chain (BEP20). You could lose funds on another network.`)),
-        form([field(t('Адрес кошелька BEP20', 'BEP20 wallet address'), { name: 'wallet', value: p.wallet ?? '', maxLength: 60, autocomplete: 'off', spellcheck: false, placeholder: '0x…' })], t('Сохранить', 'Save'), async f => {
+        h('p', {}, t(`Автоматически отправляем USDC в сети Solana, когда доступно от $${least}. После сохранения адреса выплаты приостанавливаются на 3 дня.`, `We send USDC on Solana automatically once at least $${least} is available. Saving an address pauses payouts for 3 days.`)),
+        h('p', {}, t('Укажите адрес самого кошелька Solana. Адрес токен-счёта USDC или другой сети не подходит.', 'Use your Solana wallet address. Do not enter a USDC token account or an address on another network.')),
+        form([field(t('Адрес кошелька Solana', 'Solana wallet address'), { name: 'wallet', value: p.wallet ?? '', maxLength: 60, autocomplete: 'off', spellcheck: false, autocapitalize: 'off', autocorrect: 'off' })], t('Сохранить', 'Save'), async f => {
           await ask('/v1/invites/wallet', { wallet: f.elements.wallet.value }); await again(); tell(t('Кошелёк сохранён. Выплаты возобновятся не раньше чем через 3 дня.', 'Wallet saved. Payouts can resume in 3 days.')) })] : [],
       plans.sale ? [h('h3', {}, t('Оплатить Duetto с баланса', 'Pay for Duetto from the balance')),
         rows(Object.entries(plans.plans).filter(([, x]) => x.prices).map(([plan, x]) => row(planName(plan), t(`30 дней за ${money(x.prices.month.cents)}`, `30 days for ${money(x.prices.month.cents)}`), i.balance < x.prices.month.cents ? h('span', { className: 'dim' }, t(`Не хватает ${money(x.prices.month.cents - i.balance)}`, `${money(x.prices.month.cents - i.balance)} more needed`)) : act(t('Включить', 'Turn on'), async () => {
           if (!await sure(t(`30 дней ${planName(plan)}?`, `30 days of ${planName(plan)}?`), t(`С баланса уйдёт ${money(x.prices.month.cents)}. Дни начнутся, когда закончится то, что у вас уже есть.`, `${money(x.prices.month.cents)} is taken from the balance. The days begin when what you already have ends.`), t('Включить', 'Turn on'))) return
           const { ends } = await ask('/v1/invites/spend', { plan }); await again(); tell(t(`${planName(plan)} оплачен до ${date(ends)}`, `${planName(plan)} is paid until ${date(ends)}`)) }))))] : null,
-      i.payouts.length ? [h('h3', {}, t('Что ушло с баланса', 'Taken from the balance')), rows(i.payouts.map(o => row(money(o.cents), `${o.kind === 'plan' ? t('Оплата Duetto', 'Payment for Duetto') : 'USDT'}, ${date(o.at)}`,
-        o.kind === 'plan' ? null : o.state === 'done' ? h('a', { href: `https://bscscan.com/tx/${o.hash}`, rel: 'noopener' }, t('Перевод', 'Transfer')) : h('span', { className: 'dim' }, o.state === 'sent' ? t('Отправляется', 'On its way') : t('Не прошла, сумма вернулась', 'Failed, the sum is back')))))] : null,
+      i.payouts.length ? [h('h3', {}, t('Что ушло с баланса', 'Taken from the balance')), rows(i.payouts.map(o => row(money(o.cents), `${o.kind === 'plan' ? t('Оплата Duetto', 'Payment for Duetto') : 'USDC · Solana'}, ${date(o.at)}`,
+        o.kind === 'plan' ? null : o.state === 'done' ? h('a', { href: `https://solscan.io/tx/${o.hash}`, rel: 'noopener' }, t('Перевод', 'Transfer')) : h('span', { className: 'dim' }, o.state === 'sent' ? t('Отправляется', 'On its way') : t('Не прошла, сумма вернулась', 'Failed, the sum is back')))))] : null,
       h('p', { className: 'dim small' }, h('a', { href: ru ? 'ru/partners.html' : 'partners.html' }, t('Условия приглашений', 'Terms of the invites')), p ? null : t('. Блог или канал? Напишите нам, для вас условия отдельные.', '. A blog or a channel? Write to us, you get terms of your own.')),
     ].flat()
   } },
