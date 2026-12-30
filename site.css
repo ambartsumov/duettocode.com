@@ -2,6 +2,7 @@
 @font-face {font-family:Geologica; src:url(fonts/geologica-cyrillic.woff2); font-weight:300 900; font-display:swap; unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face {font-family:Mono; src:url(fonts/mono.woff2) format('woff2'); font-weight:100 800; font-display:swap}
 :root {
+  --press:160ms; --open:700ms; --scene:1200ms;
   color-scheme:light;
   --coral:#ff6b4a; --blue:#4c9dff; --ink:#170d10; --bg:#fff; --paper:#f1f1f4; --raised:#e4e4ea; --dim:#5d5358; --line:#d9d8de; --code:#170d10;
   --accent:var(--ink); --on:#fff; --side:clamp(24px,7vw,132px); --mono:Mono,ui-monospace,Consolas,monospace; --out:cubic-bezier(.16,1,.3,1); --r:28px;
@@ -20,7 +21,7 @@ code {font-family:var(--mono)}
 .small {font-size:14px}
 
 body > header {position:sticky; top:12px; z-index:5; display:flex; align-items:center; gap:4px; width:max-content; max-width:calc(100% - 24px); margin:12px auto 0; padding:6px; border-radius:99px; background:var(--ink); color:#fff}
-body > header a:not(.button) {min-height:44px; display:inline-flex; align-items:center; gap:10px; padding-inline:14px; border-radius:99px; text-decoration:none; transition:background .2s}
+body > header a:not(.button) {min-height:44px; display:inline-flex; align-items:center; gap:10px; padding-inline:14px; border-radius:99px; text-decoration:none; transition:background var(--press)}
 body > header a:not(.button):hover,body > header nav a[aria-current=page] {background:#ffffff24}
 body > header > a:first-child {font-weight:700; font-size:18px; letter-spacing:-.02em; padding-inline:8px 16px}
 body > header img {width:32px; height:32px; border-radius:9px}
@@ -29,7 +30,7 @@ body > header button.lang {min-height:44px; padding-inline:14px; border:0; borde
 body > header button.lang:hover {background:#ffffff24}
 body > header .button {min-height:44px; padding-inline:20px; background:#fff; color:var(--ink)}
 body > header :focus-visible {outline-color:#fff; border-radius:99px}
-.button {display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:8px 26px; border:0; border-radius:99px; background:var(--accent); color:var(--on); font-weight:600; text-align:center; text-decoration:none; cursor:pointer; transition:scale .3s var(--out)}
+.button {display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:8px 26px; border:0; border-radius:99px; background:var(--accent); color:var(--on); font-weight:600; text-align:center; text-decoration:none; cursor:pointer; transition:scale var(--press) var(--out)}
 .button:hover {scale:1.04}
 .button:active {scale:.96}
 .button.plain {background:var(--raised); color:var(--ink)}
@@ -38,7 +39,7 @@ body > header :focus-visible {outline-color:#fff; border-radius:99px}
 .command code {flex:1; min-width:0; padding:12px 12px 12px 22px; overflow-x:auto; white-space:nowrap; font-size:14px; line-height:1.6; scrollbar-width:none}
 .command .button {flex:none; min-height:48px; background:#fff; color:var(--ink)}
 .switch {display:inline-flex; padding:5px; border-radius:99px; background:#170d1026}
-.switch button {min-height:44px; padding:4px 20px; border:0; border-radius:99px; background:none; font-weight:600; cursor:pointer; transition:background .25s,color .25s}
+.switch button {min-height:44px; padding:4px 20px; border:0; border-radius:99px; background:none; font-weight:600; cursor:pointer; transition:background var(--press),color var(--press)}
 .switch [aria-pressed=true] {background:var(--ink); color:#fff}
 
 /* The first page. The canvas lies between the colours of the sections and their words. */
@@ -56,7 +57,7 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .pair h1 .two {padding-inline:calc(var(--side)*.75) 0}
 .pair b,.pair h1 i,.pair em {display:block; font-style:normal; font-weight:inherit}
 .pair h1 i {display:grid; overflow:clip; overflow-clip-margin:.02em; padding-bottom:.2em; font-weight:300}
-.pair em {grid-area:1/1; transition:translate .7s var(--out),opacity .3s}
+.pair em {grid-area:1/1; transition:translate var(--scene) var(--out),opacity var(--scene)}
 .pair em + em {translate:0 120%; opacity:0}
 .turned em {translate:0 -120%; opacity:0}
 .turned em + em {translate:none; opacity:1}
@@ -70,20 +71,20 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .home .story {height:560vh; padding:0; background:var(--ink); color:#fff}
 .home .scene {position:sticky; top:0; height:100svh; min-height:600px; display:grid; grid-template-rows:auto auto 1fr auto; padding:clamp(88px,12vh,120px) var(--side) 28px; overflow:clip}
 .caps {display:grid; justify-items:center; text-align:center}
-.caps h2 {grid-area:1/1; font-size:clamp(2rem,5.6vw,5.4rem); transition:translate .7s var(--out),opacity .35s,filter .5s}
+.caps h2 {grid-area:1/1; font-size:clamp(2rem,5.6vw,5.4rem); transition:translate var(--scene) var(--out),opacity var(--scene),filter var(--scene)}
 .js .caps h2:not(.on) {opacity:0; translate:0 .5em; filter:blur(8px)}
 .js .caps h2.gone {translate:0 -.5em}
 .goal {justify-self:center; display:flex; gap:14px; min-height:56px; margin:clamp(16px,3vh,32px) 0 0; padding:14px 24px; border-radius:99px; background:#fff; color:var(--ink); font-size:clamp(1rem,1.5vw,1.25rem); font-weight:500}
 .goal b {color:#75686e; font-weight:500}
 .goal span::after {content:''; display:inline-block; width:2px; height:1em; margin-left:2px; vertical-align:-.12em; background:currentColor; animation:blink 1.1s steps(1) infinite}
 @keyframes blink {50% {opacity:0}}
-.desk {transition:translate 1s var(--out); display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2.4vw,40px); align-self:end; width:min(1360px,100%); margin-inline:auto; perspective:1600px}
+.desk {transition:translate var(--scene) var(--out); display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2.4vw,40px); align-self:end; width:min(1360px,100%); margin-inline:auto; perspective:1600px}
 .js [data-step="0"] .desk {translate:0 46%}
 .window {position:relative; min-height:clamp(300px,47vh,470px); padding:0 clamp(16px,2vw,30px) 24px; border-radius:var(--r); background:var(--coral); color:var(--ink); font:500 clamp(14px,1.45vw,22px)/1.45 var(--mono); transform:rotateY(7deg); transform-origin:100% 50%}
 .window.codex {background:var(--blue); transform:rotateY(-7deg); transform-origin:0 50%}
 .window header {display:flex; align-items:center; min-height:68px; margin-bottom:6px; font:800 clamp(20px,2vw,30px) Geologica,sans-serif; letter-spacing:-.03em}
 .window i {height:clamp(130px,15vw,230px); right:2%; top:0; translate:0 -62%}
-.window p {padding:8px 12px; margin-inline:-12px; border-radius:12px; transition:opacity .4s,translate .6s var(--out)}
+.window p {padding:8px 12px; margin-inline:-12px; border-radius:12px; transition:opacity var(--open),translate var(--open) var(--out)}
 .js .window p:not(.on) {opacity:0; translate:0 14px}
 .window .say {font-family:Geologica,sans-serif; font-weight:500}
 .window .cmd::before {content:'› '; font-weight:800}
@@ -103,9 +104,9 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .home .device {z-index:auto}
 .device i {z-index:0; height:clamp(260px,34vw,520px); top:22%; left:0; translate:-78% 0}
 .device i + i {top:44%; left:auto; right:0; translate:78% 0}
-.glass {position:relative; z-index:2; box-sizing:content-box; width:min(360px,78vw); aspect-ratio:390/800; border:11px solid var(--ink); border-radius:52px; overflow:clip; background:#211b18; box-shadow:0 40px 80px -20px #0a2a5c8c; transition:width .7s var(--out),aspect-ratio .7s var(--out),border-radius .5s}
+.glass {position:relative; z-index:2; box-sizing:content-box; width:min(360px,78vw); aspect-ratio:390/800; border:11px solid var(--ink); border-radius:52px; overflow:clip; background:#211b18; box-shadow:0 40px 80px -20px #0a2a5c8c; transition:width var(--scene) var(--out),aspect-ratio var(--scene) var(--out),border-radius var(--scene)}
 .glass img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top}
-.glass iframe {position:absolute; left:0; top:0; width:390px; height:800px; border:0; transform-origin:0 0; opacity:0; transition:opacity .4s}
+.glass iframe {position:absolute; left:0; top:0; width:390px; height:800px; border:0; transform-origin:0 0; opacity:0; transition:opacity var(--open)}
 .ready iframe {opacity:1}
 .ready img {visibility:hidden}
 .wide .glass {width:min(1000px,calc(100vw - 2*var(--side) - 22px)); aspect-ratio:1180/740; border-radius:26px}
@@ -133,10 +134,10 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .finger code {margin-top:auto; font-size:clamp(14px,1.5vw,20px)}
 .finger code::after {content:' …'; opacity:.6}
 .finger.done code::after {content:' ✓'; opacity:1; color:#7fe3a1}
-.finger button {position:absolute; right:clamp(28px,3.6vw,60px); bottom:clamp(28px,3.6vw,60px); width:clamp(120px,14vw,200px); aspect-ratio:1; display:grid; place-content:center; justify-items:center; gap:8px; border:0; border-radius:50%; color:var(--ink); font-weight:700; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; background:conic-gradient(var(--coral) var(--p,0%),#fff 0); transition:--p .25s,scale .3s var(--out)}
+.finger button {position:absolute; right:clamp(28px,3.6vw,60px); bottom:clamp(28px,3.6vw,60px); width:clamp(120px,14vw,200px); aspect-ratio:1; display:grid; place-content:center; justify-items:center; gap:8px; border:0; border-radius:50%; color:var(--ink); font-weight:700; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; background:conic-gradient(var(--coral) var(--p,0%),#fff 0); transition:--p var(--press),scale var(--press) var(--out)}
 @property --p {syntax:'<percentage>'; inherits:false; initial-value:0%}
 .finger svg {width:clamp(44px,5vw,76px); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-.finger.held button {--p:100%; scale:.94; transition:--p 1.1s linear,scale .3s}
+.finger.held button {--p:100%; scale:.94; transition:--p 1.1s linear,scale var(--press)}
 .finger.done button {--p:0%; background:#7fe3a1; scale:1.05}
 .finger button:focus-visible {outline-color:#fff; border-radius:50%}
 .limit input {appearance:none; width:100%; height:64px; margin:36px 0 32px; border-radius:99px; background:linear-gradient(90deg,var(--coral) var(--v,100%),#fff 0); cursor:grab}
@@ -147,11 +148,11 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .board b {margin-bottom:4px}
 .board span {padding:10px 14px; border-radius:12px; background:var(--coral); font-weight:500; font-size:15px; line-height:1.3}
 .board > div + div span {background:var(--blue)}
-.board .moved {animation:land .6s var(--out)}
+.board .moved {animation:land var(--open) var(--out)}
 @keyframes land {from {translate:-110% 0; background:var(--coral)}}
 .clock {background:var(--blue)}
 .days {display:grid; grid-template-columns:repeat(7,1fr); gap:6px; width:100%; margin-block:32px}
-.days button {aspect-ratio:1/1.5; min-height:56px; width:100%; padding:0; border:0; border-radius:99px; background:#170d101f; font-weight:600; font-size:clamp(13px,1.1vw,17px); cursor:pointer; transition:background .25s,color .25s,scale .4s var(--out)}
+.days button {aspect-ratio:1/1.5; min-height:56px; width:100%; padding:0; border:0; border-radius:99px; background:#170d101f; font-weight:600; font-size:clamp(13px,1.1vw,17px); cursor:pointer; transition:background var(--press),color var(--press),scale var(--press) var(--out)}
 .days [aria-pressed=true] {background:var(--ink); color:#fff; scale:1 1.08}
 .toy.clock .when {display:grid; gap:4px; margin-top:auto}
 .when b {font-size:clamp(1.3rem,2vw,1.9rem); letter-spacing:-.02em}
@@ -189,10 +190,10 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .faq h2 {margin-bottom:clamp(36px,5vw,80px)}
 .faq details {border-top:2px solid var(--ink)}
 .faq details:last-child {border-bottom:2px solid var(--ink)}
-.faq summary {display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:clamp(88px,8.6vw,132px); padding-block:22px; font-size:clamp(1.25rem,2.3vw,2.1rem); line-height:1.25; font-weight:600; letter-spacing:-.03em; cursor:pointer; list-style:none; transition:padding .5s var(--out)}
+.faq summary {display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:clamp(88px,8.6vw,132px); padding-block:22px; font-size:clamp(1.25rem,2.3vw,2.1rem); line-height:1.25; font-weight:600; letter-spacing:-.03em; cursor:pointer; list-style:none; transition:padding var(--open) var(--out)}
 .faq summary:hover {padding-left:18px}
 .faq summary::-webkit-details-marker {display:none}
-.faq summary::after {content:''; flex:none; width:24px; height:24px; background:linear-gradient(currentColor 0 0) center/100% 4px no-repeat,linear-gradient(currentColor 0 0) center/4px 100% no-repeat; transition:rotate .4s var(--out)}
+.faq summary::after {content:''; flex:none; width:24px; height:24px; background:linear-gradient(currentColor 0 0) center/100% 4px no-repeat,linear-gradient(currentColor 0 0) center/4px 100% no-repeat; transition:rotate var(--open) var(--out)}
 .faq [open] summary::after {rotate:45deg}
 .faq details p {padding-bottom:44px; font-size:1.2rem; max-width:58ch}
 
@@ -268,7 +269,7 @@ body:has(> .account) footer {padding-inline:max(var(--side),calc(50% - 560px))}
 .who h1 {font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1; overflow-wrap:anywhere}
 .cabinet .who h1 + p {margin-top:4px; font-size:1rem; overflow-wrap:anywhere}
 .tiles {display:grid; grid-template-columns:1.5fr 1fr; gap:20px; margin-top:28px}
-.tile {display:flex; flex-direction:column; gap:10px; min-height:200px; padding:30px; border-radius:var(--r); text-decoration:none; transition:scale .3s var(--out)}
+.tile {display:flex; flex-direction:column; gap:10px; min-height:200px; padding:30px; border-radius:var(--r); text-decoration:none; transition:scale var(--press) var(--out)}
 a.tile:hover {scale:1.015}
 a.tile:active {scale:.98}
 .tile.ink {grid-row:span 2; background:var(--ink); color:#fff}
@@ -298,18 +299,18 @@ a.tile:active {scale:.98}
 .cabinet legend {margin-bottom:10px; padding:0; font-weight:700}
 .look {position:relative; cursor:pointer}
 .look input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
-.look .face {transition:box-shadow .2s}
+.look .face {transition:box-shadow var(--press)}
 .look input:checked + .face {box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
 .look input:focus-visible + .face {outline:3px solid var(--blue); outline-offset:8px}
 .cabinet .danger {margin-top:20px}
 .danger summary {min-height:44px; display:flex; align-items:center; color:#b3180c; font-weight:600; cursor:pointer}
 .danger form .button {background:#b3180c; color:#fff}
 .cabinet nav {position:sticky; top:92px; display:grid; gap:4px; margin-left:-16px}
-.cabinet nav a {min-height:44px; display:flex; align-items:center; padding-inline:16px; border-radius:14px; text-decoration:none; white-space:nowrap; transition:background .2s}
+.cabinet nav a {min-height:44px; display:flex; align-items:center; padding-inline:16px; border-radius:14px; text-decoration:none; white-space:nowrap; transition:background var(--press)}
 .cabinet nav a:not([aria-current]):hover {background:var(--paper)}
 .cabinet nav [aria-current] {background:var(--ink); color:#fff}
 .cabinet section {min-width:0; scroll-margin-top:92px}
-.cabinet section.fresh {animation:part .4s var(--out)}
+.cabinet section.fresh {animation:part var(--scene) var(--out)}
 @keyframes part {from {opacity:.2; translate:0 14px}}
 .cabinet h2 {margin:0; font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.1}
 .cabinet h3 {margin-top:60px; font-size:1.2rem}
@@ -330,7 +331,7 @@ a.tile:active {scale:.98}
 .enter > .button {width:100%; gap:12px}
 .enter .button img {width:22px; height:22px}
 .enter form {margin-top:16px!important}
-.toast {position:fixed; left:50%; bottom:28px; z-index:6; translate:-50% 24px; width:max-content; max-width:calc(100% - 32px); padding:14px 22px; border-radius:18px; background:var(--ink); color:#fff; font-weight:500; opacity:0; visibility:hidden; transition:translate .4s var(--out),opacity .2s,visibility 0s .2s}
+.toast {position:fixed; left:50%; bottom:28px; z-index:6; translate:-50% 24px; width:max-content; max-width:calc(100% - 32px); padding:14px 22px; border-radius:18px; background:var(--ink); color:#fff; font-weight:500; opacity:0; visibility:hidden; transition:translate var(--open) var(--out),opacity var(--open),visibility 0s var(--open)}
 .toast.on {opacity:1; visibility:visible; translate:-50% 0; transition-delay:0s}
 .sure {width:min(460px,calc(100vw - 32px)); padding:28px; border:0; border-radius:var(--r); background:var(--bg); color:var(--ink)}
 .sure::backdrop {background:#170d1066}
@@ -448,7 +449,7 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
 @media(max-height:780px) and (max-width:900px){
   .home .scene {padding:78px 18px 68px}
   .window {min-height:172px}
-  .goal {transition:opacity .3s; font-size:15px; line-height:1.4; padding-block:8px; align-items:center}
+  .goal {transition:opacity var(--scene); font-size:15px; line-height:1.4; padding-block:8px; align-items:center}
   .js .scene:not([data-step="0"]) .goal {opacity:0}
   .js [data-step="0"] .desk {translate:0 45%}
 }
@@ -479,10 +480,10 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 }
 
 /* The conversation with support */
-.ask {position:fixed; right:24px; bottom:24px; z-index:5; font:inherit; font-weight:700; padding:14px 22px; border:0; border-radius:99px; background:var(--ink); color:#fff; cursor:pointer; transition:scale .3s var(--out)}
+.ask {position:fixed; right:24px; bottom:24px; z-index:5; font:inherit; font-weight:700; padding:14px 22px; border:0; border-radius:99px; background:var(--ink); color:#fff; cursor:pointer; transition:scale var(--press) var(--out)}
 .ask:active {scale:.95}
 .chat {width:min(440px,100vw); height:min(680px,100dvh); max-width:none; max-height:none; margin:auto 24px 24px auto; padding:20px; border:0; border-radius:var(--r); background:var(--bg); color:var(--ink)}
-.chat[open] {display:flex; flex-direction:column; gap:12px; animation:chat .35s var(--out)}
+.chat[open] {display:flex; flex-direction:column; gap:12px; animation:chat var(--open) var(--out)}
 .chat::backdrop {background:#170d1066}
 @keyframes chat {from {transform:translateY(32px); opacity:0}}
 .chat header {all:unset; display:flex; justify-content:space-between; align-items:center}
