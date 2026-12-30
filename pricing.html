@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Pricing | Duetto</title>
-<meta name="description" content="Duetto is free with one agent. Paid plans begin at $4.99 a month, and the first 30 days of Pro need no card.">
+<meta name="description" content="Duetto is free with one agent. Paid plans begin at $4.99 a month, and the first 14 days of Pro need no card.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Pricing | Duetto">
-<meta property="og:description" content="Duetto is free with one agent. Paid plans begin at $4.99 a month, and the first 30 days of Pro need no card.">
+<meta property="og:description" content="Duetto is free with one agent. Paid plans begin at $4.99 a month, and the first 14 days of Pro need no card.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/pricing.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/pricing.html">
@@ -26,17 +26,18 @@
 </header>
 <main class="text">
 <h1>Pricing</h1>
-<p>Start with 30 days of Pro. No card is needed. When they end, you decide: take a plan or stay on the free one. Nothing is charged.</p>
+<p>Start with 14 days of Pro. No card is needed. When they end, you decide: take a plan or stay on the free one. Nothing is charged.</p>
 <ul>
 <li><b>Solo</b> if you have only Claude or only ChatGPT and want to work from your phone too.</li>
 <li><b>Pro</b> if you have both: the agents share the work and check each other.</li>
 <li><b>Max</b> if you have many projects and want teams in all of them at once.</li>
 </ul>
+<div class="offer" data-deal="founding" hidden><p><b>$49 for the first year of Pro</b>, $99 a year from the second. For the first 500 buyers until 31 January 2027, <span data-left>500</span> left.</p><a class="button" href="account.html#plan" data-got="pricing_founding">Buy for $49</a></div>
 <div class="table" tabindex="0"><table class="plans">
 <thead><tr><th></th><th>Free</th><th>Solo</th><th>Pro</th><th>Max</th></tr></thead>
 <tbody>
 <tr><td>A month</td><td>$0</td><td>$4.99</td><td>$9.99</td><td>$19.99</td></tr>
-<tr><td>A year at once, two months free</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
+<tr><td>A year at once, at least two months free</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
 <tr><td>Agents in a team</td><td>One, any</td><td>One, any</td><td>As many as you need</td><td>As many as you need</td></tr>
 <tr><td>Agents share goals and check each other</td><td>No, it takes two</td><td>No, it takes two</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Teams at the same time</td><td>One</td><td>One</td><td>Two</td><td>As many as you need</td></tr>
@@ -50,6 +51,19 @@
 <tr><td>Your own computers, any number of phones</td><td>Up to 3</td><td>Up to 3</td><td>Up to 3</td><td>Up to 10</td></tr>
 <tr><td>Help</td><td>By email</td><td>By email, an answer within 3 working days</td><td>By email ahead of others, within 1 working day</td><td>Also in person on Telegram, help with the setup</td></tr>
 </tbody></table></div>
+<h2>Estimate your costs</h2>
+<p>Add your total provider bills to the Duetto price. A year assumes 12 equal monthly provider bills. Taxes, discounts and trials are excluded.</p>
+<div data-estimate>
+<label>Plan<select>
+<option data-month="0" data-year="0">Free</option>
+<option data-month="4.99" data-year="49.00">Solo</option>
+<option data-month="9.99" data-year="99.00">Pro</option>
+<option data-month="19.99" data-year="199.00">Max</option>
+</select></label>
+<label>Duetto billing<select><option value="month">Monthly</option><option value="year">Annually</option></select></label>
+<label>Providers, $ per month<input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" required value="0"></label>
+<output aria-label="Duetto plus providers for the selected period"></output>
+</div>
 <p><a class="button" href="download.html" data-got="pricing_download">Install and try Pro</a> <a class="button plain" href="account.html" data-got="pricing_account">Open the account</a></p>
 <h2>Claude and ChatGPT are not included</h2>
 <p>The agents work through your own accounts with their makers. You pay them separately. The price of Duetto covers Duetto only.</p>

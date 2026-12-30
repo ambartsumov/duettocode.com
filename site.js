@@ -24,10 +24,26 @@ if (location.hostname === 'duettocode.com') posthog.init(TOKEN, {
     p.className = 'invited'
     a.href = ru ? '../account.html' : 'account.html'
     a.textContent = ru ? 'Создать аккаунт' : 'Create an account'
-    p.append(ru ? 'Вас пригласили: 60 дней Pro бесплатно вместо 30, карта не нужна. ' : 'You are invited: 60 days of Pro free instead of 30, no card needed. ', a)
+    const half = document.createElement('span')
+    half.dataset.deal = 'invited'; half.hidden = true
+    half.textContent = ru ? 'Первый месяц любого тарифа за полцены. ' : 'The first month of any plan is half price. '
+    p.append(ru ? 'Вас пригласили в Duetto. ' : 'You are invited to Duetto. ', half, a)
     const deal = document.querySelector('.home .deal')
     deal ? deal.prepend(p) : document.querySelector('header').after(p)
   }
+}
+
+// Offers stand in the pages hidden and are shown only while the server really has them.
+{
+  const all = [...document.querySelectorAll('[data-deal]')]
+  if (all.length) fetch('https://api.duettocode.com/v1/plans').then(r => r.json()).then(({ founding, invited }) => {
+    const open = { founding: !!founding, invited: Object.keys(invited ?? {}).length > 0 }
+    for (const el of all) {
+      el.hidden = !open[el.dataset.deal]
+      const left = el.querySelector('[data-left]')
+      if (left && founding) left.textContent = founding.left
+    }
+  }).catch(() => {})
 }
 
 for (const el of document.querySelectorAll('[data-got]')) el.addEventListener('click', () => posthog.capture?.('got', { what: el.dataset.got }))
@@ -137,3 +153,49 @@ if (crash) $('button', crash).addEventListener('click', async e => {
 if ($('.price')) pick($('.price .switch'), i => all('.price [data-month]').forEach(x => { x.textContent = i ? x.dataset.year : x.dataset.month }))
 
 for (const b of all('[data-ask]')) b.addEventListener('click', async () => { b.disabled = true; try { (await import('./chat.js')).open() } catch { location.href = 'mailto:support@duettocode.com' } b.disabled = false })
+
+const replyDemo = document.querySelector('.reply-demo')
+if (replyDemo) {
+  replyDemo.hidden = false
+  const choices = replyDemo.querySelectorAll('button')
+  for (const choice of choices) choice.addEventListener('click', () => {
+    for (const button of choices) button.setAttribute('aria-pressed', String(button === choice))
+    replyDemo.querySelector('output').textContent = choice.dataset.result
+  })
+}
+
+const search = $('.help-search')
+if (search) {
+  const field = $('input',search), status = $('[role=status]',search)
+  const normalize = text => text.toLowerCase().replaceAll('ё','е')
+  const entries = all('.answers h2').map(title => {
+    const body = title.nextElementSibling
+    return { title, body, text: normalize(title.textContent + ' ' + body.textContent) }
+  })
+  field.oninput = () => {
+    const words = normalize(field.value.trim()).split(/\s+/)
+    let count = 0
+    for (const { title, body, text } of entries) {
+      title.hidden = body.hidden = !words.every(word => text.includes(word))
+      if (!title.hidden) count++
+    }
+    status.textContent = !count ? status.dataset.empty : words[0] ? count + ' / ' + entries.length : ''
+  }
+  search.hidden = false
+  field.oninput()
+}
+
+const estimate = document.querySelector('[data-estimate]')
+if (estimate) {
+  const [plan, period, provider] = estimate.querySelectorAll('select,input')
+  const usd = new Intl.NumberFormat(document.documentElement.lang, {style: 'currency', currency: 'USD'})
+  const calculate = () => {
+    const price = Number(plan.selectedOptions[0].dataset[period.value])
+    const extra = provider.valueAsNumber * (period.value === 'year' ? 12 : 1)
+    estimate.querySelector('output').value = provider.validity.valid
+      ? usd.format(price) + ' + ' + usd.format(extra) + ' = ' + usd.format(price + extra)
+      : '…'
+  }
+  estimate.addEventListener('input', calculate)
+  calculate()
+}

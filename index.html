@@ -32,7 +32,17 @@
   <div class="deal">
     <p>Duetto makes them one team. You give a goal, they split the work and review each other.</p>
     <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Copied">Copy</button></div>
-    <small>Free with one agent. macOS, Linux, and Windows through WSL2.</small>
+    <small>macOS, Linux, and Windows through WSL2.</small>
+    <small><a href="pricing.html">Free for one agent · Try Pro for 14 days without a card</a></small>
+    <div class="reply-demo" hidden>
+      <small>Demo · Your reply</small>
+      <p id="export-question">Claude found duplicates in the export. Which rows should we keep?</p>
+      <div role="group" aria-labelledby="export-question">
+        <button type="button" aria-pressed="false" data-result="Codex keeps the latest record per customer. Claude checks the dates.">Latest only</button>
+        <button type="button" aria-pressed="false" data-result="Codex keeps the full history. Claude checks the row count against the database.">All rows</button>
+      </div>
+      <output aria-live="polite"></output>
+    </div>
   </div>
 </section>
 <section class="story" aria-label="Example session">

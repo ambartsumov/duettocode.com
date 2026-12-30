@@ -32,7 +32,17 @@
   <div class="deal">
     <p>Duetto собирает их в одну команду. Вы даёте цель, они делят работу и проверяют друг друга.</p>
     <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
-    <small>С одним агентом бесплатно. macOS, Linux и Windows через WSL2.</small>
+    <small>macOS, Linux и Windows через WSL2.</small>
+    <small><a href="pricing.html">Free для одного агента · Pro на 14 дней без карты</a></small>
+    <div class="reply-demo" hidden>
+      <small>Демо · Ваш ответ</small>
+      <p id="export-question">Claude нашёл дубли в выгрузке. Что оставить для каждого клиента?</p>
+      <div role="group" aria-labelledby="export-question">
+        <button type="button" aria-pressed="false" data-result="Codex оставляет последнюю запись каждого клиента. Claude проверяет даты.">Последнюю запись</button>
+        <button type="button" aria-pressed="false" data-result="Codex сохраняет историю. Claude сверяет число строк с базой.">Все строки</button>
+      </div>
+      <output aria-live="polite"></output>
+    </div>
   </div>
 </section>
 <section class="story" aria-label="Пример работы">

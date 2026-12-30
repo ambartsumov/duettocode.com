@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Цены | Duetto</title>
-<meta name="description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 30 дней Pro без карты.">
+<meta name="description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 14 дней Pro без карты.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Цены | Duetto">
-<meta property="og:description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 30 дней Pro без карты.">
+<meta property="og:description" content="С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 14 дней Pro без карты.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/ru/pricing.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/pricing.html">
@@ -26,17 +26,18 @@
 </header>
 <main class="text">
 <h1>Цены</h1>
-<p>Начните с 30 дней Pro. Карта не нужна. Когда они закончатся, вы сами решите: взять тариф или остаться на бесплатном. Ничего не спишется.</p>
+<p>Начните с 14 дней Pro. Карта не нужна. Когда они закончатся, вы сами решите: взять тариф или остаться на бесплатном. Ничего не спишется.</p>
 <ul>
 <li><b>Solo</b>, если у вас только Claude или только ChatGPT, а работать хочется и с телефона.</li>
 <li><b>Pro</b>, если есть оба: агенты делят работу и проверяют друг друга.</li>
 <li><b>Max</b>, если проектов много и команды нужны во всех сразу.</li>
 </ul>
+<div class="offer" data-deal="founding" hidden><p><b>$49 за первый год Pro</b>, со второго года $99 в год. Для первых 500 покупателей до 31 января 2027, осталось мест: <span data-left>500</span>.</p><a class="button" href="../account.html#plan" data-got="pricing_founding">Купить за $49</a></div>
 <div class="table" tabindex="0"><table class="plans">
 <thead><tr><th></th><th>Free</th><th>Solo</th><th>Pro</th><th>Max</th></tr></thead>
 <tbody>
 <tr><td>В месяц</td><td>$0</td><td>$4.99</td><td>$9.99</td><td>$19.99</td></tr>
-<tr><td>За год сразу, два месяца в подарок</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
+<tr><td>За год сразу, минимум два месяца в подарок</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
 <tr><td>Агентов в команде</td><td>Один, любой</td><td>Один, любой</td><td>Сколько нужно</td><td>Сколько нужно</td></tr>
 <tr><td>Агенты делят цели и проверяют друг друга</td><td>Нет, нужны двое</td><td>Нет, нужны двое</td><td>Да</td><td>Да</td></tr>
 <tr><td>Команд одновременно</td><td>Одна</td><td>Одна</td><td>Две</td><td>Сколько нужно</td></tr>
@@ -50,6 +51,19 @@
 <tr><td>Ваши компьютеры, телефонов сколько угодно</td><td>До 3</td><td>До 3</td><td>До 3</td><td>До 10</td></tr>
 <tr><td>Помощь</td><td>По почте</td><td>По почте, ответ до 3 рабочих дней</td><td>По почте вне очереди, ответ до 1 рабочего дня</td><td>Ещё и лично в Telegram, помощь с настройкой</td></tr>
 </tbody></table></div>
+<h2>Сколько вы заплатите</h2>
+<p>К цене Duetto прибавьте расходы на всех агентов. Для года считаем 12 одинаковых месяцев. Без налогов, скидок и пробного периода.</p>
+<div data-estimate>
+<label>Тариф<select>
+<option data-month="0" data-year="0">Free</option>
+<option data-month="4.99" data-year="49.00">Solo</option>
+<option data-month="9.99" data-year="99.00">Pro</option>
+<option data-month="19.99" data-year="199.00">Max</option>
+</select></label>
+<label>Оплата Duetto<select><option value="month">За месяц</option><option value="year">За год</option></select></label>
+<label>Агенты, $ в месяц<input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" required value="0"></label>
+<output aria-label="Duetto плюс агенты за выбранный период"></output>
+</div>
 <p><a class="button" href="download.html" data-got="pricing_download">Установить и попробовать Pro</a> <a class="button plain" href="../account.html" data-got="pricing_account">Открыть аккаунт</a></p>
 <h2>Claude и ChatGPT в цену не входят</h2>
 <p>Агенты работают через ваши аккаунты у их создателей, и платите вы им отдельно. Цена Duetto покрывает только Duetto.</p>
