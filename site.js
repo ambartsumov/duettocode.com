@@ -7,6 +7,19 @@ if (location.hostname === 'duettocode.com') posthog.init(TOKEN, {
   autocapture: false, capture_pageleave: false, disable_session_recording: true, disable_surveys: true,
 })
 
+// Carry campaign tags between public pages only.
+if (location.hostname === 'duettocode.com') {
+  const params = new URLSearchParams(location.search)
+  const tags = ['utm_source', 'utm_medium', 'utm_campaign'].filter(k => params.get(k))
+  if (tags.length) for (const a of document.querySelectorAll('a[href]:not([href^="#"])')) {
+    if (a.origin !== location.origin || !/^\/(ru\/)?([\w-]+\.html)?$/.test(a.pathname)) continue
+    if (/\/(account|admin)\.html$/.test(a.pathname)) continue
+    const url = new URL(a.href)
+    for (const k of tags) if (!url.searchParams.has(k)) url.searchParams.set(k, params.get(k))
+    a.href = url.href
+  }
+}
+
 // Somebody came by an invitation. It is kept in the browser until they make an account, and for 90 days at most.
 {
   const code = new URLSearchParams(location.search).get('ref'), ru = document.documentElement.lang === 'ru'
