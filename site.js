@@ -75,6 +75,16 @@ const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) =>
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 document.documentElement.classList.add('js')
 
+// The header leaves the page to the reader on the way down and comes back on the way up.
+const header = $('body > header')
+let from = scrollY
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY)
+  if (Math.abs(y - from) < 12) return
+  header.classList.toggle('away', y > from && y > 160 && y < document.documentElement.scrollHeight - innerHeight - 160)
+  from = y
+}, { passive: true })
+
 // The task has reached the other one: now they change places.
 document.addEventListener('passed', e => { $('.pair')?.classList.toggle('turned', !!e.detail) })
 

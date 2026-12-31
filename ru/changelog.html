@@ -13,19 +13,34 @@
 <link rel="canonical" href="https://duettocode.com/ru/changelog.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/changelog.html">
 <link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/changelog.html">
-<link rel="icon" href="../icon.svg">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="stylesheet" href="../site.css">
 <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
   <a href="./"><img src="../icon.svg" alt="">Duetto</a>
-  <nav class="sections"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <nav class="sections" aria-label="Разделы"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
   <a class="lang" href="../changelog.html" hreflang="en">English</a>
   <a class="button" href="download.html" data-got="header">Установить</a>
 </header>
 <main class="text">
 <h1>Что нового</h1>
+<h2>0.9.3 (2026-12-31)</h2>
+<ul>
+<li>Светлая тема стала белой. Кнопки, размеры текста и скругления идут по одной шкале в приложении, на сайте и в Android.</li>
+<li>Пока что-то загружается, на экране видны его очертания. Если ответ не пришёл, приложение объясняет причину и предлагает повторить.</li>
+<li>При отправке файлов на компьютер видно, сколько уже передано. Пустая папка и поиск без результатов говорят об этом словами.</li>
+<li>Android: первый запуск без подключённого компьютера больше не вызывает ошибку на странице.</li>
+<li>Слишком долгая проверка останавливается вместе со своей группой процессов. Раньше они продолжали работать в фоне.</li>
+<li>Когда окно команды исчезло, её служба тоже завершается, а не запускается заново каждую минуту.</li>
+<li>Служба команды больше не накапливает открытые файлы и память, когда работает сутками.</li>
+<li>О полном диске Duetto говорит прямо. Сохранённое раньше остаётся, незаконченная запись отменяется.</li>
+<li>Обновления безопасности в пакетах, из которых собран Duetto.</li>
+</ul>
 <h2>0.9.2 (2026-12-30)</h2>
 <ul>
 <li>Диктовка работает на самом телефоне и компьютере, даже без сети. Скачайте нужные языки, около 33 МБ каждый; русский и английский можно смешивать в одной фразе. В терминале и в приложении для ПК её включает <code>Alt+V</code>, языки для терминала скачивает <code>team voice</code>.</li>
@@ -165,17 +180,9 @@
 <li>Сообщения, которые агент не успел прочитать до удаления, получает ведущий, они не теряются.</li>
 <li>В <a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.ru.md">PRIVACY.ru.md</a> перечислены все соединения Duetto. Телеметрии нет.</li>
 </ul>
-<h2>0.8.0 (2026-12-23)</h2>
-<ul>
-<li><code>team agents</code> показывает состав команды; <code>team agents add codex tester</code> добавляет агента, <code>role</code> меняет роль на готовую или на описанную своими словами, <code>remove</code> убирает агента. Работает на ходу, в том числе из панели: <code>/add</code>, <code>/role</code>, <code>/remove</code>. Кто уходит, передаёт свои задачи и проверки другим.</li>
-<li>OpenCode можно взять в команду с моделями, которые настроены в нём самом, а не только с локальной.</li>
-<li>Агенты стоят рядом, когда каждому хватает хотя бы 60 колонок.</li>
-<li>На Ubuntu 24.04 (tmux 3.4) закрытый вами агент мог запуститься снова. Теперь он остаётся закрытым.</li>
-<li>С этой версии исходный код Duetto закрыт, пользоваться можно бесплатно. Программы скомпилированы; лицензия MIT остаётся в силе для версий до 0.7.1.</li>
-</ul>
 </main>
 <footer>
-  <nav>
+  <nav aria-label="Другие страницы">
     <a href="security.html">Безопасность</a>
     <a href="support.html">Помощь</a>
     <a href="https://github.com/ambartsumov/duetto/blob/main/README.ru.md">Инструкция</a>

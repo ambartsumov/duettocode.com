@@ -13,31 +13,35 @@
 <link rel="canonical" href="https://duettocode.com/pricing.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/pricing.html">
 <link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/pricing.html">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
 </head>
 <body>
 <header>
   <a href="./"><img src="icon.svg" alt="">Duetto</a>
-  <nav class="sections"><a href="features.html">Features</a><a href="pricing.html" aria-current="page">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <nav class="sections" aria-label="Sections"><a href="features.html">Features</a><a href="pricing.html" aria-current="page">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
   <a class="lang" href="ru/pricing.html" hreflang="ru">Русский</a>
   <a class="button" href="download.html" data-got="header">Install</a>
 </header>
 <main class="text">
 <h1>Pricing</h1>
 <p>Start with 14 days of Pro. No card is needed. When they end, you decide: take a plan or stay on the free one. Nothing is charged.</p>
-<ul>
-<li><b>Solo</b> if you have only Claude or only ChatGPT and want to work from your phone too.</li>
-<li><b>Pro</b> if you have both: the agents share the work and check each other.</li>
-<li><b>Max</b> if you have many projects and want teams in all of them at once.</li>
-</ul>
 <div class="offer" data-deal="founding" hidden><p><b>$49 for the first year of Pro</b>, $99 a year from the second. For the first 500 buyers until 31 January 2027, <span data-left>500</span> left.</p><a class="button" href="account.html#plan" data-got="pricing_founding">Buy for $49</a></div>
+<div class="price rates">
+<div class="switch" role="group"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Yearly</button></div>
+<section><h2>Free</h2><strong>$0</strong><p>One agent, either of the two, with the task board and project memory.</p><a class="button plain" href="download.html" data-got="pricing_free">Install</a></section>
+<section><h2>Solo</h2><strong><span data-month="$4.99" data-year="$49">$4.99</span> <small data-month="a month" data-year="a year, saves $10.88">a month</small></strong><p>If you have only Claude or only ChatGPT and want to work from your phone too.</p><a class="button plain" href="account.html#plan" data-got="pricing_solo">Choose Solo</a></section>
+<section class="main"><h2>Pro</h2><strong><span data-month="$9.99" data-year="$99">$9.99</span> <small data-month="a month" data-year="a year, saves $20.88">a month</small></strong><p>If you have both: the agents share the work and check each other.</p><a class="button" href="account.html#plan" data-got="pricing_pro">Choose Pro</a></section>
+<section><h2>Max</h2><strong><span data-month="$19.99" data-year="$199">$19.99</span> <small data-month="a month" data-year="a year, saves $40.88">a month</small></strong><p>If you have many projects and want teams in all of them at once.</p><a class="button plain" href="account.html#plan" data-got="pricing_max">Choose Max</a></section>
+</div>
+<h2>Compare the plans</h2>
 <div class="table" tabindex="0"><table class="plans">
-<thead><tr><th></th><th>Free</th><th>Solo</th><th>Pro</th><th>Max</th></tr></thead>
+<thead><tr><th><span class="sr">Feature</span></th><th>Free</th><th>Solo</th><th>Pro</th><th>Max</th></tr></thead>
 <tbody>
-<tr><td>A month</td><td>$0</td><td>$4.99</td><td>$9.99</td><td>$19.99</td></tr>
-<tr><td>A year at once, at least two months free</td><td>$0</td><td>$49</td><td>$99</td><td>$199</td></tr>
 <tr><td>Agents in a team</td><td>One, any</td><td>One, any</td><td>As many as you need</td><td>As many as you need</td></tr>
 <tr><td>Agents share goals and check each other</td><td>No, it takes two</td><td>No, it takes two</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Teams at the same time</td><td>One</td><td>One</td><td>Two</td><td>As many as you need</td></tr>
@@ -73,7 +77,7 @@
 <p>The tax of your country may be added to the price. The subscription renews by itself until you cancel it, which you can do in your account at any time. You keep the plan until the end of the time you have paid for. A payment can be returned within 14 days: see <a href="refund.html">refunds</a>.</p>
 </main>
 <footer>
-  <nav>
+  <nav aria-label="More pages">
     <a href="security.html">Security</a>
     <a href="support.html">Help</a>
     <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>

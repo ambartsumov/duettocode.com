@@ -21,6 +21,8 @@ code {font-family:var(--mono)}
 .small {font-size:14px}
 
 body > header {position:sticky; top:12px; z-index:5; display:flex; align-items:center; gap:4px; width:max-content; max-width:calc(100% - 24px); margin:12px auto 0; padding:6px; border-radius:99px; background:var(--ink); color:#fff}
+body > header,body > header .sections {transition:top var(--open) var(--out),translate var(--open) var(--out)}
+body > header.away:not(:has(:focus-visible)) {top:-80px}
 body > header a:not(.button) {min-height:44px; display:inline-flex; align-items:center; gap:10px; padding-inline:14px; border-radius:99px; text-decoration:none; transition:background var(--press)}
 body > header a:not(.button):hover,body > header nav a[aria-current=page] {background:#ffffff24}
 body > header > a:first-child {font-weight:700; font-size:18px; letter-spacing:-.02em; padding-inline:8px 16px}
@@ -38,6 +40,7 @@ body > header :focus-visible {outline-color:#fff; border-radius:99px}
 .command {display:flex; align-items:center; max-width:100%; padding:6px; border-radius:99px; background:var(--code); color:#fff}
 .command code {flex:1; min-width:0; padding:12px 12px 12px 22px; overflow-x:auto; white-space:nowrap; font-size:14px; line-height:1.6; scrollbar-width:none}
 .command .button {flex:none; min-height:48px; background:#fff; color:var(--ink)}
+.deal .command .button {padding-inline:20px}
 .switch {display:inline-flex; padding:5px; border-radius:99px; background:#170d1026}
 .switch button {min-height:44px; padding:4px 20px; border:0; border-radius:99px; background:none; font-weight:600; cursor:pointer; transition:background var(--press),color var(--press)}
 .switch [aria-pressed=true] {background:var(--ink); color:#fff}
@@ -223,6 +226,7 @@ input {flex:1; min-width:0; min-height:52px; padding:0 20px; border-radius:18px;
 .text h2 {font-size:clamp(1.2rem,2vw,1.55rem); margin-top:clamp(64px,7vw,96px)}
 .text h3 {font-size:1.1rem; margin:40px 0 0}
 .text p,.text ul {margin:20px 0 0}
+.text > p {max-width:68ch}
 .text ul {padding-left:1.2em; max-width:62ch}
 .text li + li {margin-top:12px}
 .text code {font-size:.9em; overflow-wrap:anywhere}
@@ -234,6 +238,16 @@ input {flex:1; min-width:0; min-height:52px; padding:0 20px; border-radius:18px;
 table {border-collapse:collapse; min-width:600px; width:100%; font-size:16px}
 th,td {padding:20px 28px; text-align:left; vertical-align:top}
 tr + tr > *,tbody tr:first-child > * {border-top:1px solid var(--line)}
+.rates {margin-top:40px}
+.rates .switch {margin-bottom:20px; background:var(--raised)}
+.rates section {margin-inline:-28px; display:grid; grid-template-columns:1fr 11.5em; gap:4px 24px; align-items:center; padding:24px 28px; border-top:1px solid var(--line)}
+.rates .main {border:0; border-radius:var(--r); background:var(--blue)}
+.rates .main + section {border:0}
+.rates h2 {margin:0}
+.rates strong {grid-row:2; font-size:clamp(2.6rem,6vw,3.8rem); line-height:1.1; font-weight:850; letter-spacing:-.04em}
+.rates strong small {display:inline-block; font-size:1rem; font-weight:500; letter-spacing:0}
+.rates p {grid-row:3; margin:4px 0 0}
+.rates .button {grid-area:1/2/4/3; margin:0}
 .plans {min-width:0}
 .plans th:not(:first-child),.plans td:not(:first-child) {width:18%}
 .plans tr > :nth-child(4) {background:var(--blue); font-weight:600}
@@ -377,6 +391,8 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
   .text:not(.account) .command {padding:10px; border-radius:var(--r)}
   .text:not(.account) .command code {padding:14px 14px 18px; white-space:pre-wrap; overflow-wrap:anywhere; flex-basis:100%}
   .text .command .button {width:100%}
+  .rates section {grid-template-columns:minmax(0,1fr); margin-inline:-20px; padding:24px 20px}
+  .rates .button {grid-area:auto; margin-top:16px}
   .text .plans tbody tr {display:grid; grid-template-columns:1fr 1fr}
   .text .plans td:first-child {grid-column:span 2; font-weight:bold}
   .text .plans td:not(:first-child) {width:auto}
@@ -391,9 +407,11 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
 
 @media(max-width:900px){
   :root {--r:24px}
+  html {scroll-padding-bottom:84px}
   body > header {width:calc(100% - 24px)}
   body > header .sections {position:fixed; z-index:5; left:50%; bottom:max(12px,env(safe-area-inset-bottom)); translate:-50% 0; padding:5px; border-radius:99px; background:var(--ink); font-size:14px}
   body > header .sections a:not(.button) {padding-inline:11px}
+  body > header.away:not(:has(:focus-visible)) .sections {translate:-50% calc(100% + 40px)}
   body > header .lang {margin-left:auto}
   footer {padding-bottom:136px}
   .home .pair {display:flow-root; background:linear-gradient(var(--coral) 268px,var(--blue) 268px); min-height:0}
@@ -475,8 +493,8 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 @media (max-width:359px) {
   body > header a:not(.button) {padding-inline:9px}
   body > header > a:first-child {padding-inline:6px 8px; gap:6px}
-  body > header {gap:0; font-size:14.5px}
-  body > header .button {padding-inline:12px; font-size:14.5px}
+  body > header {gap:0; font-size:15px}
+  body > header .button {padding-inline:12px; font-size:15px}
 }
 
 /* The conversation with support */
@@ -511,9 +529,13 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 @media(max-width:400px){
   body > header .sections {font-size:12.5px}
   body > header .sections a:not(.button) {padding-inline:8px}
+  .app > .switch button {padding-inline:9px; font-size:15px}
+  .toy.limit {padding-inline:18px}
+  .board {gap:10px}
+  .board span {padding-inline:9px; font-size:13px}
   body > header .lang {padding-inline:8px!important}
-  body > header {gap:0; font-size:14.5px}
-  body > header .button {padding-inline:12px; font-size:14.5px}
+  body > header {gap:0; font-size:15px}
+  body > header .button {padding-inline:12px; font-size:15px}
 }
 @media(max-width:600px){
   .cabinet section > .command {padding:10px; border-radius:var(--r)}
@@ -526,7 +548,7 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
   .account .table:has(th:nth-child(2):last-child) td {padding:16px; overflow-wrap:anywhere}
 }
 .records table {display:block; min-width:0}
-.records thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.records thead,.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 .records tbody {display:block}
 .records tr {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:16px 24px; padding:24px}
 .records tr + tr {border-top:1px solid var(--line)}
@@ -562,4 +584,5 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 [data-estimate] {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; margin-block:24px}
 [data-estimate] label {display:flex; flex-direction:column; justify-content:space-between; gap:8px; font-size:16px}
 [data-estimate] :is(input,select) {width:100%; min-height:48px; border:1px solid var(--dim); border-radius:12px; background:var(--bg); color:var(--ink); padding:8px 12px; font:inherit}
+[data-estimate] select {appearance:none; padding-right:40px; background:linear-gradient(45deg,#0000 50%,var(--ink) 50%) right 21px center/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--ink) 50%) right 15px center/6px 6px no-repeat,var(--bg)}
 [data-estimate] output {grid-column:1/-1; padding:16px; border-radius:12px; background:var(--paper); font-weight:600; font-variant-numeric:tabular-nums}

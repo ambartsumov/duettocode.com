@@ -91,7 +91,13 @@ function signIn(plans) {
     !plans.signIn.includes('email') ? null : form([field(t('Почта', 'Email'), { type: 'email', name: 'email', autocomplete: 'email', maxLength: 200 })], t('Получить код', 'Get a code'), async f => {
       const email = f.email.value.trim(), { id } = await ask('/v1/auth/email', { email, ru })
       const next = form([field(t('Код из письма', 'Code from the email'), { name: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 12 })], t('Войти', 'Sign in'), async g => {
-        await ask('/v1/auth/code', { id, code: g.code.value })
+        try { await ask('/v1/auth/code', { id, code: g.code.value }) } catch (e) {
+          if (e.message === 'code') {
+            g.code.value = ''; g.code.focus()
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) g.code.animate({ transform: ['none', 'translateX(-8px)', 'translateX(6px)', 'translateX(-3px)', 'none'] }, 400)
+          }
+          throw e
+        }
         await start()
       })
       const go = next.querySelector('button')
