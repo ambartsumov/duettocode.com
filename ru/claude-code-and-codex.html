@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Как запустить Claude Code и Codex вместе | Duetto</title>
-<meta name="description" content="Три способа работать с Claude Code и Codex в одном проекте: отдельные копии git, проверка вторым агентом или общая команда с задачами. С готовыми командами.">
+<meta name="description" content="Четыре способа работать с Claude Code и Codex в одном проекте: плагин OpenAI, отдельные копии git, проверка вторым агентом или общая команда. С готовыми командами.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Как запустить Claude Code и Codex вместе | Duetto">
-<meta property="og:description" content="Три способа работать с Claude Code и Codex в одном проекте: отдельные копии git, проверка вторым агентом или общая команда с задачами. С готовыми командами.">
+<meta property="og:description" content="Четыре способа работать с Claude Code и Codex в одном проекте: плагин OpenAI, отдельные копии git, проверка вторым агентом или общая команда. С готовыми командами.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/ru/claude-code-and-codex.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/claude-code-and-codex.html">
@@ -29,10 +29,17 @@
 </header>
 <main class="text">
 <h1>Как запустить Claude Code и Codex вместе</h1>
-<p>Claude Code и Codex могут работать над одним проектом. Вручную для этого нужны git и два терминала. Первые два способа обходятся командами самих агентов, для третьего нужен Duetto.</p>
+<p>Claude Code и Codex могут работать над одним проектом. Вручную для этого нужны git и два терминала. Первые три способа бесплатны, для них хватит самих агентов. Для четвёртого нужен Duetto.</p>
 <h2>Дайте обоим одни правила</h2>
 <p>Запишите правила проекта в <code>AGENTS.md</code>: как запускать тесты, что не трогать. Codex читает этот файл. Claude Code тоже читает его, если в проекте нет <code>CLAUDE.md</code>. Если есть, добавьте в него строку:</p>
 <div class="command"><code tabindex="0">@AGENTS.md</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<h2>Вызывать Codex из Claude Code</h2>
+<p>У OpenAI есть бесплатный <a href="https://github.com/openai/codex-plugin-cc">плагин Codex для Claude Code</a>. Нужны Node.js 18.18 или новее и аккаунт ChatGPT либо ключ OpenAI API. Введите команды в Claude Code по одной:</p>
+<div class="command"><code tabindex="0">/plugin marketplace add openai/codex-plugin-cc</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<div class="command"><code tabindex="0">/plugin install codex@openai-codex</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<div class="command"><code tabindex="0">/reload-plugins</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<div class="command"><code tabindex="0">/codex:setup</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<p>После этого <code>/codex:review</code> просит Codex проверить текущие изменения, а <code>/codex:rescue</code> отдаёт ему задачу. Главным остаётся Claude Code: Codex работает, когда его вызываете вы или Claude.</p>
 <h2>Разные задачи одновременно</h2>
 <p>Если оба правят одну папку, один может затереть изменения другого. Запустите Claude Code в отдельном git worktree, это вторая копия проекта на новой ветке:</p>
 <div class="command"><code tabindex="0">claude --worktree export</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
@@ -46,16 +53,27 @@
 <div class="command"><code tabindex="0">git diff HEAD | claude -p "Проверь эти изменения. Перечисли ошибки с файлом и строкой."</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
 <p>Замечания вы сами переносите тому, кто писал код, и повторяете, пока они не закончатся.</p>
 <h2>Общая команда</h2>
-<p>С Duetto переносить ничего не нужно. Вы пишете одну цель, агенты сами делят её на задачи. Файл, который правит один агент, закрыт для другого, а задача считается готовой только после проверки вторым.</p>
+<p>С Duetto переносить ничего не нужно. Вы пишете одну цель, агенты сами делят её на задачи. Файл, который правит один агент, закрыт для другого, а задача считается готовой только после проверки вторым: Codex проверяет работу Claude, а Claude проверяет работу Codex.</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
 <p>Потом запустите <code>team</code> в папке проекта, нажмите <code>Alt+3</code> и напишите цель. Для двух агентов нужен тариф Pro: $9.99 в месяц после 14 бесплатных дней. Они начнутся без карты, когда вы подключите аккаунт через <code>team account</code>.</p>
+<h2>Плагин или Duetto</h2>
+<div class="table" tabindex="0"><table class="compare">
+<thead><tr><th></th><th>Плагин Codex</th><th>Duetto</th></tr></thead>
+<tbody>
+<tr><td>Кто делит работу</td><td>Вы или Claude решаете, что отдать Codex</td><td>Агенты сами делят одну цель на задачи</td></tr>
+<tr><td>Кто проверяет</td><td>Codex: по команде или после каждого ответа Claude, если это включить</td><td>Каждый агент проверяет задачи другого</td></tr>
+<tr><td>Два агента, один файл</td><td>В описании плагина защиты нет</td><td>Файл, который правит один, закрыт для другого</td></tr>
+<tr><td>Где следить за работой</td><td>В окне Claude Code</td><td>В терминале, в приложении для компьютера или с телефона</td></tr>
+<tr><td>Цена</td><td>Бесплатно</td><td>Один агент бесплатно, для двух нужен Pro: $9.99 в месяц</td></tr>
+</tbody></table></div>
+<p>Если вам нужно, чтобы Codex иногда смотрел изменения Claude, берите плагин. Duetto нужен, когда хочется отдать работу целиком и вернуться к уже проверенной.</p>
 <h2>Какой способ выбрать</h2>
 <div class="table" tabindex="0"><table>
 <thead><tr><th>Ваша работа</th><th>Что подойдёт</th></tr></thead>
 <tbody>
 <tr><td>Небольшая правка, которую вы прочтёте сами</td><td>Один агент</td></tr>
 <tr><td>Две задачи, которые не пересекаются</td><td>Два терминала и worktree</td></tr>
-<tr><td>Второе мнение перед коммитом</td><td><code>codex exec review</code> или <code>claude -p</code></td></tr>
+<tr><td>Второе мнение перед коммитом</td><td>Плагин, <code>codex exec review</code> или <code>claude -p</code></td></tr>
 <tr><td>Цель из нескольких частей или работа без вас</td><td>Duetto</td></tr>
 </tbody></table></div>
 <h2>Сколько это стоит</h2>

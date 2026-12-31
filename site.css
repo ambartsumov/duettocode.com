@@ -394,6 +394,10 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
   .rates section {grid-template-columns:minmax(0,1fr); margin-inline:-20px; padding:24px 20px}
   .rates .button {grid-area:auto; margin-top:16px}
   .text .plans tbody tr {display:grid; grid-template-columns:1fr 1fr}
+  .text .compare tr {display:grid; grid-template-columns:1fr 1fr}
+  .text .compare td:first-child {grid-column:span 2; font-weight:bold; padding-bottom:0}
+  .text .compare td:not(:first-child) {border-top:0}
+  .text .compare th:first-child {display:none}
   .text .plans td:first-child {grid-column:span 2; font-weight:bold}
   .text .plans td:not(:first-child) {width:auto}
   .text .plans thead {display:none}
