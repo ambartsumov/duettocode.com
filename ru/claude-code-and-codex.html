@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<title>Как запустить Claude Code и Codex вместе | Duetto</title>
+<meta name="description" content="Три способа работать с Claude Code и Codex в одном проекте: отдельные копии git, проверка вторым агентом или общая команда с задачами. С готовыми командами.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b4a">
+<meta property="og:title" content="Как запустить Claude Code и Codex вместе | Duetto">
+<meta property="og:description" content="Три способа работать с Claude Code и Codex в одном проекте: отдельные копии git, проверка вторым агентом или общая команда с задачами. С готовыми командами.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/ru/claude-code-and-codex.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/claude-code-and-codex.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/claude-code-and-codex.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <a href="./"><img src="../icon.svg" alt="">Duetto</a>
+  <nav class="sections" aria-label="Разделы"><a href="features.html">Возможности</a><a href="pricing.html">Цены</a><a href="download.html">Скачать</a><a href="../account.html">Аккаунт</a></nav>
+  <a class="lang" href="../claude-code-and-codex.html" hreflang="en">English</a>
+  <a class="button" href="download.html" data-got="header">Установить</a>
+</header>
+<main class="text">
+<h1>Как запустить Claude Code и Codex вместе</h1>
+<p>Claude Code и Codex могут работать над одним проектом. Вручную для этого нужны git и два терминала. Первые два способа обходятся командами самих агентов, для третьего нужен Duetto.</p>
+<h2>Дайте обоим одни правила</h2>
+<p>Запишите правила проекта в <code>AGENTS.md</code>: как запускать тесты, что не трогать. Codex читает этот файл. Claude Code тоже читает его, если в проекте нет <code>CLAUDE.md</code>. Если есть, добавьте в него строку:</p>
+<div class="command"><code tabindex="0">@AGENTS.md</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<h2>Разные задачи одновременно</h2>
+<p>Если оба правят одну папку, один может затереть изменения другого. Запустите Claude Code в отдельном git worktree, это вторая копия проекта на новой ветке:</p>
+<div class="command"><code tabindex="0">claude --worktree export</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<p>Во втором терминале запустите <code>codex</code> в основной папке и дайте ему другую задачу. Когда Claude сделает коммит, влейте его работу из основной папки:</p>
+<div class="command"><code tabindex="0">git merge worktree-export</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<p>Файлов, которые git не хранит, в новой копии не будет: например, <code>.env</code> и установленных пакетов. Добавьте их, прежде чем запускать там тесты.</p>
+<h2>Один пишет, другой проверяет</h2>
+<p>Когда Claude Code закончил, а коммита ещё нет, попросите Codex проверить изменения:</p>
+<div class="command"><code tabindex="0">codex exec review --uncommitted</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<p>И наоборот: отправьте Claude то, что изменил Codex. Новые файлы попадут в <code>git diff</code> только после <code>git add</code>:</p>
+<div class="command"><code tabindex="0">git diff HEAD | claude -p "Проверь эти изменения. Перечисли ошибки с файлом и строкой."</code><button class="button" type="button" data-done="Скопировано">Скопировать</button></div>
+<p>Замечания вы сами переносите тому, кто писал код, и повторяете, пока они не закончатся.</p>
+<h2>Общая команда</h2>
+<p>С Duetto переносить ничего не нужно. Вы пишете одну цель, агенты сами делят её на задачи. Файл, который правит один агент, закрыт для другого, а задача считается готовой только после проверки вторым.</p>
+<div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
+<p>Потом запустите <code>team</code> в папке проекта, нажмите <code>Alt+3</code> и напишите цель. Для двух агентов нужен тариф Pro: $9.99 в месяц после 14 бесплатных дней. Они начнутся без карты, когда вы подключите аккаунт через <code>team account</code>.</p>
+<h2>Какой способ выбрать</h2>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Ваша работа</th><th>Что подойдёт</th></tr></thead>
+<tbody>
+<tr><td>Небольшая правка, которую вы прочтёте сами</td><td>Один агент</td></tr>
+<tr><td>Две задачи, которые не пересекаются</td><td>Два терминала и worktree</td></tr>
+<tr><td>Второе мнение перед коммитом</td><td><code>codex exec review</code> или <code>claude -p</code></td></tr>
+<tr><td>Цель из нескольких частей или работа без вас</td><td>Duetto</td></tr>
+</tbody></table></div>
+<h2>Сколько это стоит</h2>
+<p>Оба агента оплачиваются отдельно, по подписке или по ключу API, и вдвоём они расходуют больше, чем один. Duetto работает через Claude Code и Codex, в которые вы уже вошли на своём компьютере. Их подписки в него не входят.</p>
+<p>Подробнее о командах (на английском): <a href="https://code.claude.com/docs/en/worktrees">worktree в Claude Code</a>, <a href="https://code.claude.com/docs/en/memory">AGENTS.md в Claude Code</a>, <a href="https://github.com/openai/codex">Codex на GitHub</a>.</p>
+</main>
+<footer>
+  <nav aria-label="Другие страницы">
+    <a href="security.html">Безопасность</a>
+    <a href="support.html">Помощь</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/README.ru.md">Инструкция</a>
+    <a href="changelog.html">Что нового</a>
+    <a href="partners.html">Приглашения и партнёрам</a>
+    <a href="../terms.html">Условия (на английском)</a>
+    <a href="../privacy.html">Приватность (на английском)</a>
+    <a href="../refund.html">Возврат денег (на английском)</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto создан независимо: Anthropic и OpenAI его не делают, не одобряют и не поддерживают. Claude и Claude Code принадлежат Anthropic, Codex и ChatGPT принадлежат OpenAI.</p>
+  <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали. Cookie она не использует и сетевые адреса не хранит.</p>
+</footer>
+<button class="ask" type="button" data-ask>Задать вопрос</button>
+</body>
+</html>
