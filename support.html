@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Help | Duetto</title>
-<meta name="description" content="Answers about accounts, limits, the phone, payments and cancelling. And where to write when they do not help.">
+<meta name="description" content="Answers about limits, the phone, dictation, undoing a task, payments and cancelling. And where to write when they do not help.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
 <meta property="og:title" content="Help | Duetto">
-<meta property="og:description" content="Answers about accounts, limits, the phone, payments and cancelling. And where to write when they do not help.">
+<meta property="og:description" content="Answers about limits, the phone, dictation, undoing a task, payments and cancelling. And where to write when they do not help.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/support.html">
 <link rel="alternate" hreflang="en" href="https://duettocode.com/support.html">
@@ -43,6 +43,24 @@
 <p>Duetto goes on as Free, with one agent. We have no card of yours, so nothing can be charged.</p>
 <h2>How do I cancel?</h2>
 <p>Open your <a href="account.html">account</a> and choose the payments page. Your plan stays until the end of the time you have paid for.</p>
+<h2>How do I connect my phone?</h2>
+<p>Run <code>team phone</code> on the computer and point the phone's camera at the code. The code works once and for ten minutes, run the command again for a new one. On the phone, <b>More</b> → <b>Notifications</b> turns on questions and finished goals.</p>
+<h2>How do I dictate?</h2>
+<p>In the phone app open <b>More</b> → <b>Speech recognition</b> and download a language, about 33 MB. In the terminal run <code>team voice en</code>, then press <code>Alt+V</code> to start and again to finish. Your device recognises the speech itself, without a network. If the phone has no language, your computer does it when it has one. Otherwise the phone's own recognition is used, and the sound may go to the maker of its keyboard or browser.</p>
+<h2>Can the team work while I am away?</h2>
+<p>Yes, the computer only has to be on and awake. <code>team away 3h --tasks 5</code> pauses the team after three hours or five finished tasks, whichever comes first. <code>team pause</code> pauses it now, <code>team resume</code> lets it go on. A paused agent finishes the answer it has begun.</p>
+<h2>How do I take back what a task changed?</h2>
+<p>In a git project <code>team undo</code> lists the tasks you can go back from. <code>team undo 3</code> shows what would change, and <code>team undo 3 --yes</code> puts the files back as they were before task 3. Later changes to the project go back too. What is there now is saved first.</p>
+<h2>How do I hand work from one agent to another?</h2>
+<p>In the app tap the three dots under an agent's answer and choose <b>Hand off</b>. Tick what goes along and press <b>Add to draft</b>: the text lands in the message field of the other agent, and you read and send it. This needs a team of two, so Pro or Max.</p>
+<h2>My message has not reached the agent</h2>
+<p>The agent is busy, and the message waits above the message field. There you can edit it, cancel it or send it now.</p>
+<h2>Can I add an agent that is not Claude or Codex?</h2>
+<p>Yes, with Pro or Max. <code>team agents add opencode</code> adds OpenCode, and any program that speaks ACP is added by its own command in quotes, for example <code>team agents add "opencode acp"</code>. See <a href="https://github.com/ambartsumov/duetto/blob/main/docs/acp.md">how ACP agents work</a>.</p>
+<h2>How do I update?</h2>
+<p>Finish the work, run <code>team stop</code>, then <code>team update</code>. From the phone it is <b>More</b> → <b>Versions and updates</b>: the teams stop for the installation and start again. Claude Code and Codex go on with their conversations, an ACP agent may begin a new one. <code>team news</code> shows what is new.</p>
+<h2>How do I ask for a refund?</h2>
+<p>In your <a href="account.html#plan">account</a> press “Ask for a refund” next to the payment. The terms are on the <a href="refund.html">refunds</a> page.</p>
 <h2>An agent is stuck</h2>
 <p>Press <code>Alt+R</code> twice, or run <code>team fix</code>. Its conversation goes on.</p>
 <h2>The phone says the computer is offline</h2>
