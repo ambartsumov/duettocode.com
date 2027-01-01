@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
-<title>Установить Duetto для Claude Code и Codex | Duetto</title>
+<title>Установить Duetto | Duetto</title>
 <meta name="description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
-<meta property="og:title" content="Установить Duetto для Claude Code и Codex | Duetto">
+<meta property="og:title" content="Установить Duetto | Duetto">
 <meta property="og:description" content="Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/ru/download.html">
@@ -28,11 +28,12 @@
   <a class="button" href="download.html" data-got="header">Установить</a>
 </header>
 <main class="text">
-<h1>Установить Duetto для Claude Code и Codex</h1>
+<h1>Установить Duetto</h1>
 <h2>1. Установите</h2>
 <p>Откройте терминал и вставьте:</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
-<p>Команда добавит то, чего не хватает: tmux, git, Claude Code, Codex и Duetto. Потом откроется браузер, чтобы вы вошли в Claude и ChatGPT.</p>
+<p>Установщик добавит Duetto, а при необходимости и tmux с git. Выберите OpenCode, чтобы начать с бесплатной модели без регистрации. Можно выбрать Claude Code, Codex, обоих или свою программу.</p>
+<p>Некоторые поставщики могут использовать отправленный код для улучшения бесплатных моделей. Если код закрытый, <a href="https://opencode.ai/docs/console/models/">проверьте условия поставщика</a> или выберите локальную модель.</p>
 <div class="table" tabindex="0"><table>
 <thead><tr><th>Система</th><th>Где работает</th></tr></thead>
 <tbody>
@@ -43,7 +44,8 @@
 <h2>Что мы проверили</h2>
 <div class="table" tabindex="0"><table>
 <thead><tr><th>Duetto</th><th>Система</th><th>Проверка</th></tr></thead>
-<tbody><tr><td>CLI 0.9.3 (исходники)</td><td>Ubuntu 26.04.1 LTS</td><td>734 автоматических теста, 25 запусков и остановок команды, полный диск, обрыв агентов посреди записи</td></tr>
+<tbody><tr><td>CLI 0.9.4 (исходники)</td><td>Ubuntu 26.04.1 LTS</td><td>765 автоматических тестов на исходниках и 749 на собранном пакете, цель, которую OpenCode выполнил один на бесплатной модели</td></tr>
+<tr><td>CLI 0.9.3 (исходники)</td><td>Ubuntu 26.04.1 LTS</td><td>734 автоматических теста, 25 запусков и остановок команды, полный диск, обрыв агентов посреди записи</td></tr>
 <tr><td>CLI 0.9.2 (исходники)</td><td>Ubuntu 26.04.1 LTS</td><td>Поиск программ в PATH, пауза по числу задач, возврат файлов в тестовом репозитории Git</td></tr></tbody>
 </table></div>
 <h2>2. Запустите команду в своём проекте</h2>

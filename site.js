@@ -116,16 +116,26 @@ const pick = (group, act) => {
   b.forEach((x, i) => x.addEventListener('click', () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); act(i) }))
 }
 
-const device = $('.device')
-if (device) {
-  const frame = $('iframe', device), glass = $('.glass', device)
+// The app itself in a frame, with an example project. It loads when the reader is near, and a new screen gets a new frame:
+// another address in the same one would leave a step in the browser's history.
+for (const app of all('.app')) {
+  const device = $('.device', app), glass = $('.glass', device), words = all('.aside', app), office = app.classList.contains('office'), roomy = matchMedia('(min-width:901px)')
+  let frame = $('iframe', device), near = false
   const fit = () => { frame.style.scale = glass.clientWidth / (device.classList.contains('wide') ? 1180 : 390) }
+  const open = src => {
+    const next = frame.cloneNode()
+    next.addEventListener('load', () => device.classList.add('ready'))
+    next.src = src; device.classList.remove('ready'); frame.replaceWith(next); frame = next; fit()
+  }
   new ResizeObserver(fit).observe(glass)
-  frame.addEventListener('load', () => frame.src && device.classList.add('ready'))
-  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { frame.src = frame.dataset.src; o.disconnect() } }, { rootMargin: '600px' }).observe(device)
-  const words = all('.app .aside')
-  pick($('.app .switch'), i => {
-    device.classList.toggle('wide', i < 2); device.classList.toggle('cli', !i)
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { near = true; open(frame.dataset.src); o.disconnect() } }, { rootMargin: '600px' }).observe(device)
+  const wide = () => { device.classList.toggle('wide', roomy.matches); fit() }
+  if (office) { wide(); roomy.addEventListener('change', wide) }
+  pick($('.switch', app), i => {
+    if (office) {
+      device.classList.toggle('home-view', i > 0); frame.dataset.src = frame.dataset.src.replace(/office=\w+/, 'office=' + (i ? 'house' : 'work'))
+      if (near) open(frame.dataset.src)
+    } else { device.classList.toggle('wide', i < 2); device.classList.toggle('cli', !i) }
     words.forEach((w, n) => w.classList.toggle('on', n === i)); fit()
   })
 }

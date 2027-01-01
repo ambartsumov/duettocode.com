@@ -33,12 +33,13 @@
 <p><button class="button" type="button" data-ask>Ask a question</button></p>
 <div class="help-search" hidden><label>Search questions and answers<input type="search" autocomplete="off"></label><div role="status" data-empty="No matches. Ask the assistant or contact us."></div></div>
 <section class="answers">
-<h2>Do I need both Claude and ChatGPT?</h2>
-<p>For a team of two companies, yes. Duetto also works with one agent, and other agents such as OpenCode can join.</p>
+<h2>Do I need Claude or ChatGPT?</h2>
+<p>No. Choose OpenCode during installation to use a free model without an account. You can also connect an agent that supports ACP.</p>
+<p>Some providers may use code sent to free models to improve them. For private code, <a href="https://opencode.ai/docs/console/models/">check the provider’s terms</a> or use a local model.</p>
 <h2>Does Duetto use up my limits faster?</h2>
 <p>Yes, several agents spend more than one, and a review costs tokens too. <code>team tokens</code> shows where they go. When one account reaches its limit, the other agent takes over the open tasks.</p>
 <h2>Do the makers of the agents allow this?</h2>
-<p>Duetto starts the original Claude Code and Codex on your computer, and you sign in to them yourself. It never sees or keeps your passwords. Your accounts stay under the terms of Anthropic and OpenAI.</p>
+<p>You sign in directly with each provider that requires an account. Its terms apply. Duetto does not store your passwords.</p>
 <h2>What happens after the trial?</h2>
 <p>Duetto goes on as Free, with one agent. We have no card of yours, so nothing can be charged.</p>
 <h2>How do I cancel?</h2>
@@ -51,12 +52,20 @@
 <p>Yes, the computer only has to be on and awake. <code>team away 3h --tasks 5</code> pauses the team after three hours or five finished tasks, whichever comes first. <code>team pause</code> pauses it now, <code>team resume</code> lets it go on. A paused agent finishes the answer it has begun.</p>
 <h2>How do I take back what a task changed?</h2>
 <p>In a git project <code>team undo</code> lists the tasks you can go back from. <code>team undo 3</code> shows what would change, and <code>team undo 3 --yes</code> puts the files back as they were before task 3. Later changes to the project go back too. What is there now is saved first.</p>
+<h2>How do I make departments of my teams?</h2>
+<p>Tap the team name at the top of the app or open <b>More</b> → <b>Departments</b>, press <b>Add a department</b> and choose a team on this computer. In the chat select whom to write to and send an order. The button with the house shows the same departments as a picture. <a href="features.html#departments">More about departments</a></p>
+<h2>A department has not started its order</h2>
+<p>Its team is not running or is still busy with another goal. The order waits in the queue. Start the team, or cancel the order with the cross while it waits. Your plan sets how many teams run at the same time: one on Free and Solo, two on Pro, any number on Max.</p>
+<h2>How do I change the model of an agent?</h2>
+<p>Open the conversation with the agent and tap the model by the message field. Claude, Codex and agents over ACP that offer a choice can be changed there, also how much they think. It counts for this session, your default stays.</p>
+<h2>How do I put a widget on the screen?</h2>
+<p>In the app open <b>More</b> → <b>Widgets</b> and tap a card. On Android it goes to the home screen, in the app for the computer to the desktop. On an iPhone there are no widgets yet.</p>
 <h2>How do I hand work from one agent to another?</h2>
 <p>In the app tap the three dots under an agent's answer and choose <b>Hand off</b>. Tick what goes along and press <b>Add to draft</b>: the text lands in the message field of the other agent, and you read and send it. This needs a team of two, so Pro or Max.</p>
 <h2>My message has not reached the agent</h2>
 <p>The agent is busy, and the message waits above the message field. There you can edit it, cancel it or send it now.</p>
 <h2>Can I add an agent that is not Claude or Codex?</h2>
-<p>Yes, with Pro or Max. <code>team agents add opencode</code> adds OpenCode, and any program that speaks ACP is added by its own command in quotes, for example <code>team agents add "opencode acp"</code>. See <a href="https://github.com/ambartsumov/duetto/blob/main/docs/acp.md">how ACP agents work</a>.</p>
+<p>Yes. Free supports one agent of your choice. To run several together, use Pro or Max. <code>team agents add opencode</code> adds OpenCode, and any program that speaks ACP is added by its own command in quotes, for example <code>team agents add "opencode acp"</code>. See <a href="https://github.com/ambartsumov/duetto/blob/main/docs/acp.md">how ACP agents work</a>.</p>
 <h2>How do I update?</h2>
 <p>Finish the work, run <code>team stop</code>, then <code>team update</code>. From the phone it is <b>More</b> → <b>Versions and updates</b>: the teams stop for the installation and start again. Claude Code and Codex go on with their conversations, an ACP agent may begin a new one. <code>team news</code> shows what is new.</p>
 <h2>How do I ask for a refund?</h2>

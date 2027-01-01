@@ -29,6 +29,31 @@
 </header>
 <main class="text">
 <h1>What&#x27;s new</h1>
+<h2>0.9.5 (2027-01-01)</h2>
+<ul>
+<li>In Departments, assign work to one team, several or all of them and get the results in chat. Questions waiting for you appear at the top of the list. Write a department charter or approve an agent’s draft. The house button opens a separate full-screen view that loads only when you open it.</li>
+<li>A question of an agent comes up over any screen of the app, with answers to tap and room for your own. While you write it stays one line, and you can put it away for later. In Telegram the answers are buttons.</li>
+<li>Android: widgets for the home screen. A team and how far it is, the limits of the agents, or a card of your own: say what it should show, and an agent makes it and keeps it up to date. Solid, glass or clear: choose the look for all cards, or for one in its own menu. A question that waits for you colours the whole card. The phone draws a card only when its content changes, nothing runs in between.</li>
+<li>Computer: the same cards on the desktop. Click a card under <b>More</b> → <b>Widgets</b>, drag it anywhere; it stays there after a restart. In Linux under Wayland the app starts anew once and then runs through XWayland while there are cards.</li>
+<li>A command such as <code>/usage</code> stays in the chat, with what the program answered under it. Compacting shows while it goes on and says how much of the conversation is left. A choice such as <code>/model</code> comes up as buttons.</li>
+<li>The model of an agent and how much it thinks are changed from the chat: Claude, Codex and agents over ACP that offer a choice. It works while Claude answers, and only for this session: your default for new ones stays.</li>
+<li>The screen of an agent scrolls: with a finger, the wheel or the two buttons, also without a connection. Programs that take the whole screen get the wheel and the taps. A line you send is there at once, reaches the computer once and in order, also over a break.</li>
+<li>While an agent thinks, the app has something better to say than &quot;Thinking&quot;.</li>
+<li>Dictation: what you have said is written down to the end, also when you tap the check mark early or leave the screen.</li>
+<li>A sign-in to your account belongs to the computer it was made on. Copied to another one it gives nothing there, and a sign-in that two computers use is ended. <code>team account</code> connects a computer again and says why it was needed.</li>
+<li>The larger the plan, the more computers it connects: Free one, Solo three, Pro five, Max ten. Phones are not counted.</li>
+<li>The same computer connected again does not take a second place in the account.</li>
+<li>When an agent hits its limit, the reviews that waited for it go to another free agent. Removing the next-to-last agent of a team no longer fails.</li>
+</ul>
+<h2>0.9.4 (2026-12-31)</h2>
+<ul>
+<li>Connect the agent you already use. <b>Add an agent</b> in the app shows a list with search: OpenCode, Claude Code, Codex and the agents of the ACP registry. Choose one, agree to its installation, done. In the terminal it is <code>team agents add</code> with the name of the agent, or with the command of your own program.</li>
+<li>A Claude or ChatGPT subscription is not required. The installer asks which agent to install; OpenCode has free models that need no account. Some free models may use what you send to improve themselves, so check their terms before you give them private code.</li>
+<li>Any agent can lead a team, also alone: a team with only OpenCode takes a goal, does it and closes it.</li>
+<li>An agent over ACP that needs an account shows how to sign in and goes on afterwards. Its pane also shows what it is doing.</li>
+<li>A file an agent names shortly opens from the phone also when it lies outside the team&#x27;s folder: it is the one the agent worked with before it wrote to you.</li>
+<li>The program that checks your plan has to be the one from the same release. If it is missing or changed, Duetto says so and how to repair it.</li>
+</ul>
 <h2>0.9.3 (2026-12-31)</h2>
 <ul>
 <li>The light theme is white. Buttons, text sizes and corners follow one scale in the app, on the site and in Android.</li>
@@ -149,36 +174,6 @@
 <ul>
 <li><code>sudo</code> and dangerous commands confirmed on the phone no longer fall back to the password when a notification to a browser gets through before your answer. To get the fix into the system copy, run <code>team phone approve</code> once after the update.</li>
 <li>With <code>plan_approval = &quot;user&quot;</code> the agents really wait for your yes: before, they could take their tasks at once. The lead tells you the plan, and nobody starts a task until <code>Ctrl+A</code> or <code>/approve</code>.</li>
-</ul>
-<h2>0.8.3 (2026-12-24)</h2>
-<ul>
-<li>Duetto on the computer is updated from the phone: More, &quot;Duetto update&quot;. Everything is downloaded while the teams work, then they stop for about a minute and go on with the same conversations. The computer finishes by itself if the phone goes away.</li>
-<li>Your computer can recognise your speech: in the app under More, &quot;Speech recognition on the computer&quot;. You can mix languages in one sentence, and the sound goes only to your computer. The model is downloaded once.</li>
-<li>A project&#x27;s own <code>.team/config.toml</code> that names programs to run no longer starts them silently. <code>team</code> shows the programs and asks once, and asks again when they change. A file that came with a git repository still cannot name programs at all.</li>
-<li>A mistake in a settings file is explained in plain words. A team that is running keeps its last good settings, and you can still open it.</li>
-<li>With confirmation on the phone <code>sudo</code> asks every time: it no longer remembers the last answer for some minutes.</li>
-<li>An agent that asks something while it starts (trust this folder, update, sign in) is shown as &quot;waiting for your answer&quot; on the screen, on the phone, in Telegram and in <code>team status</code>. An agent that is still starting is no longer shown as closed, and one that ended while starting is no longer shown as starting.</li>
-<li>Installs on Macs with an Intel processor again: a library that comes with Duetto no longer has builds for them.</li>
-<li>A key pressed at the very moment the screen opens is no longer lost.</li>
-<li>New guides: <a href="https://github.com/ambartsumov/duetto/blob/main/docs/phone.md">the phone</a>, <a href="https://github.com/ambartsumov/duetto/blob/main/docs/settings.md">settings, rules and mods</a>, <a href="https://github.com/ambartsumov/duetto/blob/main/docs/limits.md">known limits</a>.</li>
-</ul>
-<h2>0.8.1 (2026-12-23)</h2>
-<ul>
-<li>Agents no longer run every command without a check. The first start asks once: ordinary work by itself and risky commands checked (recommended), commands wait for you, or everything at once as before. <b>If you update from 0.8.0 and want the old way, choose 3 or run <code>team settings access full</code>.</b> OpenCode and other agents follow their own settings.</li>
-<li>Your teams on the phone, from anywhere: <code>team phone</code> shows a code, the phone&#x27;s camera opens the app. Chats with every agent, goals and commands, a terminal in any folder of the computer (passwords, Ctrl+C and the rest of the keys), files both ways, several computers, notifications when an agent asks or a goal is done. iPhone and Android, no app store, no server to rent. See the README.</li>
-<li>Goals on a schedule: the computer gives a team its goal every day or on some days, also when the team is closed.</li>
-<li>What has changed in a project is on the phone, file by file. Answers can be read aloud.</li>
-<li><code>sudo</code> and dangerous commands of agents can wait for your finger or face on the phone (Linux). You choose which ones.</li>
-<li>One Telegram bot for all teams, connected in the app: goals, answers to agents, their choices as buttons, photos and files.</li>
-<li>An agent stopped with Esc is free at once. With a status line that shows the time it stayed &quot;busy&quot; and was never woken.</li>
-<li>The installer tries again when the connection breaks off while it fetches Claude Code or Codex.</li>
-<li><code>team tokens</code> shows where the usage limit of Claude Code goes and at what length compacting a conversation pays off, calculated from your own sessions. <code>team tokens set</code> turns that on for all of Claude Code, <code>team tokens undo</code> takes it back.</li>
-<li>An agent whose conversation has become long no longer compacts it between two tasks. It writes a note with your rules, its decisions and what comes next, and goes on in a new conversation with it. This works for Codex too. Inside a task Claude compacts only at 250,000 tokens.</li>
-<li>Settings and mods: <code>team settings</code> changes how all teams or one of them work, <code>team mods</code> adds your own buttons, rules and commands that run on an event. Both are on the phone too.</li>
-<li>Updates are signed: <code>team</code> installs only what carries the signature of the release. When a new version does not start, the previous one comes back by itself. <code>team --update 0.8.1</code> installs that version and stays on it, <code>team settings updates</code> is <code>auto</code>, <code>beta</code> or <code>off</code>.</li>
-<li>An agent whose teammates are all closed can finish its task with evidence; the task then says that nobody reviewed it.</li>
-<li>Messages an agent did not read before it was removed go to the lead instead of getting lost.</li>
-<li><a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.md">PRIVACY.md</a> lists every connection Duetto makes. It sends no telemetry.</li>
 </ul>
 </main>
 <footer>

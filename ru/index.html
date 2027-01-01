@@ -34,10 +34,10 @@
   <h1 aria-label="Claude Code пишет, Codex проверяет, потом наоборот"><span class="one"><b>Claude</b><i><em>пишет</em><em>проверяет</em></i></span><span class="two"><b>Codex</b><i><em>проверяет</em><em>пишет</em></i></span></h1>
   <div class="stage" aria-hidden="true"><div><i data-a="-8 28 -14"></i></div><div><i data-b="6 -30 12"></i></div></div>
   <div class="deal">
-    <p>Duetto собирает их в одну команду. Вы даёте цель, они делят работу и проверяют друг друга.</p>
+    <p>В Duetto Claude Code, Codex, OpenCode и другие агенты с ACP делят работу и проверяют друг друга.</p>
     <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
     <small>macOS, Linux и Windows через WSL2.</small>
-    <small><a href="pricing.html">Free для одного агента · Pro на 14 дней без карты</a></small>
+    <small><a href="pricing.html">1 агент за $0 · Pro на 14 дней без карты</a></small>
     <div class="reply-demo" hidden>
       <small>Демо · Ваш ответ</small>
       <p id="export-question">Claude нашёл дубли в выгрузке. Что оставить для каждого клиента?</p>
@@ -71,6 +71,16 @@
   <div class="aside"><p>То же самое в отдельном окне. С ноутбука видно команду, которая работает на домашнем ПК. Приложение настоящее, проект для примера. Нажимайте.</p><div class="buttons"><a class="button" href="download.html#computer">Скачать для компьютера</a></div></div>
   <div class="aside on"><p>Агент спросил, вы ответили на ходу, работа пошла дальше. Код остаётся на вашем компьютере. Приложение настоящее, проект для примера. Нажимайте.</p><div class="buttons"><a class="button" href="https://ambartsumov.github.io/duetto/" data-got="iphone">Открыть приложение</a><a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">Скачать для Android</a></div></div>
 </section>
+<section class="app office">
+  <h2>Несколько команд, один чат</h2>
+  <div class="switch" role="group"><button type="button" aria-pressed="true">Рабочий экран</button><button type="button" aria-pressed="false">Дом</button></div>
+  <div class="device">
+    <i data-a="12 -30 22"></i><i data-b="-10 32 -20"></i>
+    <div class="glass"><picture class="work"><source media="(min-width:901px)" srcset="../img/work-wide-ru.webp"><img src="../img/work-ru.webp" loading="lazy" alt=""></picture><picture class="rooms"><source media="(min-width:901px)" srcset="../img/house-wide-ru.webp"><img src="../img/house-ru.webp" loading="lazy" alt=""></picture><iframe title="Отделы в приложении Duetto с примером" data-src="https://ambartsumov.github.io/duetto/?demo&amp;office=work"></iframe></div>
+  </div>
+  <div class="aside on"><p>У каждого отдела своя команда и своя папка. Поручение уходит одному отделу, нескольким или всем, а результат возвращается в чат. Отделы сами просят друг друга о помощи. Вопросы к вам стоят вверху списка. Попробуйте сами: приложение настоящее, отделы для примера.</p><div class="buttons"><a class="button" href="features.html#departments">Как устроены отделы</a></div></div>
+  <div class="aside"><p>Те же отделы в доме, где каждая комната показывает настоящую работу. Кто занят, сидит за экраном, кто закончил, отдыхает. Поверните дом, приблизьте комнату и нажмите на экран агента, чтобы открыть с ним разговор.</p><div class="buttons"><a class="button" href="features.html#departments">Как устроены отделы</a></div></div>
+</section>
 <section class="toys">
   <h2>Попробуйте сломать</h2>
   <div class="beside" aria-hidden="true"><i data-a="0 20 38"></i><i data-b="10 -20 -30"></i></div>
@@ -97,22 +107,24 @@
 </section>
 <section class="price">
   <h2>Один бесплатно. Вдвоём по подписке.</h2>
-  <div class="half"><i data-a="-6 24 -10"></i><h3>Один агент</h3><strong>$0</strong><p>Любой из двух, доска задач, память проекта и ответы с телефона.</p></div>
+  <div class="half"><i data-a="-6 24 -10"></i><h3>Один агент</h3><strong>$0</strong><p>Агент на ваш выбор, доска задач, память проекта и ответы с телефона.</p></div>
   <div class="half"><i data-b="6 -24 10"></i><h3>И второй</h3><strong><span data-month="$9.99" data-year="$99">$9.99</span> <small data-month="в месяц" data-year="в год">в месяц</small></strong>
     <div class="switch" role="group"><button type="button" aria-pressed="true">Месяц</button><button type="button" aria-pressed="false">Год</button></div><p>Делят цель, проверяют друг друга, подменяют при лимите. Полное управление с телефона.</p></div>
   <div class="other"><h3>Solo</h3><strong><span data-month="$4.99" data-year="$49">$4.99</span> <small data-month="в месяц" data-year="в год">в месяц</small></strong><p>Один агент, но управляете им с телефона, как с компьютера. Цели по расписанию и сводка каждое утро.</p></div>
   <div class="other"><h3>Max</h3><strong><span data-month="$19.99" data-year="$199">$19.99</span> <small data-month="в месяц" data-year="в год">в месяц</small></strong><p>Команды сразу во всех проектах, до 10 компьютеров, общий отчёт и память. Помощь лично.</p></div>
-  <p class="terms">Подписки Claude и ChatGPT оплачиваются отдельно. <a href="pricing.html">Сравнить подробно</a></p>
+  <p class="terms">Платные модели оплачиваются отдельно. <a href="pricing.html">Сравнить подробно</a></p>
 </section>
 <section class="faq">
   <h2>Вопросы</h2>
   <div class="beside" aria-hidden="true"><i data-a="0 -20 -30"></i><i data-b="0 20 60"></i></div>
   <div>
-    <details><summary>Нужны и Claude, и ChatGPT?</summary><p>Для команды да: Claude Code нужен аккаунт Claude, а Codex нужен ChatGPT. С одним из них Duetto работает с одним агентом.</p></details>
-    <details><summary>Куда уходит мой код?</summary><p>В Anthropic и OpenAI под вашими аккаунтами, как и без Duetto. Наш сервер знает почту, имена компьютеров и подписку, но не код. <a href="security.html">Подробнее о безопасности</a></p></details>
+    <details><summary>Нужны ли подписки Claude или ChatGPT?</summary><p>Нет. Можно использовать OpenCode без регистрации или подключить другого агента через ACP.</p></details>
+    <details><summary>Я уже плачу за Claude и ChatGPT. Зачем ещё Duetto?</summary><p>Подписки оплачивают модели. А Duetto заставляет агентов работать вместе: они делят одну цель, проверяют друг друга и подхватывают работу, когда у одного кончился лимит. В нашей собственной работе второй агент вернул на доработку 38 задач из 93. <a href="is-duetto-worth-it.html">Стоит ли он того для вас?</a></p></details>
+    <details><summary>Куда уходит мой код?</summary><p>Когда агенты используют облачные модели, они отправляют код поставщикам этих моделей, как и без Duetto. Некоторые поставщики могут использовать отправленный код для улучшения бесплатных моделей. Если код закрытый, <a href="https://opencode.ai/docs/console/models/">проверьте условия поставщика</a> или выберите локальную модель. Наш сервер знает почту, имена компьютеров и подписку, но не код. <a href="security.html">Подробнее о безопасности</a></p></details>
     <details><summary>А если не понравится?</summary><p>Отменить можно в любой момент в аккаунте, а платёж вернуть в течение 14 дней. Подробнее: <a href="../refund.html">возврат денег</a>.</p></details>
     <details><summary>Что будет с проектами без Pro?</summary><p>Они останутся на компьютере вместе с задачами, памятью и настройками. Duetto откроется с одним агентом. Подпишитесь снова, и всё вернётся как было.</p></details>
-    <details><summary>Сколько компьютеров можно подключить?</summary><p>До 3 на один аккаунт, а своих телефонов сколько угодно. Аккаунт рассчитан на одного человека.</p></details>
+    <details><summary>Зачем нужны отделы?</summary><p>Чтобы вести несколько проектов или частей одного большого. Каждый отдел это отдельная команда, а поручения и результаты собраны в одном чате. На Pro одновременно работают две команды, на Max сколько нужно. <a href="features.html#departments">Как устроены отделы</a></p></details>
+    <details><summary>Сколько компьютеров можно подключить?</summary><p>На Free один, на Solo до 3, на Pro до 5, на Max до 10, а своих телефонов сколько угодно. Аккаунт рассчитан на одного человека, и вход действует только на том компьютере, где его сделали.</p></details>
   </div>
 </section>
 <section class="end">

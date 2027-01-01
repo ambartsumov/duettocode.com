@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
-<title>Install Duetto for Claude Code and Codex | Duetto</title>
+<title>Install Duetto | Duetto</title>
 <meta name="description" content="Install Duetto on macOS, Linux or Windows through WSL2 with one command, then give your first goal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ff6b4a">
-<meta property="og:title" content="Install Duetto for Claude Code and Codex | Duetto">
+<meta property="og:title" content="Install Duetto | Duetto">
 <meta property="og:description" content="Install Duetto on macOS, Linux or Windows through WSL2 with one command, then give your first goal.">
 <meta property="og:image" content="https://duettocode.com/icon-512.png">
 <link rel="canonical" href="https://duettocode.com/download.html">
@@ -28,11 +28,12 @@
   <a class="button" href="download.html" data-got="header">Install</a>
 </header>
 <main class="text">
-<h1>Install Duetto for Claude Code and Codex</h1>
+<h1>Install Duetto</h1>
 <h2>1. Install</h2>
 <p>Open a terminal and paste:</p>
 <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Copied">Copy</button></div>
-<p>It adds what is missing: tmux, git, Claude Code, Codex and Duetto. Then the browser opens so that you can sign in to Claude and ChatGPT.</p>
+<p>The installer adds Duetto, tmux and git if needed. Choose OpenCode to start with a free model without signing in. You can also choose Claude Code, Codex, both, or a program you already use.</p>
+<p>Some providers may use code sent to free models to improve them. For private code, <a href="https://opencode.ai/docs/console/models/">check the provider’s terms</a> or use a local model.</p>
 <div class="table" tabindex="0"><table>
 <thead><tr><th>System</th><th>Works on</th></tr></thead>
 <tbody>
@@ -43,7 +44,8 @@
 <h2>What we tested</h2>
 <div class="table" tabindex="0"><table>
 <thead><tr><th>Duetto</th><th>System</th><th>Test</th></tr></thead>
-<tbody><tr><td>CLI 0.9.3 (source)</td><td>Ubuntu 26.04.1 LTS</td><td>734 automated tests, 25 starts and stops of a team, a full disk, agents killed in the middle of writing</td></tr>
+<tbody><tr><td>CLI 0.9.4 (source)</td><td>Ubuntu 26.04.1 LTS</td><td>765 automated tests on the source and 749 on the compiled package, a goal finished by OpenCode alone with a free model</td></tr>
+<tr><td>CLI 0.9.3 (source)</td><td>Ubuntu 26.04.1 LTS</td><td>734 automated tests, 25 starts and stops of a team, a full disk, agents killed in the middle of writing</td></tr>
 <tr><td>CLI 0.9.2 (source)</td><td>Ubuntu 26.04.1 LTS</td><td>Program discovery in PATH, pausing at a task limit and restoring files in a temporary Git repository</td></tr></tbody>
 </table></div>
 <h2>2. Start the team in your project</h2>

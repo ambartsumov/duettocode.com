@@ -7,12 +7,13 @@ const t = (r, e) => ru ? r : e
 const date = ms => new Date(ms).toLocaleDateString(ru ? 'ru' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '')
 /** The day in words while it is near. */
 const day = ms => { const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 864e5); return n < 1 ? t('сегодня', 'today') : n < 2 ? t('вчера', 'yesterday') : date(ms) }
+const connected = (n, most) => most == null ? t(`Подключено ${n}`, `${n} connected`) : t(`Подключено ${n} из ${most}`, `${n} of ${most} connected`)
 const money = cents => '$' + (cents / 100).toFixed(2).replace('.00', '')
 
 const WRONG = {
   offline: ['Сервер не отвечает. Проверьте интернет и попробуйте ещё раз.', 'The server does not answer. Check the connection and try again.'],
   email: ['Такой адрес не подходит. Проверьте, нет ли опечатки.', 'This address does not work. Check it for a typo.'],
-  computers: ['К аккаунту уже подключены 3 компьютера. Отключите один из них в аккаунте и попробуйте снова.', 'This account already has 3 computers. Remove one of them in the account and try again.'],
+  computers: ['К аккаунту уже подключено столько компьютеров, сколько даёт тариф. Отключите один из них или выберите тариф больше.', 'This account already has as many computers as its plan allows. Remove one of them or choose a larger plan.'],
   joined: ['За 30 дней к аккаунту подключили слишком много компьютеров. Один аккаунт рассчитан на одного человека. Если это всё ваши, напишите на support@duettocode.com.', 'Too many computers were connected to this account in 30 days. One account is for one person. If they are all yours, write to support@duettocode.com.'],
   slow: ['Слишком много попыток. Подождите час и попробуйте снова.', 'Too many tries. Wait an hour and try again.'],
   code: ['Код не подошёл или устарел. Он действует 10 минут.', 'The code is wrong or too old. It works for 10 minutes.'],
@@ -155,7 +156,7 @@ const PARTS = {
   home: { name: () => t('Обзор', 'Overview'), show: (me, plans) => {
     const n = me.devices.length, r = me.rights, s = me.sessions.length
     return h('div', { className: 'tiles' },
-      n ? h('a', { className: 'tile ink', href: '#devices' }, h('h3', {}, t('Компьютеры', 'Computers')), h('ul', {}, me.devices.slice(0, 3).map(d => h('li', {}, h('b', {}, d.name), h('span', {}, t(`в сети ${day(d.seen)}`, `seen ${day(d.seen)}`))))), h('p', {}, t(`Подключено ${n} из ${r.limits.computers}`, `${n} of ${r.limits.computers} connected`)))
+      n ? h('a', { className: 'tile ink', href: '#devices' }, h('h3', {}, t('Компьютеры', 'Computers')), h('ul', {}, me.devices.slice(0, 3).map(d => h('li', {}, h('b', {}, d.name), h('span', {}, t(`в сети ${day(d.seen)}`, `seen ${day(d.seen)}`))))), h('p', {}, connected(n, r.limits.computers)))
         : h('div', { className: 'tile ink' }, h('h3', {}, t('Подключите компьютер', 'Connect a computer')), h('p', {}, t('Выполните на нём команду, браузер откроется сам, останется нажать «Подключить». Если он ещё не установлен, начните с ', 'Run this command on it. The browser opens by itself, and you press Connect. If it is not installed yet, start with '), h('a', { href: ru ? 'ru/download.html' : 'download.html' }, t('установки', 'the installation')), '.'), command('team account')),
       h('a', { className: 'tile coral', href: '#plan' }, h('h3', {}, t('Тариф', 'Plan')), h('strong', {}, planName(r.plan)), h('p', {}, plans.sale ? r.until ? t(`до ${date(r.until)}`, `until ${date(r.until)}`) : waits(me) ? t(`${days(me.trial)} Pro бесплатно`, `${days(me.trial)} of Pro for free`) : t('без срока', 'no end date') : t('Покупка подписки недоступна', 'Checkout unavailable'))),
       h('a', { className: 'tile blue', href: '#security' }, h('h3', {}, t('Вход', 'Sign-ins')), h('strong', {}, String(s)), h('p', {}, t(`${plural(s, 'браузер', 'браузера', 'браузеров')} с доступом к аккаунту`, `${s === 1 ? 'browser' : 'browsers'} with access to the account`))),
@@ -259,7 +260,7 @@ const PARTS = {
   devices: { name: () => t('Компьютеры', 'Computers'), show: me => {
     const most = me.rights.limits.computers, n = me.devices.length
     return [
-      h('div', { className: 'used' }, h('p', {}, n ? t(`Подключено ${n} из ${most}`, `${n} of ${most} connected`) : t('Пока ни одного', 'None yet')), h('meter', { min: 0, max: most, value: n, ariaLabel: t('Подключённые компьютеры', 'Connected computers') })),
+      h('div', { className: 'used' }, h('p', {}, n ? connected(n, most) + (most != null && n > most ? t(`. Тариф действует на ${most}, подключённых раньше других`, `. The plan counts on the ${most} connected first`) : '') : t('Пока ни одного', 'None yet')), most != null && h('meter', { min: 0, max: most, value: n, ariaLabel: t('Подключённые компьютеры', 'Connected computers') })),
       n ? rows(me.devices.map(d => row(d.name, t(`В сети ${day(d.seen)}, подключён ${date(d.created)}`, `Seen ${day(d.seen)}, connected ${date(d.created)}`),
         act(t('Переименовать', 'Rename'), async () => {
           const box = h('dialog', { className: 'sure' }, h('h2', {}, t('Название компьютера', 'Name of the computer')), form([field(t('Название', 'Name'), { name: 'name', value: d.name, maxLength: 60, autocomplete: 'off' })], t('Сохранить', 'Save'), async f => {

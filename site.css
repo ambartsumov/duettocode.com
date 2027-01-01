@@ -112,12 +112,16 @@ canvas.duet {position:fixed; inset:0; width:100%; height:100lvh; z-index:1; poin
 .glass iframe {position:absolute; left:0; top:0; width:390px; height:800px; border:0; transform-origin:0 0; opacity:0; transition:opacity var(--open)}
 .ready iframe {opacity:1}
 .ready img {visibility:hidden}
+.home .office {background:var(--coral)}
+.office h2 {max-width:14ch}
+.office .glass {box-shadow:0 40px 80px -20px #6b1d0c8c}
+.office .device:not(.home-view) .rooms,.home-view .work {display:none}
 .wide .glass {width:min(1000px,calc(100vw - 2*var(--side) - 22px)); aspect-ratio:1180/740; border-radius:26px}
 .wide iframe {width:1180px; height:740px}
 .glass .term {display:none; object-fit:contain; background:#0d1017}
 .cli .term {display:block; visibility:visible!important}
 .cli iframe {display:none}
-.wide:not(.ready) .glass img:not(.term) {visibility:hidden}
+.wide:not(.ready) .glass > img:not(.term) {visibility:hidden}
 .home .cli .glass {width:min(1240px,calc(100vw - 2*var(--side) - 22px)); aspect-ratio:1751/636; background:#0d1017}
 .aside {display:grid; gap:32px; justify-items:center; text-align:center; font-size:clamp(1.05rem,1.35vw,1.3rem); line-height:1.5; font-weight:500; max-width:34em}
 .aside .buttons {justify-content:center}

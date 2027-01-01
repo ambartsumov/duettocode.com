@@ -34,10 +34,10 @@
   <h1 aria-label="Claude Code writes, Codex reviews, then the other way round"><span class="one"><b>Claude</b><i><em>writes</em><em>reviews</em></i></span><span class="two"><b>Codex</b><i><em>reviews</em><em>writes</em></i></span></h1>
   <div class="stage" aria-hidden="true"><div><i data-a="-8 28 -14"></i></div><div><i data-b="6 -30 12"></i></div></div>
   <div class="deal">
-    <p>Duetto makes them one team. You give a goal, they split the work and review each other.</p>
+    <p>In Duetto, Claude Code, Codex, OpenCode and other ACP agents split the work and review each other.</p>
     <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Copied">Copy</button></div>
     <small>macOS, Linux, and Windows through WSL2.</small>
-    <small><a href="pricing.html">Free for one agent · Try Pro for 14 days without a card</a></small>
+    <small><a href="pricing.html">One agent free · Pro for 14 days without a card</a></small>
     <div class="reply-demo" hidden>
       <small>Demo · Your reply</small>
       <p id="export-question">Claude found duplicates in the export. Which rows should we keep?</p>
@@ -71,6 +71,16 @@
   <div class="aside"><p>The same in a window of its own. From your laptop you see the team that works on your PC at home. The app is real, the project is an example. Tap around.</p><div class="buttons"><a class="button" href="download.html#computer">Download for your computer</a></div></div>
   <div class="aside on"><p>An agent asked, you replied on the go, the work went on. The code stays on your computer. The app is real, the project is an example. Tap around.</p><div class="buttons"><a class="button" href="https://ambartsumov.github.io/duetto/" data-got="iphone">Open the app</a><a href="https://ambartsumov.github.io/duetto/duetto.apk" data-got="android">Download for Android</a></div></div>
 </section>
+<section class="app office">
+  <h2>Several teams in one chat</h2>
+  <div class="switch" role="group"><button type="button" aria-pressed="true">Work screen</button><button type="button" aria-pressed="false">House</button></div>
+  <div class="device">
+    <i data-a="12 -30 22"></i><i data-b="-10 32 -20"></i>
+    <div class="glass"><picture class="work"><source media="(min-width:901px)" srcset="img/work-wide-en.webp"><img src="img/work-en.webp" loading="lazy" alt=""></picture><picture class="rooms"><source media="(min-width:901px)" srcset="img/house-wide-en.webp"><img src="img/house-en.webp" loading="lazy" alt=""></picture><iframe title="Departments in the Duetto app, with an example" data-src="https://ambartsumov.github.io/duetto/?demo&amp;office=work"></iframe></div>
+  </div>
+  <div class="aside on"><p>Every department has its own team and its own folder. Give an order to one, several or all of them, and the result comes back to the chat. Departments ask each other for help. Questions for you stay at the top of the list. Try it: the app is real, the departments are examples.</p><div class="buttons"><a class="button" href="features.html#departments">How departments work</a></div></div>
+  <div class="aside"><p>The same departments in a house where every room shows real work. Whoever is busy sits at a screen, whoever has finished takes a rest. Turn the house, come closer to a room and tap an agent’s screen to open the conversation.</p><div class="buttons"><a class="button" href="features.html#departments">How departments work</a></div></div>
+</section>
 <section class="toys">
   <h2>Try to break it</h2>
   <div class="beside" aria-hidden="true"><i data-a="0 20 38"></i><i data-b="10 -20 -30"></i></div>
@@ -97,22 +107,24 @@
 </section>
 <section class="price">
   <h2>One is free. Two are Pro.</h2>
-  <div class="half"><i data-a="-6 24 -10"></i><h3>One agent</h3><strong>$0</strong><p>Either of the two, the task board, project memory and replies from your phone.</p></div>
+  <div class="half"><i data-a="-6 24 -10"></i><h3>One agent</h3><strong>$0</strong><p>Any agent you choose, the task board, project memory and replies from your phone.</p></div>
   <div class="half"><i data-b="6 -24 10"></i><h3>And the second</h3><strong><span data-month="$9.99" data-year="$99">$9.99</span> <small data-month="a month" data-year="a year">a month</small></strong>
     <div class="switch" role="group"><button type="button" aria-pressed="true">Month</button><button type="button" aria-pressed="false">Year</button></div><p>They split goals, review each other, cover for each other’s limits. Full control from your phone.</p></div>
   <div class="other"><h3>Solo</h3><strong><span data-month="$4.99" data-year="$49">$4.99</span> <small data-month="a month" data-year="a year">a month</small></strong><p>One agent, run from your phone as if you were at the computer. Goals on a schedule and a summary every morning.</p></div>
   <div class="other"><h3>Max</h3><strong><span data-month="$19.99" data-year="$199">$19.99</span> <small data-month="a month" data-year="a year">a month</small></strong><p>Teams in all your projects at once, up to 10 computers, one report and one memory. Help in person.</p></div>
-  <p class="terms">Claude and ChatGPT subscriptions are separate. <a href="pricing.html">Compare in detail</a></p>
+  <p class="terms">Paid models are billed separately. <a href="pricing.html">Compare in detail</a></p>
 </section>
 <section class="faq">
   <h2>Questions</h2>
   <div class="beside" aria-hidden="true"><i data-a="0 -20 -30"></i><i data-b="0 20 60"></i></div>
   <div>
-    <details><summary>Do I need both Claude and ChatGPT?</summary><p>For the team, yes: Claude Code needs a Claude account and Codex a ChatGPT account. With one of them you can use Duetto with one agent.</p></details>
-    <details><summary>Where does my code go?</summary><p>To Anthropic and OpenAI under your own accounts, the same as without Duetto. Our server knows your email, the names of your computers and your subscription, never your code. <a href="security.html">More about security</a></p></details>
+    <details><summary>Do I need Claude or ChatGPT?</summary><p>No. You can use OpenCode without an account or connect another agent via ACP.</p></details>
+    <details><summary>I already pay for Claude and ChatGPT. Why pay for Duetto?</summary><p>They pay for the models. Duetto makes the agents work together: they split one goal, check each other and take over at a usage limit. In our own work the second agent sent back 38 of 93 tasks. <a href="is-duetto-worth-it.html">Is it worth it for you?</a></p></details>
+    <details><summary>Where does my code go?</summary><p>When your agents use cloud models, they send code to the providers of those models, just as they would without Duetto. Some providers may use code sent to free models to improve them. For private code, <a href="https://opencode.ai/docs/console/models/">check the provider’s terms</a> or use a local model. Our server knows your email, the names of your computers and your subscription, never your code. <a href="security.html">More about security</a></p></details>
     <details><summary>What if I do not like it?</summary><p>You can cancel at any time in your account, and a payment can be returned within 14 days. See <a href="refund.html">refunds</a>.</p></details>
     <details><summary>What happens to my projects without Pro?</summary><p>They stay on your computer with their tasks, memory and settings. Duetto opens with one agent. Subscribe again and everything is back as it was.</p></details>
-    <details><summary>How many computers can I use?</summary><p>Up to 3 in one account, and any number of your phones. An account is for one person.</p></details>
+    <details><summary>What are departments for?</summary><p>For several projects or several parts of one. Every department is a team of its own, and you give them orders and get the results in one chat. Pro runs two teams at a time, Max as many as you need. <a href="features.html#departments">How departments work</a></p></details>
+    <details><summary>How many computers can I use?</summary><p>One on Free, up to 3 on Solo, 5 on Pro and 10 on Max, and any number of your phones. An account is for one person, and a sign-in works only on the computer it was made on.</p></details>
   </div>
 </section>
 <section class="end">
