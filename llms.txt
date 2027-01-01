@@ -1,0 +1,31 @@
+# Duetto
+
+> Duetto (duettocode.com) makes Claude Code, Codex and other coding agents work on one project as a team: they split a goal into tasks, review each other's work and take over at a usage limit. Free with one agent, $9.99 a month with two or more.
+
+Duetto is not Claude Duet, the app of Anthropic. It is independent of Anthropic and OpenAI.
+
+## Pages
+
+- [How to run Claude Code and Codex together](https://duettocode.com/claude-code-and-codex.html): Four ways to use Claude Code and Codex on one project: OpenAI's plugin, git worktrees, a review by the other agent, or a team that shares tasks. With commands.
+- [Install Duetto](https://duettocode.com/download.html): Install Duetto on macOS, Linux or Windows through WSL2 with one command, then give your first goal.
+- [Duetto or a free tool: the Codex plugin, T3 Code, Conductor](https://duettocode.com/duetto-alternatives.html): Do you need Duetto if OpenAI's Codex plugin is free? How it differs from T3 Code and Conductor, when a free tool is enough, and what two agents do to your usage limits.
+- [Run Claude Code and Codex together](https://duettocode.com/features.html): Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.
+- [Duetto: Claude Code and Codex as one team](https://duettocode.com/): Give one goal in your terminal. Claude Code and Codex split it, work at the same time, review each other and push the code. macOS, Linux, Windows through WSL2.
+- [Is Duetto worth it if you already pay for Claude Code and Codex?](https://duettocode.com/is-duetto-worth-it.html): Yes, if you give both agents real tasks. Duetto Pro makes them split the work, check each other and cover for each other's limits. Real numbers, the price and when you do not need it.
+- [Invite and earn](https://duettocode.com/partners.html): Everybody has a link: 10% of every payment a friend makes, for as long as they pay. Bloggers get their own terms and payouts in USDC on Solana.
+- [Pricing](https://duettocode.com/pricing.html): Duetto is free with one agent. Paid plans begin at $4.99 a month, and the first 14 days of Pro need no card.
+- [Security](https://duettocode.com/security.html): What Duetto sends, what it never sends, what agents may do on your computer and how updates are checked.
+- [Help](https://duettocode.com/support.html): Answers about limits, the phone, dictation, undoing a task, payments and cancelling. And where to write when they do not help.
+
+## In Russian
+
+- [Как запустить Claude Code и Codex вместе](https://duettocode.com/ru/claude-code-and-codex.html): Четыре способа работать с Claude Code и Codex в одном проекте: плагин OpenAI, отдельные копии git, проверка вторым агентом или общая команда. С готовыми командами.
+- [Установить Duetto](https://duettocode.com/ru/download.html): Установите Duetto на macOS, Linux или Windows через WSL2 одной командой и поставьте первую цель.
+- [Duetto или бесплатное: плагин Codex, T3 Code, Conductor](https://duettocode.com/ru/duetto-alternatives.html): Нужен ли Duetto, если плагин Codex от OpenAI бесплатный? Чем он отличается от T3 Code и Conductor, когда хватит бесплатного и как два агента расходуют лимиты.
+- [Claude Code и Codex работают вместе](https://duettocode.com/ru/features.html): Claude Code и Codex делят цель, проверяют друг друга, доказывают результат и продолжают после сбоя. Управлять ими можно с телефона.
+- [Duetto: Claude Code и Codex как одна команда](https://duettocode.com/ru/): Дайте одну цель в терминале. Claude Code и Codex поделят её, будут работать одновременно, проверят друг друга и отправят код. macOS, Linux, Windows через WSL2.
+- [Стоит ли платить за Duetto, если уже есть Claude Code и Codex?](https://duettocode.com/ru/is-duetto-worth-it.html): Да, если вы даёте обоим агентам настоящие задачи. С Duetto Pro они делят работу, проверяют друг друга и подменяют при лимите. Настоящие цифры, цена и когда он не нужен.
+- [Приглашайте и зарабатывайте](https://duettocode.com/ru/partners.html): Ссылка есть у каждого: 10% от каждого платежа друга, пока он платит. Для блогеров свои условия и выплаты USDC в сети Solana.
+- [Цены](https://duettocode.com/ru/pricing.html): С одним агентом Duetto бесплатный. Платные тарифы от $4.99 в месяц, первые 14 дней Pro без карты.
+- [Безопасность](https://duettocode.com/ru/security.html): Что Duetto отправляет и чего не отправляет никогда, что агентам можно на вашем компьютере и как проверяются обновления.
+- [Помощь](https://duettocode.com/ru/support.html): Ответы о лимитах, телефоне, диктовке, отмене задачи, оплате и подписке. И куда писать, если они не помогли.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<title>Duetto or a free tool: the Codex plugin, T3 Code, Conductor | Duetto</title>
+<meta name="description" content="Do you need Duetto if OpenAI&#x27;s Codex plugin is free? How it differs from T3 Code and Conductor, when a free tool is enough, and what two agents do to your usage limits.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b4a">
+<meta property="og:title" content="Duetto or a free tool: the Codex plugin, T3 Code, Conductor | Duetto">
+<meta property="og:description" content="Do you need Duetto if OpenAI&#x27;s Codex plugin is free? How it differs from T3 Code and Conductor, when a free tool is enough, and what two agents do to your usage limits.">
+<meta property="og:image" content="https://duettocode.com/icon-512.png">
+<link rel="canonical" href="https://duettocode.com/duetto-alternatives.html">
+<link rel="alternate" hreflang="en" href="https://duettocode.com/duetto-alternatives.html">
+<link rel="alternate" hreflang="ru" href="https://duettocode.com/ru/duetto-alternatives.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header>
+  <a href="./"><img src="icon.svg" alt="">Duetto</a>
+  <nav class="sections" aria-label="Sections"><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="account.html">Account</a></nav>
+  <a class="lang" href="ru/duetto-alternatives.html" hreflang="ru">Русский</a>
+  <a class="button" href="download.html" data-got="header">Install</a>
+</header>
+<main class="text">
+<h1>Duetto or a free tool: the Codex plugin, T3 Code, Conductor</h1>
+<p><b>You do not need Duetto to have Codex check Claude's changes now and then. OpenAI's free plugin does that.</b> Duetto is for handing over a whole goal: Claude Code and Codex split it, every task is reviewed by the agent that did not write it, and if one reaches its usage limit, the other takes over its tasks. With one agent Duetto is free. Two agents need Pro, $9.99 a month after 14 free days without a card.</p>
+<p>We make Duetto, so read this as our view. What we say about the other tools comes from their own sites and documentation, read on 1 January 2027. They change often.</p>
+<h2>The four tools side by side</h2>
+<div class="table" tabindex="0"><table class="compare tools">
+<thead><tr><th></th><th>Codex plugin</th><th>T3 Code</th><th>Conductor</th><th>Duetto</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Commands inside Claude Code that call Codex</td><td>One app for many agents and computers</td><td>A Mac app that gives each task its own copy of the project</td><td>A team of agents with one goal and one task board</td></tr>
+<tr><td>Who splits the work</td><td>You or Claude</td><td>You, an agent you ask to delegate, or a workflow you write</td><td>You, or a Conductor: a chat that runs the other agents</td><td>The agents, after each has proposed its part</td></tr>
+<tr><td>Review by another agent</td><td>On a command, or after Claude's replies if you turn that on</td><td>When you ask for it or put it in a workflow</td><td>When you ask for it</td><td>In a team of two or more, every task, before it counts as done</td></tr>
+<tr><td>Two agents, one file</td><td>Its guide does not say</td><td>Separate git worktrees. Without them both can edit the same file</td><td>Separate workspaces. Inside one, both can edit the same file</td><td>Duetto reserves a file for the agent editing it until the task is handed in</td></tr>
+<tr><td>At a usage limit</td><td>Its guide does not say</td><td>You go on by hand, or set it to resume when the limit resets</td><td>Not described in the pages we read</td><td>The tasks move to another agent that still has limits left</td></tr>
+<tr><td>Where it runs</td><td>Where Claude Code runs</td><td>macOS, Windows, Linux, iOS, Android</td><td>macOS, with an iPhone app. Cloud workspaces on a paid plan</td><td>macOS, Linux, Windows through WSL2. The phone: an Android app or a web app</td></tr>
+<tr><td>Price</td><td>Free</td><td>Free</td><td>Free on your Mac</td><td>Free with one agent, $9.99 a month with two or more</td></tr>
+</tbody></table></div>
+<p>With all four, the cost of the models is separate and depends on the provider: a free model, a subscription or an API.</p>
+<h2>When a free tool is enough</h2>
+<ul>
+<li>You work in Claude Code and want a second opinion before a commit: take the <a href="https://github.com/openai/codex-plugin-cc">Codex plugin</a>.</li>
+<li>You want to talk to all your agents from one good app, also from the phone, and decide yourself who does what: take <a href="https://t3.codes">T3 Code</a>.</li>
+<li>You have a Mac and several tasks that do not touch each other, each with its own branch and pull request: take <a href="https://www.conductor.build">Conductor</a>.</li>
+<li>You need open code: take the plugin or T3 Code. The code of Duetto is closed.</li>
+</ul>
+<h2>When Duetto is worth paying for</h2>
+<p>When you would otherwise be the one who divides the work, carries remarks between two windows and starts an agent again after it has stopped. In two of our own projects the second agent sent back 38 of 93 tasks that the first had called finished. <a href="is-duetto-worth-it.html">The numbers and how we counted them</a>.</p>
+<h2>Do two agents use up the limits twice as fast?</h2>
+<p>Together they use more than one agent, but the work is divided, so it is not simply double. Claude Code draws on your Claude plan and Codex on your ChatGPT plan. What comes on top is planning, messages between the agents and review. How much depends on the task, and we have no measured figure that would hold for everyone.</p>
+<p>For a small fix the extra is not worth it: use one agent. This is true of other tools too. OpenAI warns that the automatic review in its plugin <a href="https://github.com/openai/codex-plugin-cc#enabling-review-gate">"may drain usage limits quickly"</a>. Duetto cannot raise the limits of your plans. It shows what is left of them, and when one agent runs out, the other goes on.</p>
+<h2>Is Duetto the same as Claude Duet?</h2>
+<p>No. <a href="https://claude.com/resources/articles/claude-duet">Claude Duet</a> is Anthropic's own app, a personal agent that works in your connected apps. Duetto, at duettocode.com, is a separate program for teams of coding agents on your computer. It is independent: Anthropic and OpenAI do not make, endorse or support it.</p>
+<p><a class="button" href="download.html">Try Duetto on your project</a></p>
+</main>
+<footer>
+  <nav aria-label="More pages">
+    <a href="security.html">Security</a>
+    <a href="support.html">Help</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="changelog.html">What's new</a>
+    <a href="partners.html">Invite and earn</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+</footer>
+<button class="ask" type="button" data-ask>Ask a question</button>
+</body>
+</html>

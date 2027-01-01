@@ -406,6 +406,13 @@ main:not(.home,.text) h2 {font-size:1.3rem; margin:44px 0 14px}
   .text .plans td:not(:first-child) {width:auto}
   .text .plans thead {display:none}
   .text .plans td:not(:first-child)::before {display:block; font-size:14px; font-weight:bold; margin-bottom:5px}
+  .text .tools thead {display:none}
+  .text .tools td:not(:first-child)::before {display:block; margin-bottom:4px; color:var(--dim); font-size:13px}
+  .text .tools td:nth-child(2)::before {content:'Codex plugin'}
+  .text .tools td:nth-child(2):lang(ru)::before {content:'Плагин Codex'}
+  .text .tools td:nth-child(3)::before {content:'T3 Code'}
+  .text .tools td:nth-child(4)::before {content:'Conductor'}
+  .text .tools td:nth-child(5)::before {content:'Duetto'}
   .text .plans td:nth-child(2)::before {content:'Free'}
   .text .plans td:nth-child(3)::before {content:'Solo'}
   .text .plans td:nth-child(4)::before {content:'Pro'}
