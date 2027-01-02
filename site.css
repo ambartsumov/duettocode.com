@@ -601,3 +601,12 @@ html:not(.js) :is(.switch,.finger button,.limit input,.crash button) {display:no
 [data-estimate] :is(input,select) {width:100%; min-height:48px; border:1px solid var(--dim); border-radius:12px; background:var(--bg); color:var(--ink); padding:8px 12px; font:inherit}
 [data-estimate] select {appearance:none; padding-right:40px; background:linear-gradient(45deg,#0000 50%,var(--ink) 50%) right 21px center/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--ink) 50%) right 15px center/6px 6px no-repeat,var(--bg)}
 [data-estimate] output {grid-column:1/-1; padding:16px; border-radius:12px; background:var(--paper); font-weight:600; font-variant-numeric:tabular-nums}
+
+/* The choice about Meta. Both answers look the same. */
+.consent {position:fixed; left:24px; bottom:24px; z-index:6; width:min(440px,calc(100% - 48px)); padding:20px; border-radius:20px; background:var(--ink); color:#fff}
+.consent p {margin:0 0 16px; font-size:1rem; line-height:1.5}
+.consent div {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.consent .button {min-height:48px; padding-inline:12px; background:#fff; color:var(--ink)}
+.consent :focus-visible {outline-color:#fff}
+.choice {min-height:44px; padding:0; border:0; background:none; text-decoration:underline; cursor:pointer}
+@media (max-width:900px) {.consent {left:12px; bottom:max(84px,calc(72px + env(safe-area-inset-bottom))); width:calc(100% - 24px)}}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com https://connect.facebook.net; connect-src 'self' https://api.duettocode.com https://*.posthog.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Duetto or a free tool: the Codex plugin, T3 Code, Conductor | Duetto</title>
 <meta name="description" content="Do you need Duetto if OpenAI&#x27;s Codex plugin is free? How it differs from T3 Code and Conductor, when a free tool is enough, and what two agents do to your usage limits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<script defer src="site.js"></script><script defer src="pixel.js"></script>
 </head>
 <body>
 <header>
@@ -73,7 +73,8 @@
     <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
   <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
-  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed, without cookies and without storing network addresses. Meta learns of a visit only if you allow it.</p>
+  <p class="small"><button class="choice" type="button" data-consent hidden>Ads and cookies</button></p>
 </footer>
 <button class="ask" type="button" data-ask>Ask a question</button>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com https://connect.facebook.net; connect-src 'self' https://api.duettocode.com https://*.posthog.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Run Claude Code and Codex together | Duetto</title>
 <meta name="description" content="Claude Code and Codex split a goal, review each other, prove the result and carry on after a crash. You can lead them from your phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<script defer src="site.js"></script><script defer src="pixel.js"></script>
 </head>
 <body>
 <header>
@@ -49,16 +49,16 @@
 <p>See what the agents do, get a notification when one asks something, answer, or stop it. Approve <code>sudo</code> and dangerous commands with your fingerprint (Linux). With a paid plan you also write to the agents, set goals and use the terminal. <a href="https://ambartsumov.github.io/duetto/?demo" data-got="demo">Try the app with sample data</a></p>
 <p>Questions come up over any screen with answers to tap. Change the model of an agent and how much it thinks from the chat, run its commands such as <code>/usage</code> there, and scroll its terminal with a finger.</p>
 <h2 id="departments">Departments</h2>
-<p>Make your teams departments, for example Backend, Storefront and Docs. Each has its own agents, its own task board and usually its own project folder. Write once and choose who gets it: one department, several or all.</p>
+<p>Make your teams departments, for example Backend, Storefront and Docs. Each has its own agents, its own task board and usually its own project folder. Each is a chat: you write, and the replies, questions and results come back to the same conversation.</p>
 <ul>
-  <li>An <b>order</b> becomes a goal of the team. The result comes back to the chat, and the Orders tab shows who has started and who has finished.</li>
-  <li>A <b>message</b> goes to the lead agent at once. A <b>note</b> wakes nobody and is read with the next goal.</li>
+  <li>A team at work reads your message at once. A free team takes it as its next goal.</li>
+  <li>One message can go to several departments. It appears in the conversation with each.</li>
   <li>A department can ask another one for a part of its work or for an answer. Such a request gives no permission to spend money, publish or delete.</li>
   <li>A charter holds the standing rules of a department. An agent can draft it, and the draft counts only after you approve it.</li>
 </ul>
-<p><b>Work screen.</b> The questions that wait for you, then every department with its state, goal and progress. On a computer the chat stays open beside the list. <a href="https://ambartsumov.github.io/duetto/?demo&amp;office=work" data-got="demo_office">Try the work screen</a></p>
+<p><b>Work screen.</b> Departments stand as a list of chats with the last words, the state and what you have not read. Those that need your answer come first. On a computer the conversation stays open beside the list. <a href="https://ambartsumov.github.io/duetto/?demo&amp;office=work" data-got="demo_office">Try the work screen</a></p>
 <p><b>House.</b> The same departments as rooms of a house. Busy agents sit at their screens, the others rest. Turn the house, come closer to a room and tap an agent’s screen to open the conversation. The house opens by its own button and loads only then. <a href="https://ambartsumov.github.io/duetto/?demo&amp;office=house" data-got="demo_house">Try the house</a></p>
-<p>Free and Solo run one team at a time, Pro two, Max as many as you need. An order for a team that is not running waits until you start it. You give orders from the app with Solo and up.</p>
+<p>Free and Solo run one team at a time, Pro two, Max as many as you need. If your plan becomes smaller while more teams are open, the extra ones wait: nothing is closed and everything can be read. Those open longest go on. To go on in another one, resume it. A message for a team that is not running waits until you start it. You write from the app with Solo and up.</p>
 <h2>Widgets</h2>
 <p>On the home screen of an Android phone and on the desktop of a computer you can keep a team with its progress, the limits of the agents, or a card of your own. Say what the card should show: an agent writes it once, and Duetto keeps it up to date without spending your limits.</p>
 <h2>By voice</h2>
@@ -96,7 +96,8 @@
     <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
   <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
-  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed, without cookies and without storing network addresses. Meta learns of a visit only if you allow it.</p>
+  <p class="small"><button class="choice" type="button" data-consent hidden>Ads and cookies</button></p>
 </footer>
 <button class="ask" type="button" data-ask>Ask a question</button>
 </body>

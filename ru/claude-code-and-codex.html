@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com https://connect.facebook.net; connect-src 'self' https://api.duettocode.com https://*.posthog.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Как запустить Claude Code и Codex вместе | Duetto</title>
 <meta name="description" content="Четыре способа работать с Claude Code и Codex в одном проекте: плагин OpenAI, отдельные копии git, проверка вторым агентом или общая команда. С готовыми командами.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="stylesheet" href="../site.css">
-<script defer src="../site.js"></script>
+<script defer src="../site.js"></script><script defer src="../pixel.js"></script>
 </head>
 <body>
 <header>
@@ -93,7 +93,8 @@
     <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
   <p class="dim small">Duetto создан независимо: Anthropic и OpenAI его не делают, не одобряют и не поддерживают. Claude и Claude Code принадлежат Anthropic, Codex и ChatGPT принадлежат OpenAI.</p>
-  <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали. Cookie она не использует и сетевые адреса не хранит.</p>
+  <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали, без cookie и без хранения сетевых адресов. Meta узнаёт о посещении, только если вы разрешите.</p>
+  <p class="small"><button class="choice" type="button" data-consent hidden>Реклама и cookie</button></p>
 </footer>
 <button class="ask" type="button" data-ask>Задать вопрос</button>
 </body>

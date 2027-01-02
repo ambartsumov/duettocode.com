@@ -1,8 +1,10 @@
 import { API, ask, h, show } from './page.js'
 import * as passkey from './passkey.js'
 
+// Our hosting cannot send frame-ancestors, and a page of somebody else could lay itself over these buttons.
+if (self !== top) { document.documentElement.replaceChildren(); throw Error('framed') }
 const q = new URLSearchParams(location.search), main = document.getElementById('main')
-const ru = (localStorage.lang ?? navigator.language).startsWith('ru')
+const ru = (localStorage.lang ?? (new URL(document.referrer || location).pathname.startsWith('/ru/') ? 'ru' : navigator.language)).startsWith('ru')
 const t = (r, e) => ru ? r : e
 const date = ms => new Date(ms).toLocaleDateString(ru ? 'ru' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '')
 /** The day in words while it is near. */
@@ -102,7 +104,7 @@ function signIn(plans) {
         await start()
       })
       const go = next.querySelector('button')
-      next.code.oninput = () => { if (next.code.value.replace(/\D/g, '').length === 6 && !go.disabled) next.requestSubmit() } // the last digit is enough
+      next.code.oninput = () => { if (next.code.value.replace(/\D/g, '').length === 8 && !go.disabled) next.requestSubmit() } // the last digit is enough
       show(main, h('div', { className: 'enter' }, h('h1', {}, t('Код отправлен', 'Code sent')), h('p', {}, t(`Письмо ушло на ${email}. Если его нет, посмотрите в спаме.`, `The email went to ${email}. If it is not there, look in spam.`)), next, act(t('Другой адрес', 'Another address'), () => signIn(plans))))
       next.code.focus()
     }, others.length > 0),
@@ -287,7 +289,7 @@ command('team account'),
         passkey.can ? row(t('Добавить отпечаток или лицо', 'Add a fingerprint or face'), t('Для этого устройства', 'For this device'), withFinger(me)) : []),
       h('h3', {}, t('Где выполнен вход', 'Where you are signed in')),
       rows(me.sessions.map(s => row(s.agent ?? t('Браузер', 'A browser'), s.here ? t('Этот браузер', 'This browser') : t(`Последний раз ${day(s.seen)}`, `Last used ${day(s.seen)}`),
-        s.here ? act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); await start() }) : act(t('Завершить', 'End'), async () => { await ask('/v1/sessions/end', { id: s.id }); await start(); tell(t('Вход завершён', 'Signed out there')) })))),
+        s.here ? act(t('Выйти', 'Sign out'), async () => { await ask('/v1/auth/out', {}); localStorage.removeItem('duetto-support'); await start() }) : act(t('Завершить', 'End'), async () => { await ask('/v1/sessions/end', { id: s.id }); await start(); tell(t('Вход завершён', 'Signed out there')) })))),
       others ? h('div', { className: 'buttons' }, act(t('Выйти везде, кроме этого браузера', 'Sign out everywhere but here'), async () => {
         if (await sure(t('Выйти в других браузерах?', 'Sign out other browsers?'), t(`Завершится ${others} ${plural(others, 'вход', 'входа', 'входов')}. Компьютеры останутся подключёнными.`, `${others} ${others === 1 ? 'sign-in ends' : 'sign-ins end'}. The computers stay connected.`), t('Выйти', 'Sign out'))) { await ask('/v1/sessions/out', {}); await start(); tell(t('Готово', 'Done')) }
       })) : null,
@@ -304,7 +306,7 @@ command('team account'),
     h('details', { className: 'danger' }, h('summary', {}, t('Удалить аккаунт', 'Delete the account')),
       h('p', {}, t('Подписка сразу отменится, компьютеры отключатся, данные аккаунта сотрутся. Проекты на компьютерах останутся. Записи о платежах без вашего имени хранятся для отчётности. Отменить удаление нельзя.', 'The subscription ends at once, the computers are signed out and the data of the account is erased. The projects on your computers stay. Records of payments are kept for accounting without your name. This cannot be undone.')),
       form([field(t(`Введите ${me.email}, чтобы подтвердить`, `Type ${me.email} to confirm`), { name: 'email', type: 'email', autocomplete: 'off' })], t('Удалить аккаунт', 'Delete the account'), async f => {
-        await ask('/v1/account/delete', { email: f.email.value.trim() })
+        await ask('/v1/account/delete', { email: f.email.value.trim() }); localStorage.removeItem('duetto-support')
         show(main, h('h1', {}, t('Аккаунт удалён', 'The account is deleted')))
       }, true))] },
 }
@@ -340,13 +342,24 @@ async function settled(done) {
   tell(t('Подтверждения ещё нет. Тариф сменится сам, платить второй раз не нужно.', 'It is not confirmed yet. The plan changes by itself, do not pay again.'))
 }
 
+/** A new account is told to Meta only if the person has allowed it on the site. One picture, no script of Meta here and no address of this page. */
+function registered(me) {
+  try {
+    if (localStorage.meta !== 'yes' || localStorage.metaAccount || Date.now() - me.created > 900e3 || location.hostname !== 'duettocode.com') return
+    localStorage.metaAccount = '1'
+  } catch { return }
+  const i = new Image()
+  i.referrerPolicy = 'no-referrer'
+  i.src = 'https://www.facebook.com/tr/?id=1849691879613425&ev=CompleteRegistration&noscript=1'
+}
+
 /** Somebody came by an invitation: it is said once, right after signing in. */
 async function guest() {
   let code
   try { code = JSON.parse(localStorage.invited ?? 'null')?.code } catch { }
   code = q.get('ref') ?? code
   if (!code) return false
-  await ask('/v1/invited', { code }).catch(e => { if (e.status === 0 || e.status >= 500) throw e })
+  await ask('/v1/invited', { code }).catch(e => { if (e.status === 0 || e.status >= 500) throw e; if (e.status === 404) tell(t('Такого приглашения нет, скидка не применится', 'There is no such invitation, the discount does not apply')) })
   localStorage.removeItem('invited'); q.delete('ref'); history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`)
   return true
 }
@@ -360,6 +373,7 @@ async function start() {
   try {
     const plans = await ask('/v1/plans')
     const me = await ask('/v1/me').catch(e => { if (e.status === 401) return null; throw e })
+    if (me) registered(me)
     if (me && await guest()) return start()
     if (!me) signIn(plans)
     else if (q.has('code')) await connect(q.get('code'))

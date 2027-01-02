@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com; style-src 'self'; img-src 'self' https://www.facebook.com; base-uri 'none'; form-action 'none'">
 <title>Privacy | Duetto</title>
 <meta name="description" content="What Duetto keeps on your computer, what leaves it, where it goes, and how to delete what our server holds about you.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://duettocode.com/privacy.html">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
+<script defer src="pixel.js"></script>
 </head>
 <body>
 <header>
@@ -18,14 +19,15 @@
 </header>
 <main class="text">
 <h1>Privacy</h1>
-<p class="dim">Last updated: 28 December 2026</p>
-<p>Neither the program nor the app sends telemetry. The author gets nothing from them: no code, no
-conversations, no statistics about you. If you create an account or write to support, the author's server keeps
+<p class="dim">Last updated: 1 January 2027</p>
+<p>Neither the program nor the app sends telemetry. One exception is off until you turn it on: the steps you
+passed in the introduction. Your code, conversations and files never go to the author. If you create an account or write to support, the author's server keeps
 what is listed below.</p>
 <h2>The account</h2>
 <p>An account is optional. If you create one, the server of Duetto at Cloudflare keeps your email, name, GitHub login and
-number, the names of connected computers, the browsers you are signed in with, and dates. You can download or delete
-this data in <a href="account.html">the account</a>.</p>
+number, the names and checksums of connected computers, the browsers you are signed in with, and dates. You can download or delete
+this data in <a href="account.html">the account</a>. After deletion only checksums of your email address and of the computer that had the trial stay, with a mark
+that the trial, a promo code or the price for invited people has been used: without it they could be had again and again.</p>
 <h2>What stays on your computer</h2>
 <ul>
 <li>The board, tasks, memory and messages of a team: the <code>.team</code> folder of the project.</li>
@@ -46,6 +48,16 @@ this data in <a href="account.html">the account</a>.</p>
 <td>Always</td>
 <td>The makers of the agents you use (Anthropic, OpenAI and others)</td>
 <td>What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that.</td>
+</tr>
+<tr>
+<td>You connected the computer to an account</td>
+<td>The server of Duetto at Cloudflare (<code>api.duettocode.com</code>)</td>
+<td>When you connect: the computer's name and a checksum (SHA-256) of the system's own number of this computer; the number itself is not sent. Then about every 15 minutes while Duetto runs, and when a limit is checked, to renew the permission of your plan: the checksum, the last permission, a random number of this installation and that Duetto is in use. By the checksum the server sees that a sign-in was not copied to another computer; it is deleted with the computer in your account, and only a mark that this computer has had the trial stays.</td>
+</tr>
+<tr>
+<td>You turned on “Help improve the introduction” yourself</td>
+<td>The server of Duetto at Cloudflare</td>
+<td>Which step was passed, where (computer, phone or terminal) and whether you chose the full or the short introduction. Each step is sent once, without a name, account, projects or goals. To turn it off: in the same place, or <code>team setup --share off</code>.</td>
 </tr>
 <tr>
 <td>Installation and updates</td>
@@ -91,10 +103,16 @@ this data in <a href="account.html">the account</a>.</p>
 </tbody>
 </table></div>
 <h2>The website</h2>
-<p>The page <a href="./">duettocode.com</a> counts visits with PostHog (USA): the country, the browser and system,
-where the visitor came from and which buttons are pressed. It uses no cookies, leaves nothing in the browser, and PostHog
-does not store network addresses. If you leave your email there for the discount, it is kept in PostHog and used only for
-that message. To have it deleted, write to the address below.</p>
+<p>The site <a href="./">duettocode.com</a> counts visits with PostHog (USA): the country, the browser and system,
+where the visitor came from and which buttons are pressed. PostHog uses no cookies here, leaves nothing in the browser
+and does not store network addresses. Emails left there earlier for the discount are kept in PostHog and
+used only for that message. To have yours deleted, write to the address below.</p>
+<p>If you allow it, the site also tells Meta (Meta Platforms, USA) which of its pages you open, that you copied the install command or
+downloaded Duetto, and that you made an account. Meta gets the address of the page, your network address and data about the browser, and sets
+cookies (<code>_fbp</code>, <code>_fbc</code>). It can connect this with your account there and uses it under <a href="https://www.facebook.com/privacy/policy/">its own policy</a>. We use it
+to see which ads bring people here. Your email, tasks, code and project names are not sent. Until you allow it, nothing is loaded from Meta
+and nothing is sent to it. Your answer is kept in the browser, and the site works the same either way.</p>
+<p><button class="button plain" type="button" data-consent hidden>Change the choice about Meta</button></p>
 <p>If you open the site by an invitation, the code of the invitation is kept in your browser until you make an account, 90 days at most. The account then remembers who invited you. That person sees how many people came and what they earned, but not who you are.</p>
 <h2>Payments</h2>
 <p>Payments are taken by <a href="https://www.pocketsflow.com/privacy">Pocketsflow, Inc.</a> (United States), the legal seller of the subscription. The card number goes

@@ -1,6 +1,8 @@
 // The page itself holds nothing: every number and every right comes from the server, which checks the role and the second factor.
 import { ask, h } from './page.js'
 
+// Our hosting cannot send frame-ancestors, and a page of somebody else could lay itself over these buttons.
+if (self !== top) { document.documentElement.replaceChildren(); throw Error('framed') }
 const main = document.getElementById('main'), nav = document.getElementById('nav')
 const day = ms => ms ? new Date(ms).toLocaleString('ru', { dateStyle: 'short', timeStyle: 'short' }) : ''
 const usd = c => '$' + (c / 100).toFixed(2), part = x => x == null ? 'нет данных' : `${(x * 100).toFixed(1)}%`
@@ -20,7 +22,7 @@ function form(label, fields, run) {
   const f = h('form', { onsubmit: e => { e.preventDefault(); once(f.querySelector('button.button'), () => run(Object.fromEntries(new FormData(f)))) } }, fields, h('button', { className: 'button' }, label))
   return f
 }
-const WRONG = { email: 'Проверьте почту', percent: 'Доля от 0 до 70, срок до 120 месяцев', 'invite code': 'Код ссылки: от 3 латинских букв, цифр или дефисов', 'code taken': 'Такой код ссылки уже занят', role: 'Для этого не хватает роли', days: 'Такой срок вашей роли не разрешён', promo: 'Код: от 6 букв, цифр или дефисов. Дни до 366, использований хотя бы одно', flag: 'Доли от 0 до 1, вместе не больше 1', code: 'Код не подошёл', slow: 'Слишком много попыток, подождите 15 минут', offline: 'Сервер не отвечает' }
+const WRONG = { email: 'Проверьте почту', percent: 'Доля от 0 до 70, срок до 120 месяцев', daily: 'Выплата в сутки от $20 до $1000', 'invite code': 'Код ссылки: от 3 латинских букв, цифр или дефисов', 'code taken': 'Такой код ссылки уже занят', role: 'Для этого не хватает роли', days: 'Такой срок вашей роли не разрешён', promo: 'Код: от 6 букв, цифр или дефисов. Дни до 366, использований хотя бы одно', flag: 'Доли от 0 до 1, вместе не больше 1', code: 'Код не подошёл', slow: 'Слишком много попыток, подождите 15 минут', offline: 'Сервер не отвечает' }
 const failed = e => e.message === 'mfa' ? second() : alert(WRONG[e.message] ?? `Не получилось: ${e.message}`)
 
 const KINDS = { trial: 'пробный', complimentary: 'в подарок', founder: 'первым пользователям', promotional: 'по акции' }
@@ -71,11 +73,11 @@ const PAGES = {
         h('h2', {}, 'Последние переводы вам'),
         table(headings, till.transfers.map(transfer), 'table records')],
       h('h2', {}, 'Условия партнёров'),
-      table(['Почта', 'Ссылка', 'Доля', 'Срок', 'Открыли', 'Аккаунтов', 'Платят', 'Заработано', 'Ждёт', 'Ушло', 'Кошелёк', 'Заметка'], partners.map(p => [p.email, `duettocode.com/?ref=${p.code}`, `${p.percent}%`, p.months ? `${p.months} мес.` : 'пожизненно', p.opened, p.came, p.paying, usd(p.earned), usd(p.waiting), usd(p.paid), p.wallet ? 'есть' : 'не указан', p.note]), 'table records'),
+      table(['Почта', 'Ссылка', 'Доля', 'Срок', 'В сутки до', 'Открыли', 'Аккаунтов', 'Платят', 'Заработано', 'Ждёт', 'Ушло', 'Кошелёк', 'Заметка'], partners.map(p => [p.email, `duettocode.com/?ref=${p.code}`, `${p.percent}%`, p.months ? `${p.months} мес.` : 'пожизненно', usd(p.daily), p.opened, p.came, p.paying, usd(p.earned), usd(p.waiting), usd(p.paid), p.wallet ? 'есть' : 'не указан', p.note]), 'table records'),
       h('h2', {}, 'Новый партнёр или другие условия'),
-      h('p', { className: 'dim' }, 'Чтобы изменить условия, укажите ту же почту. Новая доля действует со следующего платежа. Начисления доступны через 30 дней. После сохранения кошелька выплаты приостанавливаются на 3 дня. За ночь отправляем от $20 до $500 на партнёра и до $1000 на всех.'),
-      form('Сохранить', [input('Почта', 'email', { type: 'email', required: true }), input('Доля, %', 'percent', { type: 'number', min: 0, max: 70, value: 30, required: true }), input('Код ссылки: латиница, цифры, дефис', 'code', { required: true, pattern: '[A-Za-z0-9\\-]{3,30}' }), input('Месяцев (пусто: пожизненно)', 'months', { type: 'number', min: 1, max: 120 }), input('Заметка', 'note', { maxLength: 200 })],
-        async v => { await post('partner', { email: v.email, percent: +v.percent, code: v.code, months: v.months ? +v.months : null, note: v.note }); await show('partners') }),
+      h('p', { className: 'dim' }, 'Чтобы изменить условия, укажите ту же почту. Новая доля действует со следующего платежа. Начисления доступны через 30 дней. После сохранения кошелька выплаты приостанавливаются на 3 дня. За сутки отправляем от $20 до $500 на партнёра и до $1000 на всех. Чтобы разрешить партнёру больше $500, укажите сумму здесь. При следующем изменении условий укажите её снова.'),
+      form('Сохранить', [input('Почта', 'email', { type: 'email', required: true }), input('Доля, %', 'percent', { type: 'number', min: 0, max: 70, value: 30, required: true }), input('Код ссылки: латиница, цифры, дефис', 'code', { required: true, pattern: '[A-Za-z0-9\\-]{3,30}' }), input('Месяцев (пусто: пожизненно)', 'months', { type: 'number', min: 1, max: 120 }), input('Выплата в сутки до, $', 'daily', { type: 'number', min: 20, max: 1000, value: 500, required: true }), input('Заметка', 'note', { maxLength: 200 })],
+        async v => { await post('partner', { email: v.email, percent: +v.percent, code: v.code, months: v.months ? +v.months : null, daily: Math.round(+v.daily * 100), note: v.note }); await show('partners') }),
       h('h2', {}, 'Выплаты партнёрам'), table(['Почта', ...headings], payouts.map(o => [o.email, ...transfer(o)]), 'table records')].filter(Boolean)
   },
   async flags() {

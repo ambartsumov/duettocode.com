@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com https://connect.facebook.net; connect-src 'self' https://api.duettocode.com https://*.posthog.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>Install Duetto | Duetto</title>
 <meta name="description" content="Install Duetto on macOS, Linux or Windows through WSL2 with one command, then give your first goal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<script defer src="site.js"></script><script defer src="pixel.js"></script>
 </head>
 <body>
 <header>
@@ -50,6 +50,7 @@
 </table></div>
 <h2>2. Start the team in your project</h2>
 <div class="command"><code tabindex="0">cd ~/code/my-project && team</code></div>
+<p>No project at hand? Run <code>team setup</code>: it checks the computer, connects the agents and offers a practice project.</p>
 <p>The first time, each agent asks whether you trust the folder. Click the agent and answer there.</p>
 <h2>3. Give a goal</h2>
 <p>Open the last tab, the team panel: <code>Alt+3</code> with two agents, <code>Alt+2</code> with one. Write what you want and press Enter. Begin with something small that has a clear end, for example “Find a test that sometimes fails, fix it and show that it passes 20 times”.</p>
@@ -86,7 +87,8 @@
     <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
   <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
-  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed, without cookies and without storing network addresses. Meta learns of a visit only if you allow it.</p>
+  <p class="small"><button class="choice" type="button" data-consent hidden>Ads and cookies</button></p>
 </footer>
 <button class="ask" type="button" data-ask>Ask a question</button>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://api.duettocode.com https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com https://connect.facebook.net; connect-src 'self' https://api.duettocode.com https://*.posthog.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.facebook.com; frame-src https://ambartsumov.github.io; base-uri 'none'; form-action 'none'">
 <title>What&#x27;s new | Duetto</title>
 <meta name="description" content="What changed in the latest versions of Duetto: what is new in the terminal, the phone and desktop apps, and which bugs are fixed.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<script defer src="site.js"></script><script defer src="pixel.js"></script>
 </head>
 <body>
 <header>
@@ -29,6 +29,38 @@
 </header>
 <main class="text">
 <h1>What&#x27;s new</h1>
+<h2>0.9.8 (2027-01-02)</h2>
+<ul>
+<li>You can answer an agent&#x27;s question by voice and attach files. An answer you have begun is kept.</li>
+<li>If your plan becomes smaller while more teams are open, the extra ones wait and are not closed. To go on in another team, resume it.</li>
+<li><code>@both</code> also works from the phone and from Telegram. Each agent&#x27;s answer shows at once, without waiting for the others.</li>
+<li>The QR code of <code>team phone</code> can be read in a dark terminal too.</li>
+<li>Android: the pairing link opens the installed app, and the key that works once is not spent in the browser.</li>
+<li>A Telegram bot that is not connected yet explains how to connect it. Once connected, it has buttons under the chat: what is going on, another team, stop an agent, pause and go on.</li>
+<li>If another program closes the Duetto screen, the terminal stays usable, and Duetto says that the agents go on and how to come back.</li>
+<li>Getting to know Duetto. At the first start the app shows on a demo project how to give a goal, answer an agent and keep the work going when a limit runs out. You can close it, go on from the same place, and see it again in More → Getting started.</li>
+<li>In the terminal <code>team setup</code> checks the computer, connects the agents and opens the first project, and <code>team tutorial</code> explains the basics step by step.</li>
+<li>The phone no longer loses the computer after a broken direct connection. Before, it could be told “Access closed” although nobody had removed it.</li>
+<li>Duetto does not start on a <code>.team</code> board that came with somebody else&#x27;s git repository: its goals would reach your agents in your name.</li>
+<li>Device rights are stricter: a phone that may only view cannot change anything or open files outside the project.</li>
+<li>A sign-in code from our email now has 8 digits. Load the sign-in page again if it asks for 6.</li>
+<li>The free trial is given once for a person and once for a computer.</li>
+<li>The phone keeps what you were doing. After a break you read on from the same place, an answer the computer refused is back in its field, an attached file waits for its message, and a file you take away stops being sent.</li>
+<li>A pairing link from somebody else no longer switches the app to their computer: it asks first.</li>
+<li>The desktop app saves files to Downloads, opens links from agents in your browser, pastes what another program copied on Linux, and can be quit under More.</li>
+<li>The website asks before it tells Meta about a visit. Without your yes nothing is loaded from Meta and nothing is sent to it.</li>
+<li>Confirming with your finger is stricter: <code>rm -r -f</code>, <code>git push -f</code> and other common forms are asked about too, the phone shows the whole <code>sudo</code> command with its options and variables, and if the check itself fails, the command does not run.</li>
+<li>A message from the phone arrives in the order you wrote it, is not lost when the agent has crashed, and is not glued to unfinished text in the agent&#x27;s terminal. What you say to an agent no longer waits up to 20 seconds behind the messages of others.</li>
+<li>In Telegram each agent you asked answers, and after a refusal no old answer comes as a new one.</li>
+<li>The Telegram bot hears you while it downloads a file and does not lose what you sent before Duetto started. What you write during a goal goes to all agents as more about it, and <code>/goal</code> with a text sets the next one. Several photos with one caption arrive as one goal. If the bot&#x27;s token is revoked or another program reads the bot, the app says so.</li>
+<li>A check that prints without end and a forgotten file of hundreds of megabytes no longer fill the memory.</li>
+</ul>
+<h2>0.9.7 (2027-01-01)</h2>
+<ul>
+<li>Each department is now a chat. Open it and write: a team at work reads your message at once, a free team takes it as its next goal. Replies, questions with answers to tap and results come back to the same conversation. The list shows the last words and what you have not read, and departments that need your answer come first. The pencil writes to several at once.</li>
+<li>The <b>Departments</b> button stands at the top of the team screen.</li>
+<li>Duetto no longer types <code>/clear</code> into agents. Their conversations are compressed by the agents themselves. If you want that to happen earlier, set <code>compact_at</code>; it applies from the next start of the agent.</li>
+</ul>
 <h2>0.9.6 (2027-01-01)</h2>
 <ul>
 <li>Your own card no longer needs a team. Under <b>More</b> → <b>Widgets</b> say what it should show: Claude Code or Codex on your computer writes a small program for it once, and from then on Duetto runs that program itself, so the card costs nothing of your limits. If it does not work out, the card says why, and you can remove it.</li>
@@ -164,19 +196,6 @@
 <li>Stopping a team yourself no longer sends a notification about trouble.</li>
 <li>A connection lost during the update check no longer stops <code>team</code>.</li>
 </ul>
-<h2>0.8.6 (2026-12-24)</h2>
-<ul>
-<li>The phone app no longer says &quot;The computer is offline&quot; on every button while the chats still show. The computer filled the relay with old pictures of the teams, and answers waited behind them until the app gave up. Now it sends only the newest one.</li>
-<li>A tap is answered at once, also while the app is still connecting. With an old Duetto on the computer the app says to update it.</li>
-<li>Ready-made roles are shown in your language.</li>
-</ul>
-<h2>0.8.5 (2026-12-24)</h2>
-<ul>
-<li>Files from the computer come to the phone much faster when the two connect directly, and the app now keeps trying to connect directly. Before, one failed attempt left it on the slow relay.</li>
-<li>A broken connection no longer spoils a download: it goes on from the same place. If the file changed meanwhile, it starts anew.</li>
-<li>In the Android app downloads go on after you leave it. The notification shows how much is done and has a Stop button.</li>
-<li>In the app a strip shows what is being downloaded and how long is left, and you can use the rest of the app meanwhile.</li>
-</ul>
 </main>
 <footer>
   <nav aria-label="More pages">
@@ -191,7 +210,8 @@
     <a href="https://github.com/ambartsumov/duetto">GitHub</a>
   </nav>
   <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
-  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed, without cookies and without storing network addresses. Meta learns of a visit only if you allow it.</p>
+  <p class="small"><button class="choice" type="button" data-consent hidden>Ads and cookies</button></p>
 </footer>
 <button class="ask" type="button" data-ask>Ask a question</button>
 </body>
